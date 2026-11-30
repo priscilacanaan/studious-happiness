@@ -1,0 +1,23 @@
+{
+  "name": "max-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Protótipo do plano MÁXIMO: dashboard de inteligência de mercado (upload, vínculo, busca) com Node.js + SQLite",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev:server": "node --watch server/index.js",
+    "test": "node --test server/test/api.test.js",
+    "install:client": "npm --prefix client install",
+    "build:client": "npm --prefix client run build",
+    "dev:client": "npm --prefix client run dev"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
