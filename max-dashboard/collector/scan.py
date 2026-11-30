@@ -25,7 +25,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from collect import USER_AGENT, allowed_by_robots, fetch  # noqa: E402
+from collect import CTA_WORDS, USER_AGENT, allowed_by_robots, fetch  # noqa: E402
 
 MAX_PAGES = 4
 PAUSE_S = 1.0
@@ -49,6 +49,14 @@ class Page(HTMLParser):
         self.forms: list[dict] = []
         self.iframes: list[str] = []
         self.title = ""
+        self.meta_description = ""
+        self.h1: list[str] = []
+        self.buttons: list[str] = []
+        self.images = 0
+        self.images_no_alt = 0
+        self.scripts = 0
+        self._h1_buf: list[str] | None = None
+        self._btn_buf: list[str] | None = None
         self._form: dict | None = None
         self._a: str | None = None
         self._a_text: list[str] = []
@@ -58,6 +66,18 @@ class Page(HTMLParser):
         a = {k: (v or "") for k, v in attrs}
         if tag == "title":
             self._in_title = True
+        elif tag == "meta" and a.get("name", "").lower() == "description":
+            self.meta_description = a.get("content", "").strip()
+        elif tag == "h1":
+            self._h1_buf = []
+        elif tag == "button":
+            self._btn_buf = []
+        elif tag == "img":
+            self.images += 1
+            if not a.get("alt", "").strip():
+                self.images_no_alt += 1
+        elif tag == "script":
+            self.scripts += 1
         elif tag == "a" and a.get("href"):
             self._a = urllib.parse.urljoin(self.base, a["href"].strip())
             self._a_text = []
@@ -74,6 +94,16 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self._in_title = False
+        elif tag == "h1" and self._h1_buf is not None:
+            text = " ".join("".join(self._h1_buf).split())
+            if text:
+                self.h1.append(text[:120])
+            self._h1_buf = None
+        elif tag == "button" and self._btn_buf is not None:
+            text = " ".join("".join(self._btn_buf).split())
+            if text:
+                self.buttons.append(text[:80])
+            self._btn_buf = None
         elif tag == "a" and self._a:
             self.anchors.append((self._a, " ".join("".join(self._a_text).split())[:80]))
             self._a = None
@@ -86,6 +116,10 @@ class Page(HTMLParser):
             self.title += data
         if self._a is not None:
             self._a_text.append(data)
+        if self._h1_buf is not None:
+            self._h1_buf.append(data)
+        if self._btn_buf is not None:
+            self._btn_buf.append(data)
 
 
 def classify_social(url: str) -> dict | None:
@@ -124,7 +158,7 @@ def scan(url: str, name: str | None, out: Path | None) -> dict:
     result = {"schema": "max.scan.v1", "url": url, "host": host, "name": name or "",
               "scanned_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
               "pages": [], "social": [], "whatsapp": [], "emails": [], "phones": [],
-              "forms": [], "contact_pages": [], "errors": [], "ads": {}}
+              "forms": [], "contact_pages": [], "errors": [], "ads": {}, "site": None}
     seen_social: set[str] = set()
     seen_wa: set[str] = set()
     emails: set[str] = set()
@@ -141,13 +175,22 @@ def scan(url: str, name: str | None, out: Path | None) -> dict:
             result["errors"].append({"url": page_url, "erro": "robots.txt não permite a coleta"})
             continue
         try:
-            status, html, _ = fetch(page_url)
+            status, html, elapsed_ms = fetch(page_url)
         except Exception as exc:  # noqa: BLE001 - registra e segue
             result["errors"].append({"url": page_url, "erro": str(exc)[:200]})
             continue
         result["pages"].append({"url": page_url, "http_status": status})
         p = Page(page_url)
         p.feed(html)
+        if result["site"] is None:
+            ctas = [t.lower() for _, t in p.anchors] + [b.lower() for b in p.buttons]
+            result["site"] = {
+                "url": page_url, "http_status": status, "tempo_resposta_ms": round(elapsed_ms),
+                "title": " ".join(p.title.split())[:160], "meta_description": p.meta_description[:300],
+                "h1": p.h1[:5], "imagens": p.images, "imagens_sem_alt": p.images_no_alt,
+                "scripts": p.scripts, "links": len(p.anchors),
+                "ctas_detectados": sorted({c[:80] for c in ctas if c and any(w in c for w in CTA_WORDS)})[:20],
+            }
         if not result["name"] and p.title.strip():
             result["name"] = " ".join(p.title.split())[:120]
 

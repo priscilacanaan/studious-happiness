@@ -979,14 +979,14 @@
     return e('div', { className: 'grid grid-cols-2 gap-4 md:grid-cols-4' }, items.map(kpi));
   }
 
-  function IgHeatmap({ stats }) {
+  function IgHeatmap({ stats, title }) {
     const max = Math.max(1, ...stats.grid.flat());
     const head = e('tr', null, e('th', { className: 'p-1' }), HOUR_BLOCKS.map((h) => e('th', { key: h, className: 'p-1 font-normal text-slate-500' }, h)));
     const cell = (v, hi) => e('td', { key: hi, className: 'p-1' }, e('div', { className: cls('rounded-md px-2 py-2 font-semibold', heatClass(v, max)) }, v || ''));
     const row = (wd, di) => e('tr', { key: wd }, e('td', { className: 'p-1 pr-3 text-left font-medium text-slate-600' }, wd), stats.grid[di].map(cell));
     const table = e('table', { className: 'min-w-full text-center text-xs' }, e('thead', null, head), e('tbody', null, WEEKDAYS.map(row)));
     return e(Card, { className: 'space-y-3' },
-      e('h3', { className: 'font-semibold text-slate-900' }, 'Quando publicam (dia × faixa de horário)'),
+      e('h3', { className: 'font-semibold text-slate-900' }, title || 'Quando publicam (dia × faixa de horário)'),
       e('div', { className: 'overflow-x-auto' }, table),
       e('p', { className: 'text-xs text-slate-500' }, `Faixa de horário mais usada: ${stats.topBlock}. Horários no fuso do seu navegador.`));
   }
@@ -1030,15 +1030,23 @@
       e('div', { className: 'overflow-x-auto' }, table));
   }
 
-  function InstagramView({ data, run, onError }) {
+  // Mapas de calor de todos os cadastros lado a lado, para comparar horários.
+  function IgGrid({ byEntity }) {
+    return e('div', { className: 'space-y-3' },
+      e('h3', { className: 'font-semibold text-slate-900' }, 'Horários de todos os cadastros, lado a lado'),
+      e('div', { className: 'grid gap-4 lg:grid-cols-2' }, byEntity.map(({ en, st }) => e(IgHeatmap, { key: en.id, stats: st, title: `${en.name} (${en.kind})` }))));
+  }
+
+  function InstagramView({ data, run, onError, period, setPeriod }) {
     const today = new Date().toISOString().slice(0, 10);
     const [filter, setFilter] = useState('');
     const [f, setF] = useState({ entity_id: '', date: today, time: '12:00', tipo: 'foto', curtidas: '', comentarios: '', url: '', obs: '' });
-    const visible = useMemo(() => data.posts.filter((p) => !filter || p.entity_id === filter), [data.posts, filter]);
+    const posts = useMemo(() => data.posts.filter((p) => inPeriod(p.posted_at, period)), [data.posts, period]);
+    const visible = useMemo(() => posts.filter((p) => !filter || p.entity_id === filter), [posts, filter]);
     const stats = useMemo(() => igStats(visible), [visible]);
     const byEntity = useMemo(() => data.entities
-      .map((en) => ({ en, st: igStats(data.posts.filter((p) => p.entity_id === en.id)) }))
-      .filter((x) => x.st), [data]);
+      .map((en) => ({ en, st: igStats(posts.filter((p) => p.entity_id === en.id)) }))
+      .filter((x) => x.st), [data.entities, posts]);
 
     const save = (ev) => {
       ev.preventDefault();
@@ -1073,6 +1081,8 @@
           e('div', { className: 'flex items-end' }, e('button', { className: 'btn w-full', disabled: !f.entity_id }, 'Registrar post'))),
       ),
 
+      e(PeriodSelector, { period, setPeriod }),
+
       e('div', { className: 'flex flex-wrap items-center gap-3' },
         e('p', { className: 'label mb-0' }, 'Visualizar'),
         e('select', { className: 'input w-64', value: filter, onChange: (ev) => setFilter(ev.target.value) },
@@ -1085,6 +1095,8 @@
       stats && e(IgSummary, { stats }),
 
       byEntity.length > 1 && !filter && e(IgComparison, { byEntity }),
+
+      byEntity.length > 1 && !filter && e(IgGrid, { byEntity }),
 
       e(Card, { className: 'space-y-3' },
         e('h3', { className: 'font-semibold text-slate-900' }, 'Posts registrados'),
@@ -1100,12 +1112,145 @@
         visible.length === 0 && e('li', { className: 'py-2 text-xs text-slate-400' }, 'Nenhum post.'))));
   }
 
+  // ---------- período, análise do site e comparativo geral ----------
+  const PERIODS = [{ v: 1, label: '1 mês' }, { v: 2, label: '2 meses' }, { v: 3, label: '3 meses' }, { v: 0, label: 'Tudo' }];
+  const inPeriod = (iso, period) => {
+    if (!period) return true;
+    const t = new Date(iso).getTime();
+    return Number.isFinite(t) && t >= Date.now() - period * 30 * 86400000;
+  };
+
+  function PeriodSelector({ period, setPeriod }) {
+    const btn = (o) => e('button', {
+      key: o.v, onClick: () => setPeriod(o.v),
+      className: cls('rounded-lg px-3 py-1.5 text-sm font-medium ring-1 transition', period === o.v ? 'bg-violet-600 text-white ring-violet-600' : 'bg-white text-slate-600 ring-slate-300 hover:ring-violet-500'),
+    }, o.label);
+    return e('div', { className: 'flex flex-wrap items-center gap-2' },
+      e('span', { className: 'text-xs font-medium uppercase tracking-wide text-slate-500' }, 'Período'), PERIODS.map(btn));
+  }
+
+  // Observações do site de um cadastro: scans (bloco site) e snapshots, dentro do período, da mais recente à mais antiga.
+  function siteObservations(data, entityId, period) {
+    const out = [];
+    for (const d of docsOf(data, entityId)) {
+      const scan = parseScan(d);
+      const sig = scan ? scan.site : parseSnapshot(d);
+      if (!sig) continue;
+      const at = (scan && scan.scanned_at) || d.created_at;
+      if (inPeriod(at, period)) out.push({ at, s: sig });
+    }
+    return out.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  }
+
+  function SiteView({ data, period, setPeriod }) {
+    const rows = data.entities.map((en) => ({ en, obs: siteObservations(data, en.id, period) }));
+    const td = (v, bad) => e('td', { className: cls('py-2 pr-3', bad && 'font-semibold text-amber-700') }, v);
+    const heads = ['Cadastro', 'Tipo', 'Resposta', 'CTAs', 'Imagens sem alt', 'Meta description', 'H1', 'Achados', 'Coleta'];
+
+    const tableRow = ({ en, obs }) => {
+      const first = [e('td', { key: 'n', className: 'py-2 pr-3 font-medium' }, en.name), e('td', { key: 'k', className: 'py-2 pr-3' }, en.kind)];
+      if (!obs.length) return e('tr', { key: en.id }, ...first, e('td', { key: 'x', colSpan: 7, className: 'py-2 pr-3 text-xs text-slate-400' }, 'Sem coleta no período. Rode o scan.'));
+      const s = obs[0].s;
+      const ctas = (s.ctas_detectados || []).length;
+      const cells = [
+        td(`${s.tempo_resposta_ms} ms`, s.tempo_resposta_ms > 1000), td(ctas, ctas < 2),
+        td(`${s.imagens_sem_alt}/${s.imagens}`, s.imagens_sem_alt > 0), td(s.meta_description ? 'sim' : 'não', !s.meta_description),
+        td((s.h1 || []).length, (s.h1 || []).length !== 1), td(siteFindings(s).length), td(fmtDate(obs[0].at)),
+      ].map((c, i) => React.cloneElement(c, { key: i }));
+      return e('tr', { key: en.id }, ...first, ...cells);
+    };
+
+    const findingsCard = ({ en, obs }) => {
+      const list = obs.length ? siteFindings(obs[0].s) : [];
+      const body = !obs.length
+        ? e('p', { className: 'text-xs text-slate-400' }, 'Sem coleta no período.')
+        : list.length
+          ? e('ol', { className: 'list-decimal space-y-2 pl-5 text-sm' }, list.map((f, i) => e('li', { key: i }, e('strong', null, f.texto), e('div', { className: 'text-xs text-slate-500' }, `Ação: ${f.acao}`))))
+          : e('p', { className: 'text-sm text-emerald-700' }, 'Nenhum gargalo nas regras atuais.');
+      return e(Card, { key: en.id, className: 'space-y-2' },
+        e('div', { className: 'flex items-center gap-2' }, e('span', { className: 'font-semibold' }, en.name), e('span', { className: 'badge' }, en.kind)), body);
+    };
+
+    const evolution = rows.filter((r) => r.obs.length >= 2).map(({ en, obs }) => {
+      const trs = [...obs].reverse().map((o, i) => e('tr', { key: i },
+        td(fmtDate(o.at)), td(`${o.s.tempo_resposta_ms} ms`), td((o.s.ctas_detectados || []).length), td(o.s.imagens_sem_alt)));
+      return e('div', { key: en.id },
+        e('p', { className: 'mb-1 text-sm font-medium' }, en.name),
+        e('table', { className: 'min-w-full text-sm' },
+          e('thead', { className: 'text-left text-xs uppercase tracking-wide text-slate-500' }, e('tr', null, ['Coleta', 'Resposta', 'CTAs', 'Imagens sem alt'].map((h) => e('th', { key: h, className: 'py-1 pr-3' }, h)))),
+          e('tbody', { className: 'divide-y divide-slate-100' }, trs)));
+    });
+
+    return e('div', { className: 'space-y-6' },
+      e(PeriodSelector, { period, setPeriod }),
+      data.entities.length === 0 && e(Card, { className: 'text-sm text-slate-500' }, 'Cadastre clientes e concorrentes para comparar os sites.'),
+      data.entities.length > 0 && e(Card, { className: 'space-y-3' },
+        e('h2', { className: 'font-semibold text-slate-900' }, 'Análise do site · todos lado a lado'),
+        e('p', { className: 'text-xs text-slate-500' }, 'Última coleta de cada site no período. Em amarelo: pontos de atenção.'),
+        e('div', { className: 'overflow-x-auto' }, e('table', { className: 'min-w-full text-sm' },
+          e('thead', { className: 'text-left text-xs uppercase tracking-wide text-slate-500' }, e('tr', null, heads.map((h) => e('th', { key: h, className: 'py-2 pr-3' }, h)))),
+          e('tbody', { className: 'divide-y divide-slate-100' }, rows.map(tableRow))))),
+      data.entities.length > 0 && e('div', { className: 'grid gap-4 md:grid-cols-2 xl:grid-cols-3' }, rows.map(findingsCard)),
+      evolution.length > 0 && e(Card, { className: 'space-y-4' }, e('h3', { className: 'font-semibold text-slate-900' }, 'Evolução no período'), evolution));
+  }
+
+  // Comparativo geral: Instagram, site e contatos de todos os cadastros numa tabela.
+  function CompareView({ data, period, setPeriod }) {
+    const rows = data.entities.map((en) => {
+      const posts = data.posts.filter((p) => p.entity_id === en.id && inPeriod(p.posted_at, period));
+      const obs = siteObservations(data, en.id, period);
+      const scan = latestScanOf(data, en.id);
+      return { en, ig: igStats(posts), site: obs.length ? obs[0].s : null, contacts: scan ? scanCounts(parseScan(scan)) : null };
+    });
+    const cols = [
+      { label: 'Posts/semana', get: (r) => r.ig && r.ig.perWeek, fmt: (v) => v.toFixed(1), best: 'high' },
+      { label: 'Engajamento médio', get: (r) => r.ig && r.ig.eng, fmt: (v) => Math.round(v), best: 'high' },
+      { label: 'Resposta do site (ms)', get: (r) => r.site && r.site.tempo_resposta_ms, fmt: (v) => v, best: 'low' },
+      { label: 'CTAs', get: (r) => r.site && (r.site.ctas_detectados || []).length, fmt: (v) => v, best: 'high' },
+      { label: 'Imagens sem alt', get: (r) => r.site && r.site.imagens_sem_alt, fmt: (v) => v, best: 'low' },
+      { label: 'Achados do site', get: (r) => (r.site ? siteFindings(r.site).length : null), fmt: (v) => v, best: 'low' },
+      { label: 'Redes sociais', get: (r) => r.contacts && r.contacts.redes, fmt: (v) => v, best: 'high' },
+      { label: 'WhatsApp', get: (r) => r.contacts && r.contacts.wa, fmt: (v) => v, best: 'high' },
+      { label: 'E-mails', get: (r) => r.contacts && r.contacts.mails, fmt: (v) => v, best: 'high' },
+      { label: 'Formulários', get: (r) => r.contacts && r.contacts.forms, fmt: (v) => v, best: 'high' },
+    ];
+    // melhor valor de cada coluna (só se houver pelo menos 2 cadastros com dado)
+    const bestOf = cols.map((c) => {
+      const vals = rows.map(c.get).filter((v) => v !== null && v !== undefined);
+      if (vals.length < 2) return null;
+      return c.best === 'high' ? Math.max(...vals) : Math.min(...vals);
+    });
+    const cell = (r, c, i) => {
+      const v = c.get(r);
+      const has = v !== null && v !== undefined;
+      const isBest = has && bestOf[i] !== null && v === bestOf[i];
+      return e('td', { key: c.label, className: cls('py-2 pr-3 text-center', isBest && 'rounded bg-emerald-50 font-semibold text-emerald-800', !has && 'text-slate-300') }, has ? c.fmt(v) : '—');
+    };
+    const row = (r) => e('tr', { key: r.en.id },
+      e('td', { className: 'py-2 pr-3 font-medium' }, r.en.name),
+      e('td', { className: 'py-2 pr-3' }, r.en.kind),
+      ...cols.map((c, i) => cell(r, c, i)));
+
+    return e('div', { className: 'space-y-6' },
+      e(PeriodSelector, { period, setPeriod }),
+      data.entities.length === 0
+        ? e(Card, { className: 'text-sm text-slate-500' }, 'Cadastre clientes e concorrentes para comparar.')
+        : e(Card, { className: 'space-y-3' },
+          e('h2', { className: 'font-semibold text-slate-900' }, 'Comparativo geral · todos de uma vez'),
+          e('p', { className: 'text-xs text-slate-500' }, 'Verde = melhor valor da coluna entre os cadastros (menor é melhor em resposta, imagens sem alt e achados). Instagram e site seguem o período; contatos usam o último scan.'),
+          e('div', { className: 'overflow-x-auto' }, e('table', { className: 'min-w-full text-sm' },
+            e('thead', { className: 'text-left text-xs uppercase tracking-wide text-slate-500' },
+              e('tr', null, e('th', { className: 'py-2 pr-3' }, 'Cadastro'), e('th', { className: 'py-2 pr-3' }, 'Tipo'), ...cols.map((c) => e('th', { key: c.label, className: 'py-2 pr-3 text-center' }, c.label)))),
+            e('tbody', { className: 'divide-y divide-slate-100' }, rows.map(row))))));
+  }
+
   // ---------- app ----------
   function App() {
     const [storage, setStorage] = useState('carregando…');
     const [data, setData] = useState({ entities: [], documents: [], reports: [], posts: [] });
     const [view, setView] = useState('painel');
     const [presentIds, setPresentIds] = useState(null);
+    const [period, setPeriod] = useState(3);
     const present = useCallback((ids) => { setPresentIds(ids); setView('apresentacao'); }, []);
     const [openDocId, setOpenDocId] = useState(null);
     const [preview, setPreview] = useState(null);
@@ -1140,7 +1285,7 @@
             e('p', { className: 'text-xs uppercase tracking-[0.2em] text-violet-100/70' }, 'Plano Máximo'),
             e('h1', { className: 'text-2xl font-bold' }, 'Inteligência de mercado · Dashboard')),
           e('div', { className: 'flex items-center gap-2' },
-            [['painel', 'Painel'], ['relatorios', 'Relatórios'], ['apresentacao', 'Apresentação'], ['instagram', 'Instagram']].map(([v, label]) =>
+            [['painel', 'Painel'], ['relatorios', 'Relatórios'], ['apresentacao', 'Apresentação'], ['instagram', 'Instagram'], ['site', 'Análise do site'], ['comparativo', 'Comparativo']].map(([v, label]) =>
               e('button', { key: v, onClick: () => setView(v),
                 className: cls('rounded-lg px-3 py-1.5 text-sm font-medium transition', view === v ? 'bg-white text-violet-700' : 'text-white hover:bg-white/10') }, label)),
             e('button', { className: 'rounded-lg px-3 py-1.5 text-sm font-medium text-white hover:bg-white/10', onClick: reload }, 'Atualizar')))),
@@ -1152,7 +1297,9 @@
           e('button', { className: 'text-xs underline', onClick: () => setMsg(null) }, 'fechar')),
         view === 'painel' && e(PainelView, { data, run, onOpen: setOpenDocId, onError, onPresent: present }),
         view === 'apresentacao' && e(PresentationView, { data, ids: presentIds, onChoose: setPresentIds }),
-        view === 'instagram' && e(InstagramView, { data, run, onError }),
+        view === 'instagram' && e(InstagramView, { data, run, onError, period, setPeriod }),
+        view === 'site' && e(SiteView, { data, period, setPeriod }),
+        view === 'comparativo' && e(CompareView, { data, period, setPeriod }),
         view === 'relatorios' && e(RelatoriosView, { data, run, onPreview: setPreview })),
       openDocId && e(DocDetail, { id: openDocId, data, run, onClose: () => setOpenDocId(null) }),
       preview && e(PreviewModal, { preview, onClose: () => setPreview(null) }));
