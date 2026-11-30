@@ -106,7 +106,7 @@ export function suggestSections(db, entityId, tier) {
   ];
   if (latest) {
     draft.push({ type: 'diagnostico', confianca: 'alta', document_ids: [latest.doc.id] });
-    draft.push({ type: 'gargalos', confianca: 'alta', document_ids: [latest.doc.id], text: findings.map((f) => `- ${f.texto} Ação: ${f.acao}`).join('\n') });
+    draft.push({ type: 'gargalos', confianca: 'alta', document_ids: [latest.doc.id] }); // a lista de achados é gerada na renderização
   }
   if (tier !== 'minimo') {
     draft.push({ type: 'documentos', confianca: 'alta', document_ids: docs.slice(0, 30).map((d) => d.id) });

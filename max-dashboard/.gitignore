@@ -4,3 +4,7 @@ client/dist/
 client/node_modules/
 __pycache__/
 *.pyc
+
+# Artefato do Claude (gerado)
+artifact/dist/
+artifact/.build/

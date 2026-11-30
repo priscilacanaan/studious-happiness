@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .card { @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm; }
+  .label { @apply mb-1 block text-xs font-medium uppercase tracking-wide text-slate-500; }
+  .input { @apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20; }
+  .btn { @apply inline-flex items-center justify-center rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-violet-700 disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 disabled:opacity-50; }
+  .btn-danger { @apply inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium text-red-600 transition hover:bg-red-50; }
+  .badge { @apply inline-block rounded-full bg-violet-50 px-2 py-0.5 text-xs font-medium text-violet-700 ring-1 ring-violet-500/20; }
+}
+
+/* Prévia do relatório dentro da página: escopo para não afetar o painel */
+.report-preview { font-family: Inter, system-ui, Arial, sans-serif; color: #1e293b; }
+.report-preview header { background: linear-gradient(90deg,#2e1065,#6d28d9); color:#fff; padding:24px 28px; border-radius:14px; }
+.report-preview header small { letter-spacing:.2em; text-transform:uppercase; opacity:.7; font-size:11px; }
+.report-preview h1 { margin:6px 0 4px; font-size:24px; }
+.report-preview h2 { color:#5b21b6; border-bottom:2px solid #ede9fe; padding-bottom:6px; margin-top:24px; font-size:17px; }
+.report-preview table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+.report-preview th, .report-preview td { text-align:left; padding:7px 8px; border-bottom:1px solid #e2e8f0; vertical-align:top; }
+.report-preview th { background:#f8fafc; font-size:11px; text-transform:uppercase; color:#64748b; }
+.report-preview p, .report-preview li { font-size:14px; line-height:1.5; }
+.report-preview ul, .report-preview ol { padding-left: 20px; }
+.report-preview .muted { color:#64748b; font-size:13px; }
+.report-preview .conf { font-size:11px; background:#f1f5f9; border-radius:6px; padding:1px 6px; color:#475569; }
+.report-preview footer { margin-top:28px; font-size:11px; color:#94a3b8; border-top:1px solid #e2e8f0; padding-top:10px; }
