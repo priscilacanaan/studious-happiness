@@ -260,7 +260,7 @@
                 e('td', { className: 'py-2 pr-3 text-xs' }, last ? e('span', { className: 'text-emerald-700' }, fmtDate(last.created_at)) : e('span', { className: 'text-slate-400' }, 'pendente')));
             })))),
       cmds && e('div', { className: 'space-y-2' },
-        e('p', { className: 'text-xs text-slate-600' }, 'Cole no terminal, dentro da pasta do repositório (Python 3, sem instalar nada):'),
+        e('p', { className: 'text-xs text-slate-600' }, 'Cole no terminal, dentro da pasta max-dashboard do repositório (Python 3, sem instalar nada):'),
         e('textarea', { readOnly: true, className: 'input h-32 font-mono text-xs', value: cmds, onFocus: (ev) => ev.target.select() })),
       e('div', null,
         e('p', { className: 'label' }, 'Importar resultados (um ou vários scan-*.json)'),
