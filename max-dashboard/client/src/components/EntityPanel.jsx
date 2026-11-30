@@ -1,4 +1,10 @@
 import { useState } from 'react';
+
+const TIERS = [
+  { value: 'minimo', label: 'Mínimo (isca)' },
+  { value: 'medio', label: 'Médio (trimestral)' },
+  { value: 'maximo', label: 'Máximo (contínuo)' },
+];
 import { api } from '../api.js';
 
 export default function EntityPanel({ entities, onChange, onError }) {
@@ -16,6 +22,10 @@ export default function EntityPanel({ entities, onChange, onError }) {
     } catch (err) {
       onError(err.message);
     }
+  };
+
+  const openReport = (id, tier) => {
+    window.open(`/api/entities/${id}/report?tier=${tier}`, '_blank', 'noopener');
   };
 
   const remove = async (id) => {
@@ -57,7 +67,13 @@ export default function EntityPanel({ entities, onChange, onError }) {
               <p className="truncate font-medium">{en.name}</p>
               <p className="truncate text-xs text-slate-500">{en.kind}{en.domain ? ` · ${en.domain}` : ''}</p>
             </div>
-            <button className="btn-danger" onClick={() => remove(en.id)}>Remover</button>
+            <div className="flex items-center gap-1">
+              <select className="rounded-md border border-slate-300 px-1 py-1 text-xs" defaultValue="minimo" id={`tier-${en.id}`}>
+                {TIERS.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+              </select>
+              <button className="btn-ghost" onClick={() => openReport(en.id, document.getElementById(`tier-${en.id}`).value)}>Relatório</button>
+              <button className="btn-danger" onClick={() => remove(en.id)}>Remover</button>
+            </div>
           </li>
         ))}
         {entities.length === 0 && <li className="py-2 text-xs text-slate-400">Nenhum cadastro ainda.</li>}

@@ -124,3 +124,38 @@ test('remove documento e arquivo do disco', async () => {
   const gone = await json('GET', `/api/documents/${docId}`);
   assert.equal(gone.status, 404);
 });
+
+test('relatório por entidade respeita os três níveis', async () => {
+  const ent = await json('POST', '/api/entities', { kind: 'cliente', name: 'Cliente Relatório', domain: 'cli.example' });
+  const rival = await json('POST', '/api/entities', { kind: 'concorrente', name: 'Rival Relatório' });
+  const snap = JSON.stringify({ url: 'https://cli.example', tempo_resposta_ms: 1800, title: 'Cli', meta_description: '', h1: ['A', 'B'], ctas_detectados: ['x'], imagens: 4, imagens_sem_alt: 2 });
+  await json('POST', '/api/documents/text', { title: 'Snap cli', doc_type: 'site', content_text: snap, entity_ids: [ent.body.id] });
+  await json('POST', '/api/documents/text', { title: 'Snap cli 2', doc_type: 'site', content_text: snap, entity_ids: [ent.body.id] });
+  await json('POST', '/api/documents/text', { title: 'Preço rival', doc_type: 'preco', content_text: 'x', entity_ids: [rival.body.id] });
+
+  const min = await (await fetch(`${base}/api/entities/${ent.body.id}/report?tier=minimo`)).text();
+  assert.match(min, /Diagnóstico \(isca\)/);
+  assert.match(min, /Resposta do servidor de 1800 ms/);
+  assert.doesNotMatch(min, /Mapa competitivo/);
+
+  const med = await (await fetch(`${base}/api/entities/${ent.body.id}/report?tier=medio`)).text();
+  assert.match(med, /Mapa competitivo/);
+  assert.match(med, /Rival Relatório/);
+  assert.doesNotMatch(med, /Plano de ação 30\/60\/90/);
+
+  const max = await (await fetch(`${base}/api/entities/${ent.body.id}/report?tier=maximo`)).text();
+  assert.match(max, /Plano de ação 30\/60\/90/);
+  assert.match(max, /Comparativo histórico/);
+
+  const e404 = await fetch(`${base}/api/entities/99999/report`);
+  assert.equal(e404.status, 404);
+  const bad = await fetch(`${base}/api/entities/${ent.body.id}/report?tier=xyz`);
+  assert.equal(bad.status, 200, 'tier inválido cai no padrão mínimo');
+});
+
+test('XSS: nome da entidade é escapado no relatório', async () => {
+  const e = await json('POST', '/api/entities', { kind: 'concorrente', name: '<script>alert(1)</script>' });
+  const html = await (await fetch(`${base}/api/entities/${e.body.id}/report`)).text();
+  assert.doesNotMatch(html, /<script>alert/);
+  assert.match(html, /&lt;script&gt;/);
+});

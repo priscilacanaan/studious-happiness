@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { openDatabase } from './db.js';
+import { buildReport, TIERS } from './report.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -237,6 +238,18 @@ export function createApp({ dbFile, dataDir } = {}) {
     if (!docId || !entityId) return res.status(400).json({ error: 'document_id e entity_id são obrigatórios' });
     db.prepare('DELETE FROM links WHERE document_id = ? AND entity_id = ?').run(docId, entityId);
     res.json({ document_id: docId, entidades: linkedEntities(docId) });
+  });
+
+  // ---------- relatório por entidade ----------
+  app.get('/api/entities/:id/report', (req, res) => {
+    const id = asId(req.params.id);
+    const tier = TIERS.includes(req.query.tier) ? req.query.tier : 'minimo';
+    if (!id) return res.status(404).json({ error: 'não encontrado' });
+    try {
+      res.type('html').send(buildReport(db, id, { tier, periodo: req.query.periodo ? String(req.query.periodo).slice(0, 80) : undefined }));
+    } catch (err) {
+      res.status(err.status ?? 500).json({ error: err.expose ? err.message : 'erro interno' });
+    }
   });
 
   // ---------- busca ----------
