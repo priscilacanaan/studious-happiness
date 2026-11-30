@@ -31,6 +31,14 @@ export const api = {
   unlink: (documentId, entityId) => request(`/links?document_id=${documentId}&entity_id=${entityId}`, { method: 'DELETE' }),
   search: (q) => request(`/search?q=${encodeURIComponent(q)}`),
   fileUrl: (id) => `/api/documents/${id}/file`,
+  reports: (entityId) => request(`/reports${entityId ? `?entity_id=${entityId}` : ''}`),
+  report: (id) => request(`/reports/${id}`),
+  createReport: (payload) => request('/reports', { method: 'POST', body: payload }),
+  updateReport: (id, payload) => request(`/reports/${id}`, { method: 'PATCH', body: payload }),
+  deleteReport: (id) => request(`/reports/${id}`, { method: 'DELETE' }),
+  suggestions: (entityId, tier) => request(`/entities/${entityId}/suggestions?tier=${tier}`),
+  sectionTypes: () => request('/section-types'),
+  reportHtmlUrl: (id) => `/api/reports/${id}/html`,
 };
 
 export const DOC_TYPES = ['relatorio', 'anuncio', 'concorrente', 'site', 'reputacao', 'preco', 'tendencia', 'snapshot', 'outro'];

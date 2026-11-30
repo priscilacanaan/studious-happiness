@@ -6,6 +6,7 @@ import EntityPanel from './components/EntityPanel.jsx';
 import DocumentTable from './components/DocumentTable.jsx';
 import DocumentDetail from './components/DocumentDetail.jsx';
 import SearchPanel from './components/SearchPanel.jsx';
+import ReportBuilder from './components/ReportBuilder.jsx';
 
 export default function App() {
   const [stats, setStats] = useState(null);
@@ -14,6 +15,7 @@ export default function App() {
   const [filters, setFilters] = useState({ type: '', entity_id: '' });
   const [selectedId, setSelectedId] = useState(null);
   const [error, setError] = useState('');
+  const [view, setView] = useState('painel');
 
   const refreshStats = useCallback(() => api.stats().then(setStats).catch((e) => setError(e.message)), []);
   const refreshEntities = useCallback(() => api.entities().then(setEntities).catch((e) => setError(e.message)), []);
@@ -51,9 +53,20 @@ export default function App() {
             <p className="text-xs uppercase tracking-[0.2em] text-max-50/70">Plano Máximo</p>
             <h1 className="text-2xl font-bold">Inteligência de mercado · Dashboard</h1>
           </div>
-          <button className="btn-ghost text-white hover:bg-white/10" onClick={refreshAll}>
-            Atualizar
-          </button>
+          <div className="flex items-center gap-2">
+            {[['painel', 'Painel'], ['relatorios', 'Relatórios']].map(([v, label]) => (
+              <button
+                key={v}
+                onClick={() => setView(v)}
+                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${view === v ? 'bg-white text-max-700' : 'text-white hover:bg-white/10'}`}
+              >
+                {label}
+              </button>
+            ))}
+            <button className="btn-ghost text-white hover:bg-white/10" onClick={refreshAll}>
+              Atualizar
+            </button>
+          </div>
         </div>
       </header>
 
@@ -65,6 +78,9 @@ export default function App() {
           </div>
         )}
 
+        {view === 'relatorios' && <ReportBuilder entities={entities} onError={setError} />}
+
+        {view === 'painel' && <>
         <Stats stats={stats} />
 
         <div className="grid gap-6 lg:grid-cols-3">
@@ -85,6 +101,7 @@ export default function App() {
             />
           </div>
         </div>
+        </>}
       </main>
 
       {selectedId && (

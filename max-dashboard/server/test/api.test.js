@@ -125,37 +125,96 @@ test('remove documento e arquivo do disco', async () => {
   assert.equal(gone.status, 404);
 });
 
-test('relatório por entidade respeita os três níveis', async () => {
-  const ent = await json('POST', '/api/entities', { kind: 'cliente', name: 'Cliente Relatório', domain: 'cli.example' });
-  const rival = await json('POST', '/api/entities', { kind: 'concorrente', name: 'Rival Relatório' });
-  const snap = JSON.stringify({ url: 'https://cli.example', tempo_resposta_ms: 1800, title: 'Cli', meta_description: '', h1: ['A', 'B'], ctas_detectados: ['x'], imagens: 4, imagens_sem_alt: 2 });
-  await json('POST', '/api/documents/text', { title: 'Snap cli', doc_type: 'site', content_text: snap, entity_ids: [ent.body.id] });
-  await json('POST', '/api/documents/text', { title: 'Snap cli 2', doc_type: 'site', content_text: snap, entity_ids: [ent.body.id] });
-  await json('POST', '/api/documents/text', { title: 'Preço rival', doc_type: 'preco', content_text: 'x', entity_ids: [rival.body.id] });
-
-  const min = await (await fetch(`${base}/api/entities/${ent.body.id}/report?tier=minimo`)).text();
-  assert.match(min, /Diagnóstico \(isca\)/);
-  assert.match(min, /Resposta do servidor de 1800 ms/);
-  assert.doesNotMatch(min, /Mapa competitivo/);
-
-  const med = await (await fetch(`${base}/api/entities/${ent.body.id}/report?tier=medio`)).text();
-  assert.match(med, /Mapa competitivo/);
-  assert.match(med, /Rival Relatório/);
-  assert.doesNotMatch(med, /Plano de ação 30\/60\/90/);
-
-  const max = await (await fetch(`${base}/api/entities/${ent.body.id}/report?tier=maximo`)).text();
-  assert.match(max, /Plano de ação 30\/60\/90/);
-  assert.match(max, /Comparativo histórico/);
-
-  const e404 = await fetch(`${base}/api/entities/99999/report`);
-  assert.equal(e404.status, 404);
-  const bad = await fetch(`${base}/api/entities/${ent.body.id}/report?tier=xyz`);
-  assert.equal(bad.status, 200, 'tier inválido cai no padrão mínimo');
+test('construtor: cria relatório com seções do plano mínimo', async () => {
+  const ent = await json('POST', '/api/entities', { kind: 'cliente', name: 'Cliente Builder', domain: 'builder.example' });
+  const snap = JSON.stringify({ url: 'https://builder.example', tempo_resposta_ms: 1800, title: 'B', meta_description: '', h1: ['A', 'B'], ctas_detectados: ['x'], imagens: 4, imagens_sem_alt: 2 });
+  const d = await json('POST', '/api/documents/text', { title: 'Snap builder', doc_type: 'site', content_text: snap, entity_ids: [ent.body.id] });
+  const created = await json('POST', '/api/reports', {
+    entity_id: ent.body.id,
+    title: 'Diagnóstico Builder · nov',
+    tier: 'minimo',
+    sections: [
+      { type: 'resumo', text: 'Parágrafo um\n- item de lista' },
+      { type: 'diagnostico', document_ids: [d.body.id] },
+      { type: 'gargalos', document_ids: [d.body.id], text: 'nota do analista' },
+      { type: 'texto', title: 'Próximo passo', text: 'Call de 30 min' },
+    ],
+  });
+  assert.equal(created.status, 201);
+  assert.equal(created.body.sections.length, 4);
+  assert.equal(created.body.sections[0].confianca, 'alta');
+  globalThis.reportId = created.body.id;
+  globalThis.snapDocId = d.body.id;
+  globalThis.entId = ent.body.id;
 });
 
-test('XSS: nome da entidade é escapado no relatório', async () => {
-  const e = await json('POST', '/api/entities', { kind: 'concorrente', name: '<script>alert(1)</script>' });
-  const html = await (await fetch(`${base}/api/entities/${e.body.id}/report`)).text();
+test('construtor: seção de plano superior é recusada no plano mínimo', async () => {
+  const r = await json('POST', '/api/reports', {
+    entity_id: globalThis.entId, title: 'Relatório inválido', tier: 'minimo',
+    sections: [{ type: 'cenarios', text: 'x' }],
+  });
+  assert.equal(r.status, 400);
+  assert.match(r.body.error, /não está disponível no plano minimo/);
+});
+
+test('construtor: rejeita tipo inexistente e título curto', async () => {
+  const bad = await json('POST', '/api/reports', { entity_id: globalThis.entId, title: 'Ok titulo', sections: [{ type: 'script' }] });
+  assert.equal(bad.status, 400);
+  const short = await json('POST', '/api/reports', { entity_id: globalThis.entId, title: 'a', sections: [] });
+  assert.equal(short.status, 400);
+});
+
+test('HTML do relatório renderiza texto, lista e diagnóstico do snapshot', async () => {
+  const html = await (await fetch(`${base}/api/reports/${globalThis.reportId}/html`)).text();
+  assert.match(html, /Parágrafo um/);
+  assert.match(html, /<li>item de lista<\/li>/);
+  assert.match(html, /Resposta|1800 ms/);
+  assert.match(html, /Call de 30 min/);
+  assert.doesNotMatch(html, /Plano de ação 30\/60\/90/);
+});
+
+test('documento de outra entidade não aparece no relatório', async () => {
+  const other = await json('POST', '/api/entities', { kind: 'cliente', name: 'Outro Cliente' });
+  const otherDoc = await json('POST', '/api/documents/text', { title: 'Segredo outro cliente', doc_type: 'site', content_text: '{"url":"https://x","title":"Segredo"}', entity_ids: [other.body.id] });
+  const r = await json('PATCH', `/api/reports/${globalThis.reportId}`, {
+    sections: [{ type: 'diagnostico', document_ids: [otherDoc.body.id] }],
+  });
+  assert.equal(r.status, 200);
+  const html = await (await fetch(`${base}/api/reports/${globalThis.reportId}/html`)).text();
+  assert.doesNotMatch(html, /x\.example|https:\/\/x/);
+  assert.match(html, /Selecione um snapshot de site/);
+});
+
+test('PATCH troca de plano e revalida seções', async () => {
+  const up = await json('PATCH', `/api/reports/${globalThis.reportId}`, { tier: 'maximo', sections: [{ type: 'cenarios', text: '- base' }] });
+  assert.equal(up.status, 200);
+  assert.equal(up.body.tier, 'maximo');
+  const down = await json('PATCH', `/api/reports/${globalThis.reportId}`, { tier: 'minimo' });
+  assert.equal(down.status, 400, 'não pode rebaixar mantendo seção de plano maior');
+});
+
+test('XSS: texto do usuário é escapado no HTML', async () => {
+  const r = await json('POST', '/api/reports', { entity_id: globalThis.entId, title: 'Teste XSS', sections: [{ type: 'texto', text: '<script>alert(1)</script>' }] });
+  const html = await (await fetch(`${base}/api/reports/${r.body.id}/html`)).text();
   assert.doesNotMatch(html, /<script>alert/);
   assert.match(html, /&lt;script&gt;/);
+});
+
+test('sugestões geram rascunho compatível com o plano', async () => {
+  const mini = await json('GET', `/api/entities/${globalThis.entId}/suggestions?tier=minimo`);
+  assert.ok(mini.body.sections.length >= 2);
+  assert.ok(mini.body.sections.every((s) => ['resumo', 'diagnostico', 'gargalos'].includes(s.type)));
+  const maxi = await json('GET', `/api/entities/${globalThis.entId}/suggestions?tier=maximo`);
+  assert.ok(maxi.body.sections.some((s) => s.type === 'plano'));
+  // o rascunho sugerido deve ser aceito pelo construtor
+  const ok = await json('POST', '/api/reports', { entity_id: globalThis.entId, title: 'Rascunho aceito', tier: 'maximo', sections: maxi.body.sections });
+  assert.equal(ok.status, 201);
+});
+
+test('lista e exclui relatórios', async () => {
+  const list = await json('GET', `/api/reports?entity_id=${globalThis.entId}`);
+  assert.ok(list.body.length >= 3);
+  const del = await json('DELETE', `/api/reports/${globalThis.reportId}`);
+  assert.equal(del.status, 204);
+  assert.equal((await json('GET', `/api/reports/${globalThis.reportId}`)).status, 404);
 });

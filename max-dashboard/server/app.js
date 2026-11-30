@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { openDatabase } from './db.js';
-import { buildReport, TIERS } from './report.js';
+import { TIERS, CONFIDENCE, SECTION_TYPES, normalizeSections, renderReport, suggestSections } from './report.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -240,16 +240,79 @@ export function createApp({ dbFile, dataDir } = {}) {
     res.json({ document_id: docId, entidades: linkedEntities(docId) });
   });
 
-  // ---------- relatório por entidade ----------
-  app.get('/api/entities/:id/report', (req, res) => {
+  // ---------- relatórios (construtor) ----------
+  const reportOut = (row) => row && { ...row, sections: JSON.parse(row.sections || '[]') };
+  const getReport = (id) => db.prepare(`SELECT r.*, e.name AS entity_name FROM reports r JOIN entities e ON e.id = r.entity_id WHERE r.id = ?`).get(id);
+  const cleanTier = (t) => (TIERS.includes(t) ? t : null);
+
+  app.get('/api/reports', (req, res) => {
+    const entityId = asId(req.query.entity_id);
+    const rows = db.prepare(`SELECT r.id, r.entity_id, r.title, r.tier, r.periodo, r.updated_at, e.name AS entity_name
+      FROM reports r JOIN entities e ON e.id = r.entity_id ${entityId ? 'WHERE r.entity_id = ?' : ''}
+      ORDER BY r.updated_at DESC, r.id DESC`).all(...(entityId ? [entityId] : []));
+    res.json(rows);
+  });
+
+  app.post('/api/reports', (req, res) => {
+    const { entity_id: entityIdRaw, title, tier: tierRaw, periodo, sections } = req.body ?? {};
+    const entityId = asId(entityIdRaw);
+    if (!entityId || !getEntity(entityId)) return res.status(400).json({ error: 'entity_id inválido' });
+    const tier = cleanTier(tierRaw) ?? 'minimo';
+    const cleanTitle = String(title ?? '').trim().slice(0, 160);
+    if (cleanTitle.length < 3) return res.status(400).json({ error: 'título é obrigatório (mín. 3 caracteres)' });
+    const norm = normalizeSections(sections ?? [], tier);
+    const info = db.prepare('INSERT INTO reports (entity_id, title, tier, periodo, sections) VALUES (?, ?, ?, ?, ?)')
+      .run(entityId, cleanTitle, tier, String(periodo ?? '').slice(0, 80), JSON.stringify(norm));
+    res.status(201).json(reportOut(getReport(Number(info.lastInsertRowid))));
+  });
+
+  app.get('/api/reports/:id', (req, res) => {
     const id = asId(req.params.id);
-    const tier = TIERS.includes(req.query.tier) ? req.query.tier : 'minimo';
-    if (!id) return res.status(404).json({ error: 'não encontrado' });
-    try {
-      res.type('html').send(buildReport(db, id, { tier, periodo: req.query.periodo ? String(req.query.periodo).slice(0, 80) : undefined }));
-    } catch (err) {
-      res.status(err.status ?? 500).json({ error: err.expose ? err.message : 'erro interno' });
-    }
+    const row = id && getReport(id);
+    if (!row) return res.status(404).json({ error: 'relatório não encontrado' });
+    res.json(reportOut(row));
+  });
+
+  app.patch('/api/reports/:id', (req, res) => {
+    const id = asId(req.params.id);
+    const row = id && getReport(id);
+    if (!row) return res.status(404).json({ error: 'relatório não encontrado' });
+    const b = req.body ?? {};
+    const tier = cleanTier(b.tier) ?? row.tier;
+    const title = b.title !== undefined ? String(b.title).trim().slice(0, 160) : row.title;
+    if (title.length < 3) return res.status(400).json({ error: 'título é obrigatório (mín. 3 caracteres)' });
+    const sections = b.sections !== undefined ? normalizeSections(b.sections, tier) : JSON.parse(row.sections);
+    if (b.tier !== undefined || b.sections !== undefined) normalizeSections(sections, tier); // revalida ao trocar de plano
+    const periodo = b.periodo !== undefined ? String(b.periodo).slice(0, 80) : row.periodo;
+    db.prepare("UPDATE reports SET title = ?, tier = ?, periodo = ?, sections = ?, updated_at = datetime('now') WHERE id = ?")
+      .run(title, tier, periodo, JSON.stringify(sections), id);
+    res.json(reportOut(getReport(id)));
+  });
+
+  app.delete('/api/reports/:id', (req, res) => {
+    const id = asId(req.params.id);
+    if (!id || !getReport(id)) return res.status(404).json({ error: 'relatório não encontrado' });
+    db.prepare('DELETE FROM reports WHERE id = ?').run(id);
+    res.status(204).end();
+  });
+
+  app.get('/api/reports/:id/html', (req, res) => {
+    const id = asId(req.params.id);
+    const row = id && getReport(id);
+    if (!row) return res.status(404).json({ error: 'relatório não encontrado' });
+    res.type('html').send(renderReport(db, reportOut(row)));
+  });
+
+  // Rascunho sugerido para preencher o construtor (o usuário revisa antes de salvar).
+  app.get('/api/entities/:id/suggestions', (req, res) => {
+    const id = asId(req.params.id);
+    if (!id || !getEntity(id)) return res.status(404).json({ error: 'entidade não encontrada' });
+    const tier = cleanTier(req.query.tier) ?? 'minimo';
+    res.json({ tier, sections: suggestSections(db, id, tier) });
+  });
+
+  app.get('/api/section-types', (_req, res) => {
+    res.json({ tiers: TIERS, confidence: CONFIDENCE, types: SECTION_TYPES });
   });
 
   // ---------- busca ----------

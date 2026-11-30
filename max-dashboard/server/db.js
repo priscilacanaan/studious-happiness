@@ -33,6 +33,17 @@ CREATE TABLE IF NOT EXISTS links (
   PRIMARY KEY (document_id, entity_id)
 );
 
+CREATE TABLE IF NOT EXISTS reports (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  entity_id   INTEGER NOT NULL REFERENCES entities(id) ON DELETE CASCADE,
+  title       TEXT NOT NULL,
+  tier        TEXT NOT NULL DEFAULT 'minimo' CHECK (tier IN ('minimo', 'medio', 'maximo')),
+  periodo     TEXT NOT NULL DEFAULT '',
+  sections    TEXT NOT NULL DEFAULT '[]',
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE INDEX IF NOT EXISTS idx_documents_type ON documents(doc_type);
 CREATE INDEX IF NOT EXISTS idx_links_entity   ON links(entity_id);
 `;

@@ -45,6 +45,7 @@ npm install
 npm --prefix client install
 npm run build:client      # gera client/dist, servido pela API
 npm start                 # http://localhost:3001
+# DATA_DIR=/caminho npm start   # banco e uploads em outro diretório
 ```
 
 Desenvolvimento com hot reload:
@@ -70,6 +71,21 @@ python3 collector/collect.py https://exemplo.com.br \
 python3 collector/collect.py https://exemplo.com.br --dry-run
 ```
 
+## Construtor de relatórios
+
+Na aba **Relatórios** o usuário monta cada relatório:
+
+1. Escolhe o cliente ou concorrente, o plano e o título.
+2. Adiciona seções pelos botões. Cada plano libera tipos diferentes:
+   - **Mínimo**: resumo, texto livre, diagnóstico de site, gargalos e ações.
+   - **Médio**: + evidências (documentos) e mapa competitivo.
+   - **Máximo**: + comparativo histórico, plano 30/60/90 e cenários.
+3. Em cada seção: escreve o texto (linhas com `- ` viram lista), marca os documentos ou concorrentes, define a confiança (alta, média ou baixa) e reordena.
+4. Pode preencher com o **rascunho sugerido** e editar a partir dele.
+5. Salva e abre o HTML para imprimir como PDF.
+
+Segurança: uma seção só usa documentos vinculados à própria entidade do relatório, e o texto é escapado no HTML.
+
 ## Endpoints principais
 
 | Método | Rota | Função |
@@ -84,6 +100,11 @@ python3 collector/collect.py https://exemplo.com.br --dry-run
 | GET | `/api/documents/:id/file` | baixar o arquivo original |
 | POST / DELETE | `/api/links` | vincular / desvincular documento e entidade |
 | GET | `/api/search?q=` | busca em documentos e entidades |
+| GET / POST | `/api/reports` | listar (`?entity_id=`) / criar relatório |
+| GET / PATCH / DELETE | `/api/reports/:id` | abrir, editar (título, plano, período, seções), excluir |
+| GET | `/api/reports/:id/html` | relatório renderizado (imprimir como PDF) |
+| GET | `/api/entities/:id/suggestions?tier=` | rascunho de seções sugerido (o usuário revisa) |
+| GET | `/api/section-types` | tipos de seção, planos e níveis de confiança |
 
 ## Segurança e limites do protótipo
 
