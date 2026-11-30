@@ -525,11 +525,12 @@
   };
 
   async function loadAll() {
-    const [entities, documents, reports] = await Promise.all([Store.list('entities'), Store.list('documents'), Store.list('reports')]);
+    const [entities, documents, reports, posts] = await Promise.all([Store.list('entities'), Store.list('documents'), Store.list('reports'), Store.list('instagram_posts')]);
+    posts.sort((a, b) => String(b.posted_at || '').localeCompare(String(a.posted_at || '')));
     entities.sort((a, b) => String(a.name).localeCompare(String(b.name), 'pt-BR'));
     documents.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
     reports.sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
-    return { entities, documents, reports };
+    return { entities, documents, reports, posts };
   }
 
   // ---------- componentes base ----------
@@ -931,10 +932,163 @@
           e('textarea', { readOnly: true, className: 'input mt-2 h-48 font-mono text-xs', value: preview.copyText, onFocus: (ev) => ev.target.select() }))));
   }
 
+  // ---------- Instagram: registro manual de posts observados em perfis públicos ----------
+  const IG_TYPES = ['foto', 'reels', 'carrossel', 'stories', 'outro'];
+  const WEEKDAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  const HOUR_BLOCKS = ['00–03', '03–06', '06–09', '09–12', '12–15', '15–18', '18–21', '21–24'];
+
+  function igStats(list) {
+    const n = list.length;
+    if (!n) return null;
+    const times = list.map((p) => new Date(p.posted_at).getTime()).filter((t) => Number.isFinite(t));
+    const spanDays = times.length ? Math.max(7, (Math.max(...times) - Math.min(...times)) / 86400000) : 7;
+    const weeks = spanDays / 7;
+    const eng = list.reduce((acc, p) => acc + (Number(p.curtidas) || 0) + (Number(p.comentarios) || 0), 0) / n;
+    const grid = Array.from({ length: 7 }, () => Array(8).fill(0));
+    const types = {};
+    const byDay = Array(7).fill(0);
+    for (const p of list) {
+      const d = new Date(p.posted_at);
+      if (!Number.isFinite(d.getTime())) continue;
+      grid[d.getDay()][Math.floor(d.getHours() / 3)] += 1;
+      byDay[d.getDay()] += 1;
+      types[p.tipo] = (types[p.tipo] || 0) + 1;
+    }
+    const best = (arr) => arr.reduce((b, v, i) => (v > arr[b] ? i : b), 0);
+    return {
+      n, perWeek: n / weeks, eng, grid, types, byDay,
+      topDay: WEEKDAYS[best(byDay)], topBlock: HOUR_BLOCKS[best(grid.flat().slice(0, 8).map((_, i) => grid.reduce((s, row) => s + row[i], 0)))],
+    };
+  }
+
+  const heatClass = (v, max) => {
+    if (!v) return 'bg-slate-50 text-slate-300';
+    const r = v / max;
+    if (r <= 0.33) return 'bg-violet-100 text-violet-800';
+    if (r <= 0.66) return 'bg-violet-300 text-violet-900';
+    return 'bg-violet-600 text-white';
+  };
+
+  // Cartões de resumo: KPIs, mapa de calor e tipos de conteúdo.
+  function IgKpis({ stats }) {
+    const items = [['Posts registrados', stats.n], ['Posts por semana', stats.perWeek.toFixed(1)], ['Engajamento médio', Math.round(stats.eng)], ['Dia com mais posts', stats.topDay]];
+    const kpi = ([label, value]) => e(Card, { key: label },
+      e('p', { className: 'text-xs font-medium uppercase tracking-wide text-slate-500' }, label),
+      e('p', { className: 'text-2xl font-bold text-violet-700' }, value));
+    return e('div', { className: 'grid grid-cols-2 gap-4 md:grid-cols-4' }, items.map(kpi));
+  }
+
+  function IgHeatmap({ stats }) {
+    const max = Math.max(1, ...stats.grid.flat());
+    const head = e('tr', null, e('th', { className: 'p-1' }), HOUR_BLOCKS.map((h) => e('th', { key: h, className: 'p-1 font-normal text-slate-500' }, h)));
+    const cell = (v, hi) => e('td', { key: hi, className: 'p-1' }, e('div', { className: cls('rounded-md px-2 py-2 font-semibold', heatClass(v, max)) }, v || ''));
+    const row = (wd, di) => e('tr', { key: wd }, e('td', { className: 'p-1 pr-3 text-left font-medium text-slate-600' }, wd), stats.grid[di].map(cell));
+    const table = e('table', { className: 'min-w-full text-center text-xs' }, e('thead', null, head), e('tbody', null, WEEKDAYS.map(row)));
+    return e(Card, { className: 'space-y-3' },
+      e('h3', { className: 'font-semibold text-slate-900' }, 'Quando publicam (dia × faixa de horário)'),
+      e('div', { className: 'overflow-x-auto' }, table),
+      e('p', { className: 'text-xs text-slate-500' }, `Faixa de horário mais usada: ${stats.topBlock}. Horários no fuso do seu navegador.`));
+  }
+
+  function IgTypes({ stats }) {
+    const row = ([t, n]) => e('div', { key: t, className: 'flex items-center gap-3 text-sm' },
+      e('span', { className: 'w-24' }, t),
+      e('div', { className: 'h-3 flex-1 rounded bg-slate-100' }, e('div', { className: 'h-3 rounded bg-violet-500', style: { width: `${(n / stats.n) * 100}%` } })),
+      e('span', { className: 'w-20 text-right text-xs text-slate-500' }, `${n} (${Math.round((n / stats.n) * 100)}%)`));
+    return e(Card, { className: 'space-y-2' },
+      e('h3', { className: 'font-semibold text-slate-900' }, 'Tipos de conteúdo'),
+      Object.entries(stats.types).sort((a, b) => b[1] - a[1]).map(row));
+  }
+
+  function IgSummary({ stats }) {
+    return e('div', { className: 'space-y-6' }, e(IgKpis, { stats }), e(IgHeatmap, { stats }), e(IgTypes, { stats }));
+  }
+
+  function IgComparison({ byEntity }) {
+    const heads = ['Cadastro', 'Tipo', 'Posts', 'Por semana', 'Engajamento médio', 'Dia mais usado', 'Faixa mais usada'];
+    const td = (v) => e('td', { className: 'py-2 pr-3' }, v);
+    const row = ({ en, st }) => e('tr', { key: en.id },
+      e('td', { className: 'py-2 pr-3 font-medium' }, en.name), td(en.kind), td(st.n), td(st.perWeek.toFixed(1)), td(Math.round(st.eng)), td(st.topDay), td(st.topBlock));
+    const table = e('table', { className: 'min-w-full text-sm' },
+      e('thead', { className: 'text-left text-xs uppercase tracking-wide text-slate-500' }, e('tr', null, heads.map((h) => e('th', { key: h, className: 'py-2 pr-3' }, h)))),
+      e('tbody', { className: 'divide-y divide-slate-100' }, byEntity.map(row)));
+    return e(Card, { className: 'space-y-3' },
+      e('h3', { className: 'font-semibold text-slate-900' }, 'Comparativo entre cadastros'),
+      e('div', { className: 'overflow-x-auto' }, table));
+  }
+
+  function InstagramView({ data, run, onError }) {
+    const today = new Date().toISOString().slice(0, 10);
+    const [filter, setFilter] = useState('');
+    const [f, setF] = useState({ entity_id: '', date: today, time: '12:00', tipo: 'foto', curtidas: '', comentarios: '', url: '', obs: '' });
+    const visible = useMemo(() => data.posts.filter((p) => !filter || p.entity_id === filter), [data.posts, filter]);
+    const stats = useMemo(() => igStats(visible), [visible]);
+    const byEntity = useMemo(() => data.entities
+      .map((en) => ({ en, st: igStats(data.posts.filter((p) => p.entity_id === en.id)) }))
+      .filter((x) => x.st), [data]);
+
+    const save = (ev) => {
+      ev.preventDefault();
+      if (!f.entity_id) return onError('Escolha o cadastro.');
+      const when = new Date(`${f.date}T${f.time}:00`);
+      if (!Number.isFinite(when.getTime())) return onError('Data ou hora inválida.');
+      run(() => Store.put('instagram_posts', newId(), {
+        entity_id: f.entity_id, posted_at: when.toISOString(), tipo: f.tipo,
+        curtidas: Math.max(0, Number(f.curtidas) || 0), comentarios: Math.max(0, Number(f.comentarios) || 0),
+        url: f.url.trim().slice(0, 300), obs: f.obs.trim().slice(0, 300),
+      }), 'Post registrado.');
+      setF({ ...f, curtidas: '', comentarios: '', url: '', obs: '' });
+    };
+
+    const entityName = (id) => (data.entities.find((x) => x.id === id) || {}).name || '—';
+
+    return e('div', { className: 'space-y-6' },
+      e(Card, { className: 'space-y-4' },
+        e('div', null,
+          e('h2', { className: 'font-semibold text-slate-900' }, 'Registrar post observado'),
+          e('p', { className: 'text-xs text-slate-500' }, 'Anote posts de perfis públicos (data, hora e engajamento visíveis). Não colete em massa: a coleta automática viola os termos do Instagram.')),
+        e('form', { onSubmit: save, className: 'grid gap-3 md:grid-cols-4' },
+          e(Field, { label: 'Cadastro' }, e('select', { className: 'input', value: f.entity_id, onChange: (ev) => setF({ ...f, entity_id: ev.target.value }) },
+            e('option', { value: '' }, 'Escolha…'), data.entities.map((en) => e('option', { key: en.id, value: en.id }, `${en.name} (${en.kind})`)))),
+          e(Field, { label: 'Data' }, e('input', { type: 'date', className: 'input', value: f.date, onChange: (ev) => setF({ ...f, date: ev.target.value }) })),
+          e(Field, { label: 'Hora' }, e('input', { type: 'time', className: 'input', value: f.time, onChange: (ev) => setF({ ...f, time: ev.target.value }) })),
+          e(Field, { label: 'Tipo' }, e('select', { className: 'input', value: f.tipo, onChange: (ev) => setF({ ...f, tipo: ev.target.value }) }, IG_TYPES.map((t) => e('option', { key: t, value: t }, t)))),
+          e(Field, { label: 'Curtidas' }, e('input', { type: 'number', min: 0, className: 'input', value: f.curtidas, onChange: (ev) => setF({ ...f, curtidas: ev.target.value }) })),
+          e(Field, { label: 'Comentários' }, e('input', { type: 'number', min: 0, className: 'input', value: f.comentarios, onChange: (ev) => setF({ ...f, comentarios: ev.target.value }) })),
+          e(Field, { label: 'Link (opcional)' }, e('input', { className: 'input', value: f.url, onChange: (ev) => setF({ ...f, url: ev.target.value }), placeholder: 'https://www.instagram.com/p/…' })),
+          e(Field, { label: 'Observação' }, e('input', { className: 'input', value: f.obs, onChange: (ev) => setF({ ...f, obs: ev.target.value }) })),
+          e('div', { className: 'flex items-end' }, e('button', { className: 'btn w-full', disabled: !f.entity_id }, 'Registrar post'))),
+      ),
+
+      e('div', { className: 'flex flex-wrap items-center gap-3' },
+        e('p', { className: 'label mb-0' }, 'Visualizar'),
+        e('select', { className: 'input w-64', value: filter, onChange: (ev) => setFilter(ev.target.value) },
+          e('option', { value: '' }, 'Todos os cadastros'), data.entities.map((en) => e('option', { key: en.id, value: en.id }, en.name)))),
+
+      !stats && e(Card, { className: 'text-sm text-slate-500' }, 'Nenhum post registrado ainda para este filtro.'),
+
+      stats && e(IgSummary, { stats }),
+
+      byEntity.length > 1 && !filter && e(IgComparison, { byEntity }),
+
+      e(Card, { className: 'space-y-3' },
+        e('h3', { className: 'font-semibold text-slate-900' }, 'Posts registrados'),
+        e('ul', { className: 'divide-y divide-slate-100' }, visible.slice(0, 50).map((p) =>
+          e('li', { key: p.id, className: 'flex flex-wrap items-center justify-between gap-2 py-2 text-sm' },
+            e('div', null,
+              e('span', { className: 'font-medium' }, entityName(p.entity_id)), ' · ',
+              e('span', null, new Date(p.posted_at).toLocaleString('pt-BR')), ' · ',
+              e('span', { className: 'badge' }, p.tipo), ' · ',
+              e('span', { className: 'text-slate-600' }, `${p.curtidas || 0} curtidas, ${p.comentarios || 0} comentários`),
+              p.obs && e('span', { className: 'text-slate-500' }, ` · ${p.obs}`)),
+            e(ConfirmButton, { label: 'Excluir', onConfirm: () => run(() => Store.del('instagram_posts', p.id), 'Post removido.') }))),
+        visible.length === 0 && e('li', { className: 'py-2 text-xs text-slate-400' }, 'Nenhum post.'))));
+  }
+
   // ---------- app ----------
   function App() {
     const [storage, setStorage] = useState('carregando…');
-    const [data, setData] = useState({ entities: [], documents: [], reports: [] });
+    const [data, setData] = useState({ entities: [], documents: [], reports: [], posts: [] });
     const [view, setView] = useState('painel');
     const [presentIds, setPresentIds] = useState(null);
     const present = useCallback((ids) => { setPresentIds(ids); setView('apresentacao'); }, []);
@@ -971,7 +1125,7 @@
             e('p', { className: 'text-xs uppercase tracking-[0.2em] text-violet-100/70' }, 'Plano Máximo'),
             e('h1', { className: 'text-2xl font-bold' }, 'Inteligência de mercado · Dashboard')),
           e('div', { className: 'flex items-center gap-2' },
-            [['painel', 'Painel'], ['relatorios', 'Relatórios'], ['apresentacao', 'Apresentação']].map(([v, label]) =>
+            [['painel', 'Painel'], ['relatorios', 'Relatórios'], ['apresentacao', 'Apresentação'], ['instagram', 'Instagram']].map(([v, label]) =>
               e('button', { key: v, onClick: () => setView(v),
                 className: cls('rounded-lg px-3 py-1.5 text-sm font-medium transition', view === v ? 'bg-white text-violet-700' : 'text-white hover:bg-white/10') }, label)),
             e('button', { className: 'rounded-lg px-3 py-1.5 text-sm font-medium text-white hover:bg-white/10', onClick: reload }, 'Atualizar')))),
@@ -983,6 +1137,7 @@
           e('button', { className: 'text-xs underline', onClick: () => setMsg(null) }, 'fechar')),
         view === 'painel' && e(PainelView, { data, run, onOpen: setOpenDocId, onError, onPresent: present }),
         view === 'apresentacao' && e(PresentationView, { data, ids: presentIds, onChoose: setPresentIds }),
+        view === 'instagram' && e(InstagramView, { data, run, onError }),
         view === 'relatorios' && e(RelatoriosView, { data, run, onPreview: setPreview })),
       openDocId && e(DocDetail, { id: openDocId, data, run, onClose: () => setOpenDocId(null) }),
       preview && e(PreviewModal, { preview, onClose: () => setPreview(null) }));
