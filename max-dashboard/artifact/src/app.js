@@ -143,74 +143,138 @@
       e('p', { className: 'text-xs text-slate-500' }, `Páginas lidas: ${(j.pages || []).length} · erros: ${(j.errors || []).length}`));
   }
 
+  const hostOf = (raw) => {
+    try { return new URL(normalizeUrl(raw)).hostname.replace(/^www\./, ''); } catch (_) { return ''; }
+  };
+
   function ScanPanel({ data, run, onError }) {
-    const [entityId, setEntityId] = useState('');
-    const [site, setSite] = useState('');
-    const [cmd, setCmd] = useState('');
+    const [sel, setSel] = useState([]);
+    const [drafts, setDrafts] = useState({});
+    const [cmds, setCmds] = useState('');
+    const [shown, setShown] = useState(null); // ids apresentados
     const [busy, setBusy] = useState(false);
-    const en = data.entities.find((x) => x.id === entityId) || null;
-    const scans = en ? data.documents.filter((d) => d.doc_type === 'scan' && (d.entity_ids || []).includes(en.id)) : [];
 
-    useEffect(() => { setSite(en ? en.domain || '' : ''); setCmd(''); }, [entityId]); // troca de cadastro
+    const latestScan = (id) => data.documents
+      .filter((d) => d.doc_type === 'scan' && (d.entity_ids || []).includes(id) && parseScan(d))
+      .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))[0] || null;
+    const siteOf = (en) => (drafts[en.id] !== undefined ? drafts[en.id] : en.domain || '');
+    const toggle = (id) => setSel((x) => (x.includes(id) ? x.filter((i) => i !== id) : [...x, id]));
+    const allIds = data.entities.map((x) => x.id);
 
-    const saveSite = () => {
-      if (!en) return;
-      const url = normalizeUrl(site);
-      if (!url) return onError('Site inválido.');
-      run(() => Store.put('entities', en.id, { ...en, domain: url }), 'Site gravado no cadastro.');
+    const saveSite = (en) => {
+      const url = normalizeUrl(siteOf(en));
+      if (!url) return onError(`Site inválido para ${en.name}.`);
+      run(async () => {
+        await Store.put('entities', en.id, { ...en, domain: url });
+        setDrafts((d) => { const c = { ...d }; delete c[en.id]; return c; });
+      }, 'Site gravado.');
     };
-    const runScan = () => {
-      const url = normalizeUrl(site);
-      if (!en) return onError('Escolha um cadastro.');
-      if (!url) return onError('Informe o site.');
-      setCmd(`python3 collector/scan.py ${url} --name "${en.name.replace(/"/g, '')}" --out scan-${slugify(en.name)}.json`);
+
+    const targets = () => (sel.length ? data.entities.filter((x) => sel.includes(x.id)) : data.entities);
+
+    const gerarComandos = () => {
+      const list = targets();
+      const lines = [];
+      const semSite = [];
+      for (const en of list) {
+        const url = normalizeUrl(en.domain);
+        if (!url) { semSite.push(en.name); continue; }
+        lines.push(`python3 collector/scan.py ${url} --name "${en.name.replace(/"/g, '')}" --out scan-${slugify(en.name)}.json`);
+      }
+      if (!lines.length) return onError('Nenhum cadastro com site gravado. Grave o site primeiro.');
+      setCmds(lines.join('\n'));
+      if (semSite.length) onError(`Sem site, fora dos comandos: ${semSite.join(', ')}.`);
     };
-    const importScan = async (file) => {
-      if (!en || !file) return;
+
+    const importar = async (files) => {
+      const list = [...files];
+      if (!list.length) return;
       setBusy(true);
+      const erros = [];
+      let ok = 0;
       try {
-        const text = await new Promise((resolve, reject) => {
-          const r = new FileReader();
-          r.onload = () => resolve(String(r.result));
-          r.onerror = () => reject(new Error('Não foi possível ler o arquivo.'));
-          r.readAsText(file);
-        });
-        const j = JSON.parse(text);
-        if (!j || j.schema !== 'max.scan.v1') throw new Error('Arquivo não é um scan do MÁXIMO (schema max.scan.v1).');
-        const doc = {
-          title: `Scan · ${j.name || j.host || en.name}`, doc_type: 'scan', tags: 'scan,presenca-digital',
-          original_name: file.name, mime: 'application/json', size: file.size, source_url: j.url || null,
-          content_text: text.slice(0, MAX_TEXT), entity_ids: [en.id], created_at: new Date().toISOString(),
-        };
-        await run(() => Store.put('documents', newId(), doc), 'Scan importado e vinculado.');
-      } catch (err) {
-        onError(err.message);
+        for (const file of list) {
+          try {
+            const text = await new Promise((resolve, reject) => {
+              const r = new FileReader();
+              r.onload = () => resolve(String(r.result));
+              r.onerror = () => reject(new Error('leitura falhou'));
+              r.readAsText(file);
+            });
+            const j = JSON.parse(text);
+            if (!j || j.schema !== 'max.scan.v1') throw new Error('não é um scan do MÁXIMO');
+            const h = hostOf(j.url);
+            let en = data.entities.find((x) => hostOf(x.domain) === h);
+            if (!en && sel.length === 1) en = data.entities.find((x) => x.id === sel[0]);
+            if (!en) throw new Error(`site ${h} não corresponde a nenhum cadastro (grave o site do cadastro)`);
+            const doc = {
+              title: `Scan · ${j.name || h}`, doc_type: 'scan', tags: 'scan,presenca-digital',
+              original_name: file.name, mime: 'application/json', size: file.size, source_url: j.url || null,
+              content_text: text.slice(0, MAX_TEXT), entity_ids: [en.id], created_at: new Date().toISOString(),
+            };
+            await Store.put('documents', newId(), doc);
+            ok += 1;
+          } catch (err) {
+            erros.push(`${file.name}: ${err.message}`);
+          }
+        }
+        await run(async () => {}, `${ok} scan(s) importado(s).`);
+        if (erros.length) onError(erros.join(' | '));
       } finally {
         setBusy(false);
       }
     };
 
+    const shownEntities = (shown || []).map((id) => data.entities.find((x) => x.id === id)).filter(Boolean);
+
     return e(Card, { className: 'space-y-4' },
-      e('h2', { className: 'font-semibold text-slate-900' }, 'Scan de presença digital'),
-      e('p', { className: 'text-xs text-slate-500' }, 'Encontra redes sociais, WhatsApp, e-mail, telefone e formulário de contato no site. Roda na sua máquina e o resultado volta para cá.'),
-      e(Field, { label: 'Cadastro' }, e('select', { className: 'input', value: entityId, onChange: (ev) => setEntityId(ev.target.value) },
-        e('option', { value: '' }, 'Escolha um cadastro…'), data.entities.map((x) => e('option', { key: x.id, value: x.id }, `${x.name} (${x.kind})`)))),
-      en && e('div', { className: 'space-y-3' },
-        e(Field, { label: 'Site' }, e('input', { className: 'input', value: site, onChange: (ev) => setSite(ev.target.value), placeholder: 'https://www.exemplo.com.br' })),
-        e('div', { className: 'flex flex-wrap gap-2' },
-          e('button', { className: 'btn-ghost', onClick: saveSite }, 'Gravar site'),
-          e('button', { className: 'btn', onClick: runScan }, 'Rodar (gerar comando)')),
-        cmd && e('div', { className: 'space-y-2' },
-          e('p', { className: 'text-xs text-slate-600' }, 'Rode este comando no terminal, dentro da pasta do repositório. Depois importe o arquivo gerado abaixo.'),
-          e('textarea', { readOnly: true, className: 'input h-20 font-mono text-xs', value: cmd, onFocus: (ev) => ev.target.select() })),
-        e('div', null,
-          e('p', { className: 'label' }, 'Importar resultado (scan-*.json)'),
-          e('input', { type: 'file', accept: '.json,application/json', disabled: busy, onChange: (ev) => importScan(ev.target.files[0]), className: 'block w-full text-sm' })),
-        scans.length > 0 && e('div', { className: 'space-y-2' },
-          e('p', { className: 'label' }, `Scans deste cadastro (${scans.length})`),
-          scans.map((d) => e('details', { key: d.id, className: 'rounded-lg border border-slate-200 p-3' },
-            e('summary', { className: 'cursor-pointer text-sm font-medium' }, `${d.title} · ${fmtDate(d.created_at)}`),
-            e('div', { className: 'mt-3' }, e(ScanSummary, { text: d.content_text })))))));
+      e('div', null,
+        e('h2', { className: 'font-semibold text-slate-900' }, 'Presença digital'),
+        e('p', { className: 'text-xs text-slate-500' }, 'Clientes e concorrentes juntos. Grave o site de cada um, gere os comandos, rode na sua máquina e importe os JSONs de volta.')),
+      e('div', { className: 'flex flex-wrap gap-2' },
+        e('button', { className: 'btn', onClick: () => setShown(sel.length ? sel : allIds) }, 'Apresentar'),
+        e('button', { className: 'btn-ghost', onClick: gerarComandos }, 'Gerar comandos'),
+        e('button', { className: 'btn-ghost', onClick: () => setSel(sel.length === allIds.length ? [] : allIds) }, sel.length === allIds.length && allIds.length ? 'Desmarcar todos' : 'Marcar todos'),
+        e('span', { className: 'self-center text-xs text-slate-500' }, sel.length ? `${sel.length} selecionado(s)` : 'Nenhum selecionado: ações valem para todos')),
+      data.entities.length === 0 && e('p', { className: 'text-xs text-slate-400' }, 'Cadastre clientes e concorrentes primeiro.'),
+      data.entities.length > 0 && e('div', { className: 'overflow-x-auto' },
+        e('table', { className: 'min-w-full text-sm' },
+          e('thead', { className: 'text-left text-xs uppercase tracking-wide text-slate-500' },
+            e('tr', null, ['', 'Nome', 'Tipo', 'Site', 'Último scan', ''].map((h, i) => e('th', { key: i, className: 'py-2 pr-3' }, h)))),
+          e('tbody', { className: 'divide-y divide-slate-100' },
+            data.entities.map((en) => {
+              const last = latestScan(en.id);
+              const dirty = drafts[en.id] !== undefined && drafts[en.id] !== (en.domain || '');
+              return e('tr', { key: en.id },
+                e('td', { className: 'py-2 pr-3' }, e('input', { type: 'checkbox', checked: sel.includes(en.id), onChange: () => toggle(en.id) })),
+                e('td', { className: 'py-2 pr-3 font-medium' }, en.name),
+                e('td', { className: 'py-2 pr-3' }, e('span', { className: cls('badge', en.kind === 'cliente' && 'bg-emerald-50 text-emerald-700 ring-emerald-500/20') }, en.kind)),
+                e('td', { className: 'py-2 pr-3' }, e('input', { className: 'input min-w-[200px]', value: siteOf(en), placeholder: 'https://', onChange: (ev) => setDrafts((d) => ({ ...d, [en.id]: ev.target.value })) })),
+                e('td', { className: 'py-2 pr-3 text-xs' }, last ? e('span', { className: 'text-emerald-700' }, fmtDate(last.created_at)) : e('span', { className: 'text-slate-400' }, 'pendente')),
+                e('td', { className: 'py-2 pr-3' }, dirty && e('button', { className: 'btn-ghost', onClick: () => saveSite(en) }, 'Gravar site')));
+            })))),
+      cmds && e('div', { className: 'space-y-2' },
+        e('p', { className: 'text-xs text-slate-600' }, 'Cole no terminal, dentro da pasta do repositório (Python 3, sem instalar nada):'),
+        e('textarea', { readOnly: true, className: 'input h-32 font-mono text-xs', value: cmds, onFocus: (ev) => ev.target.select() })),
+      e('div', null,
+        e('p', { className: 'label' }, 'Importar resultados (um ou vários scan-*.json)'),
+        e('input', { type: 'file', multiple: true, accept: '.json,application/json', disabled: busy, onChange: (ev) => importar(ev.target.files), className: 'block w-full text-sm' }),
+        e('p', { className: 'mt-1 text-xs text-slate-400' }, 'O JSON é vinculado ao cadastro cujo site corresponde ao domínio do scan.')),
+      shown && e('div', { className: 'space-y-3 border-t border-slate-100 pt-4' },
+        e('div', { className: 'flex items-center justify-between' },
+          e('p', { className: 'font-semibold text-slate-900' }, `Apresentação · ${shownEntities.length} cadastro(s)`),
+          e('button', { className: 'btn-ghost', onClick: () => setShown(null) }, 'Fechar apresentação')),
+        shownEntities.map((en) => {
+          const last = latestScan(en.id);
+          return e('div', { key: en.id, className: 'rounded-lg border border-slate-200 p-4' },
+            e('div', { className: 'mb-2 flex items-center gap-2' },
+              e('span', { className: 'font-semibold' }, en.name),
+              e('span', { className: 'badge' }, en.kind),
+              en.domain && e('span', { className: 'text-xs text-slate-500' }, en.domain)),
+            last
+              ? e(ScanSummary, { text: last.content_text })
+              : e('p', { className: 'text-xs text-slate-400' }, 'Sem scan importado. Gere o comando e importe o JSON.'));
+        })));
   }
 
   // ---------- renderização do relatório (HTML seguro: tudo passa por esc) ----------
@@ -605,9 +669,9 @@
       e('div', { className: 'grid gap-6 lg:grid-cols-3' },
         e('div', { className: 'space-y-6' },
           e(Card, null, e(UploadForm, { data, run, onError })),
-          e(EntityPanel, { data, run }),
-          e(ScanPanel, { data, run, onError })),
-        e('div', { className: 'lg:col-span-2' }, e(DocTable, { data, onOpen }))));
+          e(EntityPanel, { data, run })),
+        e('div', { className: 'lg:col-span-2' }, e(DocTable, { data, onOpen }))),
+      e(ScanPanel, { data, run, onError }));
   }
 
   // ---------- relatórios (construtor) ----------
