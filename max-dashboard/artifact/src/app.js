@@ -164,6 +164,9 @@
   // Executor local (scripts/collector/rodar_local.py). Só funciona na cópia local da página:
   // o Claude bloqueia o acesso a localhost, então aqui o botão mostra "indisponível".
   const RUNNER = 'http://127.0.0.1:8765';
+  const AUTO_KEY = 'max-auto-scan';
+  const STALE_DAYS = 7;
+  const readAuto = () => { try { return localStorage.getItem(AUTO_KEY) === '1'; } catch (_) { return false; } };
   async function runnerOnline() {
     try {
       const c = new AbortController();
@@ -184,6 +187,8 @@
 
   function ScanPanel({ data, run, onError, onPresent }) {
     const [runner, setRunner] = useState(null); // null = verificando, true, false
+    const [auto, setAuto] = useState(readAuto);
+    const autoRan = React.useRef(false);
     const [progress, setProgress] = useState('');
     useEffect(() => { runnerOnline().then(setRunner); }, []);
     const [sel, setSel] = useState([]);
@@ -207,8 +212,7 @@
     };
 
     // Roda o scan no computador (executor local) e grava o resultado no cadastro.
-    const rodar = async () => {
-      const list = targets().filter((x) => normalizeUrl(x.domain));
+    const rodarLista = async (list) => {
       if (!list.length) return onError('Nenhum cadastro com site gravado. Grave o site primeiro.');
       const online = await runnerOnline();
       setRunner(online);
@@ -241,6 +245,26 @@
         setBusy(false);
         setProgress('');
       }
+    };
+
+    const rodar = () => rodarLista(targets().filter((x) => normalizeUrl(x.domain)));
+
+    // Atualização automática: ao abrir com o executor ligado, roda os cadastros sem scan ou com scan antigo.
+    const staleList = data.entities.filter((en) => {
+      if (!normalizeUrl(en.domain)) return false;
+      const last = latestScan(en.id);
+      return !last || Date.now() - new Date(last.created_at).getTime() > STALE_DAYS * 86400000;
+    });
+    useEffect(() => {
+      if (runner === true && auto && !autoRan.current && staleList.length) {
+        autoRan.current = true;
+        rodarLista(staleList);
+      }
+    }, [runner, auto, staleList.length]); // eslint-disable-line react-hooks/exhaustive-deps
+    const toggleAuto = () => {
+      const next = !auto;
+      setAuto(next);
+      try { localStorage.setItem(AUTO_KEY, next ? '1' : '0'); } catch (_) { /* sem localStorage */ }
     };
 
     // Gera os comandos e abre a apresentação.
@@ -305,7 +329,11 @@
         e('p', { className: 'mt-1 text-xs ' + (runner ? 'text-emerald-700' : 'text-amber-700') },
           runner === null ? 'Verificando executor local…'
             : runner ? 'Executor local conectado.'
-            : 'Executor local desligado. Para rodar aqui, use a cópia local da página com o atalho iniciar. Nesta página do Claude, o botão fica indisponível.')),
+            : 'Executor local desligado. Para rodar aqui, use a cópia local da página com o atalho iniciar. Nesta página do Claude, o botão fica indisponível.'),
+        e('label', { className: 'mt-2 flex items-center gap-2 text-xs text-slate-600' },
+          e('input', { type: 'checkbox', checked: auto, onChange: toggleAuto }),
+          `Atualizar sites automaticamente ao abrir (scans com mais de ${STALE_DAYS} dias ou nunca coletados)`,
+          staleList.length > 0 && e('span', { className: 'badge' }, `${staleList.length} pendente(s)`))),
       e('div', { className: 'flex flex-wrap items-center gap-2' },
         e('button', { className: 'btn', onClick: rodar, disabled: busy || runner !== true },
           busy ? progress : 'Rodar scan local'),
