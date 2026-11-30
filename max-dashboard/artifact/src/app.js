@@ -151,7 +151,7 @@
     const [sel, setSel] = useState([]);
     const [drafts, setDrafts] = useState({});
     const [cmds, setCmds] = useState('');
-    const [shown, setShown] = useState(null); // ids apresentados
+    const [shown, setShown] = useState(null); // ids apresentados no dashboard
     const [busy, setBusy] = useState(false);
 
     const latestScan = (id) => data.documents
@@ -160,6 +160,12 @@
     const siteOf = (en) => (drafts[en.id] !== undefined ? drafts[en.id] : en.domain || '');
     const toggle = (id) => setSel((x) => (x.includes(id) ? x.filter((i) => i !== id) : [...x, id]));
     const allIds = data.entities.map((x) => x.id);
+    const targets = () => (sel.length ? data.entities.filter((x) => sel.includes(x.id)) : data.entities);
+
+    const commandFor = (en) => {
+      const url = normalizeUrl(en.domain);
+      return url ? `python3 collector/scan.py ${url} --name "${en.name.replace(/"/g, '')}" --out scan-${slugify(en.name)}.json` : null;
+    };
 
     const saveSite = (en) => {
       const url = normalizeUrl(siteOf(en));
@@ -170,28 +176,24 @@
       }, 'Site gravado.');
     };
 
-    const targets = () => (sel.length ? data.entities.filter((x) => sel.includes(x.id)) : data.entities);
-
+    // Gera os comandos e já apresenta os cadastros no dashboard.
     const gerarComandos = () => {
       const list = targets();
-      const lines = [];
-      const semSite = [];
-      for (const en of list) {
-        const url = normalizeUrl(en.domain);
-        if (!url) { semSite.push(en.name); continue; }
-        lines.push(`python3 collector/scan.py ${url} --name "${en.name.replace(/"/g, '')}" --out scan-${slugify(en.name)}.json`);
-      }
+      const lines = list.map(commandFor).filter(Boolean);
+      const semSite = list.filter((x) => !normalizeUrl(x.domain)).map((x) => x.name);
       if (!lines.length) return onError('Nenhum cadastro com site gravado. Grave o site primeiro.');
       setCmds(lines.join('\n'));
+      setShown(list.map((x) => x.id));
       if (semSite.length) onError(`Sem site, fora dos comandos: ${semSite.join(', ')}.`);
     };
 
+    // Importa um ou vários JSONs e apresenta os cadastros afetados.
     const importar = async (files) => {
       const list = [...files];
       if (!list.length) return;
       setBusy(true);
       const erros = [];
-      let ok = 0;
+      const touched = [];
       try {
         for (const file of list) {
           try {
@@ -207,40 +209,47 @@
             let en = data.entities.find((x) => hostOf(x.domain) === h);
             if (!en && sel.length === 1) en = data.entities.find((x) => x.id === sel[0]);
             if (!en) throw new Error(`site ${h} não corresponde a nenhum cadastro (grave o site do cadastro)`);
-            const doc = {
+            await Store.put('documents', newId(), {
               title: `Scan · ${j.name || h}`, doc_type: 'scan', tags: 'scan,presenca-digital',
               original_name: file.name, mime: 'application/json', size: file.size, source_url: j.url || null,
               content_text: text.slice(0, MAX_TEXT), entity_ids: [en.id], created_at: new Date().toISOString(),
-            };
-            await Store.put('documents', newId(), doc);
-            ok += 1;
+            });
+            touched.push(en.id);
           } catch (err) {
             erros.push(`${file.name}: ${err.message}`);
           }
         }
-        await run(async () => {}, `${ok} scan(s) importado(s).`);
+        await run(async () => {}, `${touched.length} scan(s) importado(s).`);
+        if (touched.length) setShown([...new Set(touched)]);
         if (erros.length) onError(erros.join(' | '));
       } finally {
         setBusy(false);
       }
     };
 
-    const shownEntities = (shown || []).map((id) => data.entities.find((x) => x.id === id)).filter(Boolean);
+    const presented = (shown || []).map((id) => data.entities.find((x) => x.id === id)).filter(Boolean);
+    const cell = (v) => e('td', { className: 'py-2 pr-3 text-center' }, v);
+
+    // Resumo dos canais de um scan, em contagens.
+    const counts = (j) => ({
+      redes: (j.social || []).length, wa: (j.whatsapp || []).length, mails: (j.emails || []).length,
+      phones: (j.phones || []).length, forms: (j.forms || []).length,
+    });
 
     return e(Card, { className: 'space-y-4' },
       e('div', null,
         e('h2', { className: 'font-semibold text-slate-900' }, 'Presença digital'),
-        e('p', { className: 'text-xs text-slate-500' }, 'Clientes e concorrentes juntos. Grave o site de cada um, gere os comandos, rode na sua máquina e importe os JSONs de volta.')),
-      e('div', { className: 'flex flex-wrap gap-2' },
-        e('button', { className: 'btn', onClick: () => setShown(sel.length ? sel : allIds) }, 'Apresentar'),
-        e('button', { className: 'btn-ghost', onClick: gerarComandos }, 'Gerar comandos'),
+        e('p', { className: 'text-xs text-slate-500' }, 'Clientes e concorrentes juntos. Grave o site, gere os comandos, rode na sua máquina e importe os JSONs. A apresentação aparece aqui.')),
+      e('div', { className: 'flex flex-wrap items-center gap-2' },
+        e('button', { className: 'btn', onClick: gerarComandos }, 'Gerar comandos'),
+        e('button', { className: 'btn-ghost', onClick: () => setShown(sel.length ? sel : allIds) }, 'Apresentar'),
         e('button', { className: 'btn-ghost', onClick: () => setSel(sel.length === allIds.length ? [] : allIds) }, sel.length === allIds.length && allIds.length ? 'Desmarcar todos' : 'Marcar todos'),
-        e('span', { className: 'self-center text-xs text-slate-500' }, sel.length ? `${sel.length} selecionado(s)` : 'Nenhum selecionado: ações valem para todos')),
+        e('span', { className: 'text-xs text-slate-500' }, sel.length ? `${sel.length} selecionado(s)` : 'Nenhum selecionado: vale para todos')),
       data.entities.length === 0 && e('p', { className: 'text-xs text-slate-400' }, 'Cadastre clientes e concorrentes primeiro.'),
       data.entities.length > 0 && e('div', { className: 'overflow-x-auto' },
         e('table', { className: 'min-w-full text-sm' },
           e('thead', { className: 'text-left text-xs uppercase tracking-wide text-slate-500' },
-            e('tr', null, ['', 'Nome', 'Tipo', 'Site', 'Último scan', ''].map((h, i) => e('th', { key: i, className: 'py-2 pr-3' }, h)))),
+            e('tr', null, ['', 'Nome', 'Tipo', 'Site', 'Último scan'].map((h, i) => e('th', { key: i, className: 'py-2 pr-3' }, h)))),
           e('tbody', { className: 'divide-y divide-slate-100' },
             data.entities.map((en) => {
               const last = latestScan(en.id);
@@ -248,10 +257,11 @@
               return e('tr', { key: en.id },
                 e('td', { className: 'py-2 pr-3' }, e('input', { type: 'checkbox', checked: sel.includes(en.id), onChange: () => toggle(en.id) })),
                 e('td', { className: 'py-2 pr-3 font-medium' }, en.name),
-                e('td', { className: 'py-2 pr-3' }, e('span', { className: cls('badge', en.kind === 'cliente' && 'bg-emerald-50 text-emerald-700 ring-emerald-500/20') }, en.kind)),
-                e('td', { className: 'py-2 pr-3' }, e('input', { className: 'input min-w-[200px]', value: siteOf(en), placeholder: 'https://', onChange: (ev) => setDrafts((d) => ({ ...d, [en.id]: ev.target.value })) })),
-                e('td', { className: 'py-2 pr-3 text-xs' }, last ? e('span', { className: 'text-emerald-700' }, fmtDate(last.created_at)) : e('span', { className: 'text-slate-400' }, 'pendente')),
-                e('td', { className: 'py-2 pr-3' }, dirty && e('button', { className: 'btn-ghost', onClick: () => saveSite(en) }, 'Gravar site')));
+                e('td', { className: 'py-2 pr-3' }, e('span', { className: 'badge' }, en.kind)),
+                e('td', { className: 'py-2 pr-3' }, e('div', { className: 'flex gap-2' },
+                  e('input', { className: 'input min-w-[220px]', value: siteOf(en), placeholder: 'https://', onChange: (ev) => setDrafts((d) => ({ ...d, [en.id]: ev.target.value })) }),
+                  dirty && e('button', { className: 'btn-ghost', onClick: () => saveSite(en) }, 'Gravar'))),
+                e('td', { className: 'py-2 pr-3 text-xs' }, last ? e('span', { className: 'text-emerald-700' }, fmtDate(last.created_at)) : e('span', { className: 'text-slate-400' }, 'pendente')));
             })))),
       cmds && e('div', { className: 'space-y-2' },
         e('p', { className: 'text-xs text-slate-600' }, 'Cole no terminal, dentro da pasta do repositório (Python 3, sem instalar nada):'),
@@ -259,22 +269,38 @@
       e('div', null,
         e('p', { className: 'label' }, 'Importar resultados (um ou vários scan-*.json)'),
         e('input', { type: 'file', multiple: true, accept: '.json,application/json', disabled: busy, onChange: (ev) => importar(ev.target.files), className: 'block w-full text-sm' }),
-        e('p', { className: 'mt-1 text-xs text-slate-400' }, 'O JSON é vinculado ao cadastro cujo site corresponde ao domínio do scan.')),
-      shown && e('div', { className: 'space-y-3 border-t border-slate-100 pt-4' },
+        e('p', { className: 'mt-1 text-xs text-slate-400' }, 'Cada JSON é vinculado ao cadastro cujo site corresponde ao domínio do scan.')),
+      presented.length > 0 && e('div', { className: 'space-y-4 border-t border-slate-100 pt-4' },
         e('div', { className: 'flex items-center justify-between' },
-          e('p', { className: 'font-semibold text-slate-900' }, `Apresentação · ${shownEntities.length} cadastro(s)`),
-          e('button', { className: 'btn-ghost', onClick: () => setShown(null) }, 'Fechar apresentação')),
-        shownEntities.map((en) => {
-          const last = latestScan(en.id);
-          return e('div', { key: en.id, className: 'rounded-lg border border-slate-200 p-4' },
-            e('div', { className: 'mb-2 flex items-center gap-2' },
-              e('span', { className: 'font-semibold' }, en.name),
-              e('span', { className: 'badge' }, en.kind),
-              en.domain && e('span', { className: 'text-xs text-slate-500' }, en.domain)),
-            last
-              ? e(ScanSummary, { text: last.content_text })
-              : e('p', { className: 'text-xs text-slate-400' }, 'Sem scan importado. Gere o comando e importe o JSON.'));
-        })));
+          e('p', { className: 'font-semibold text-slate-900' }, `Apresentação · ${presented.length} cadastro(s)`),
+          e('button', { className: 'btn-ghost', onClick: () => setShown(null) }, 'Fechar')),
+        e('div', { className: 'overflow-x-auto' },
+          e('table', { className: 'min-w-full text-sm' },
+            e('thead', { className: 'text-left text-xs uppercase tracking-wide text-slate-500' },
+              e('tr', null, ['Cadastro', 'Tipo', 'Redes', 'WhatsApp', 'E-mails', 'Telefones', 'Formulários', 'Status'].map((h) => e('th', { key: h, className: 'py-2 pr-3' }, h)))),
+            e('tbody', { className: 'divide-y divide-slate-100' },
+              presented.map((en) => {
+                const last = latestScan(en.id);
+                const c = last ? counts(parseScan(last)) : null;
+                return e('tr', { key: en.id },
+                  e('td', { className: 'py-2 pr-3 font-medium' }, en.name),
+                  e('td', { className: 'py-2 pr-3' }, en.kind),
+                  cell(c ? c.redes : '—'), cell(c ? c.wa : '—'), cell(c ? c.mails : '—'), cell(c ? c.phones : '—'), cell(c ? c.forms : '—'),
+                  e('td', { className: 'py-2 pr-3 text-xs' }, last ? e('span', { className: 'text-emerald-700' }, `scan de ${fmtDate(last.created_at)}`) : e('span', { className: 'text-amber-700' }, commandFor(en) ? 'aguardando scan' : 'sem site')));
+              }))),
+          e('div', { className: 'mt-4 space-y-4' },
+            presented.map((en) => {
+              const last = latestScan(en.id);
+              return e('div', { key: en.id, className: 'rounded-lg border border-slate-200 p-4' },
+                e('div', { className: 'mb-2 flex flex-wrap items-center gap-2' },
+                  e('span', { className: 'font-semibold' }, en.name), e('span', { className: 'badge' }, en.kind),
+                  en.domain && e('span', { className: 'text-xs text-slate-500' }, en.domain)),
+                last
+                  ? e(ScanSummary, { text: last.content_text })
+                  : e('p', { className: 'text-xs text-slate-500' }, commandFor(en)
+                      ? `Ainda sem scan. Comando: ${commandFor(en)}`
+                      : 'Grave o site do cadastro para gerar o comando.'));
+            })))));
   }
 
   // ---------- renderização do relatório (HTML seguro: tudo passa por esc) ----------
