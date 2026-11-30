@@ -941,7 +941,8 @@
     const n = list.length;
     if (!n) return null;
     const times = list.map((p) => new Date(p.posted_at).getTime()).filter((t) => Number.isFinite(t));
-    const spanDays = times.length ? Math.max(7, (Math.max(...times) - Math.min(...times)) / 86400000) : 7;
+    const observedDays = times.length ? (Math.max(...times) - Math.min(...times)) / 86400000 : 0;
+    const spanDays = Math.max(7, observedDays);
     const weeks = spanDays / 7;
     const eng = list.reduce((acc, p) => acc + (Number(p.curtidas) || 0) + (Number(p.comentarios) || 0), 0) / n;
     const grid = Array.from({ length: 7 }, () => Array(8).fill(0));
@@ -956,7 +957,7 @@
     }
     const best = (arr) => arr.reduce((b, v, i) => (v > arr[b] ? i : b), 0);
     return {
-      n, perWeek: n / weeks, eng, grid, types, byDay,
+      n, perWeek: n / weeks, eng, grid, types, byDay, observedDays,
       topDay: WEEKDAYS[best(byDay)], topBlock: HOUR_BLOCKS[best(grid.flat().slice(0, 8).map((_, i) => grid.reduce((s, row) => s + row[i], 0)))],
     };
   }
@@ -998,6 +999,18 @@
     return e(Card, { className: 'space-y-2' },
       e('h3', { className: 'font-semibold text-slate-900' }, 'Tipos de conteúdo'),
       Object.entries(stats.types).sort((a, b) => b[1] - a[1]).map(row));
+  }
+
+  // Orientações fixas e alerta automático de amostra pequena.
+  function IgNotes({ stats }) {
+    const small = stats && stats.observedDays < 14;
+    return e('div', { className: 'space-y-3' },
+      small && e('div', { className: 'rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800' },
+        `Amostra pequena: os posts cobrem só ${Math.max(1, Math.round(stats.observedDays))} dia(s). A frequência por semana fica inflada e os horários podem não representar o padrão. Registre pelo menos 2 a 4 semanas.`),
+      e('ul', { className: 'list-disc space-y-1 rounded-lg border border-slate-200 bg-white px-8 py-3 text-xs text-slate-600' },
+        e('li', null, 'Registre pelo menos 2 a 4 semanas de posts. Com menos de 7 dias, a frequência por semana fica inflada.'),
+        e('li', null, 'Os horários aparecem no fuso do seu navegador.'),
+        e('li', null, 'Anote posts que você vê no perfil público. A coleta automática em massa viola os termos do Instagram, então a página não faz isso.')));
   }
 
   function IgSummary({ stats }) {
@@ -1066,6 +1079,8 @@
           e('option', { value: '' }, 'Todos os cadastros'), data.entities.map((en) => e('option', { key: en.id, value: en.id }, en.name)))),
 
       !stats && e(Card, { className: 'text-sm text-slate-500' }, 'Nenhum post registrado ainda para este filtro.'),
+
+      e(IgNotes, { stats }),
 
       stats && e(IgSummary, { stats }),
 
