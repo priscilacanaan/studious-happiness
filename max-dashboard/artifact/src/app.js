@@ -160,7 +160,31 @@
     phones: (j.phones || []).length, forms: (j.forms || []).length,
   });
 
+  // Executor local (scripts/collector/rodar_local.py). Só funciona na cópia local da página:
+  // o Claude bloqueia o acesso a localhost, então aqui o botão mostra "indisponível".
+  const RUNNER = 'http://127.0.0.1:8765';
+  async function runnerOnline() {
+    try {
+      const c = new AbortController();
+      const t = setTimeout(() => c.abort(), 1500);
+      const r = await fetch(RUNNER + '/ping', { signal: c.signal });
+      clearTimeout(t);
+      return r.ok;
+    } catch (_) { return false; }
+  }
+  async function runnerScan(url, name) {
+    const r = await fetch(RUNNER + '/scan', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url, name }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.erro || `falha ${r.status}`);
+    return j;
+  }
+
   function ScanPanel({ data, run, onError, onPresent }) {
+    const [runner, setRunner] = useState(null); // null = verificando, true, false
+    const [progress, setProgress] = useState('');
+    useEffect(() => { runnerOnline().then(setRunner); }, []);
     const [sel, setSel] = useState([]);
     const [drafts, setDrafts] = useState({});
     const [cmds, setCmds] = useState('');
@@ -179,6 +203,43 @@
         await Store.put('entities', en.id, { ...en, domain: url });
         setDrafts((d) => { const c = { ...d }; delete c[en.id]; return c; });
       }, 'Site gravado.');
+    };
+
+    // Roda o scan no computador (executor local) e grava o resultado no cadastro.
+    const rodar = async () => {
+      const list = targets().filter((x) => normalizeUrl(x.domain));
+      if (!list.length) return onError('Nenhum cadastro com site gravado. Grave o site primeiro.');
+      const online = await runnerOnline();
+      setRunner(online);
+      if (!online) return onError('Executor local não encontrado. Abra pelo atalho iniciar-windows.bat (Windows) ou iniciar-mac.command (Mac) e use a cópia local da página.');
+      setBusy(true);
+      const ok = [];
+      const erros = [];
+      try {
+        for (let i = 0; i < list.length; i++) {
+          const en = list[i];
+          setProgress(`Rodando ${i + 1}/${list.length}: ${en.name}…`);
+          try {
+            const url = normalizeUrl(en.domain);
+            const result = await runnerScan(url, en.name);
+            await Store.put('documents', newId(), {
+              title: `Scan · ${en.name}`, doc_type: 'scan', tags: 'scan,presenca-digital',
+              original_name: `scan-${slugify(en.name)}.json`, mime: 'application/json', size: 0,
+              source_url: url, content_text: JSON.stringify(result, null, 2).slice(0, MAX_TEXT),
+              entity_ids: [en.id], created_at: new Date().toISOString(),
+            });
+            ok.push(en.id);
+          } catch (err) {
+            erros.push(`${en.name}: ${err.message}`);
+          }
+        }
+        await run(async () => {}, `${ok.length} scan(s) concluído(s).`);
+        if (ok.length) onPresent(ok);
+        if (erros.length) onError(erros.join(' | '));
+      } finally {
+        setBusy(false);
+        setProgress('');
+      }
     };
 
     // Gera os comandos e abre a apresentação.
@@ -235,9 +296,15 @@
     return e(Card, { className: 'space-y-4' },
       e('div', null,
         e('h2', { className: 'font-semibold text-slate-900' }, 'Presença digital'),
-        e('p', { className: 'text-xs text-slate-500' }, 'Clientes e concorrentes juntos. Grave o site, gere os comandos, rode na sua máquina e importe os JSONs. A apresentação abre na aba Apresentação.')),
+        e('p', { className: 'text-xs text-slate-500' }, 'Clientes e concorrentes juntos. Grave o site e clique em Rodar scan local: o resultado é gravado e apresentado na aba Apresentação.'),
+        e('p', { className: 'mt-1 text-xs ' + (runner ? 'text-emerald-700' : 'text-amber-700') },
+          runner === null ? 'Verificando executor local…'
+            : runner ? 'Executor local conectado.'
+            : 'Executor local desligado. Para rodar aqui, use a cópia local da página com o atalho iniciar. Nesta página do Claude, o botão fica indisponível.')),
       e('div', { className: 'flex flex-wrap items-center gap-2' },
-        e('button', { className: 'btn', onClick: gerarComandos }, 'Gerar comandos'),
+        e('button', { className: 'btn', onClick: rodar, disabled: busy || runner !== true },
+          busy ? progress : 'Rodar scan local'),
+        e('button', { className: 'btn-ghost', onClick: gerarComandos }, 'Gerar comandos (terminal)'),
         e('button', { className: 'btn-ghost', onClick: () => onPresent(sel.length ? sel : allIds) }, 'Apresentar'),
         e('button', { className: 'btn-ghost', onClick: () => setSel(sel.length === allIds.length ? [] : allIds) }, sel.length === allIds.length && allIds.length ? 'Desmarcar todos' : 'Marcar todos'),
         e('span', { className: 'text-xs text-slate-500' }, sel.length ? `${sel.length} selecionado(s)` : 'Nenhum selecionado: vale para todos')),

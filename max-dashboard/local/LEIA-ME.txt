@@ -1,0 +1,15 @@
+MÁXIMO · Rodar scan local (uma vez de configuração)
+
+Requisito: Python 3 instalado. Não precisa instalar mais nada.
+
+WINDOWS
+  1. Dê duplo clique em iniciar-windows.bat.
+  2. Abrirá uma janela "MAX executor local" (deixe aberta) e a página no navegador.
+  3. Na página, escolha o cadastro, grave o site e clique em "Rodar scan local".
+
+MAC
+  1. Dê duplo clique em iniciar-mac.command. Se o macOS bloquear, clique com o botão direito > Abrir.
+  2. Deixe a janela do Terminal aberta e use a página que abriu.
+
+A página deve mostrar "Executor local conectado". Os dados da cópia local ficam
+no navegador deste computador e não aparecem na página do Claude.
