@@ -143,6 +143,7 @@
       e('p', { className: 'text-xs text-slate-500' }, `Páginas lidas: ${(j.pages || []).length} · erros: ${(j.errors || []).length}`));
   }
 
+  const normName = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
   const hostOf = (raw) => {
     try { return new URL(normalizeUrl(raw)).hostname.replace(/^www\./, ''); } catch (_) { return ''; }
   };
@@ -272,9 +273,13 @@
             const j = JSON.parse(text);
             if (!j || j.schema !== 'max.scan.v1') throw new Error('não é um scan do MÁXIMO');
             const h = hostOf(j.url);
-            let en = data.entities.find((x) => hostOf(x.domain) === h);
-            if (!en && sel.length === 1) en = data.entities.find((x) => x.id === sel[0]);
-            if (!en) throw new Error(`site ${h} não corresponde a nenhum cadastro (grave o site do cadastro)`);
+            const byName = (t) => normName(t);
+            // Casa pelo domínio; se não bater, pelo nome da marca ou pelo nome do arquivo (scan-<nome>.json).
+            let en = data.entities.find((x) => h && hostOf(x.domain) === h)
+              || data.entities.find((x) => j.name && byName(x.name) === byName(j.name))
+              || data.entities.find((x) => `scan-${slugify(x.name)}.json` === file.name)
+              || (sel.length === 1 ? data.entities.find((x) => x.id === sel[0]) : null);
+            if (!en) throw new Error(`não casou com nenhum cadastro (site ${h || '?'}, nome "${j.name || '?'}"). Cadastros: ${data.entities.map((x) => x.name).join(', ')}`);
             await Store.put('documents', newId(), {
               title: `Scan · ${j.name || h}`, doc_type: 'scan', tags: 'scan,presenca-digital',
               original_name: file.name, mime: 'application/json', size: file.size, source_url: j.url || null,
@@ -305,7 +310,7 @@
         e('button', { className: 'btn', onClick: rodar, disabled: busy || runner !== true },
           busy ? progress : 'Rodar scan local'),
         e('button', { className: 'btn-ghost', onClick: gerarComandos }, 'Gerar comandos (terminal)'),
-        e('button', { className: 'btn-ghost', onClick: () => onPresent(sel.length ? sel : allIds) }, 'Apresentar'),
+        e('button', { className: 'btn-ghost', onClick: () => onPresent(sel.length ? sel : allIds) }, 'Abrir apresentação'),
         e('button', { className: 'btn-ghost', onClick: () => setSel(sel.length === allIds.length ? [] : allIds) }, sel.length === allIds.length && allIds.length ? 'Desmarcar todos' : 'Marcar todos'),
         e('span', { className: 'text-xs text-slate-500' }, sel.length ? `${sel.length} selecionado(s)` : 'Nenhum selecionado: vale para todos')),
       data.entities.length === 0 && e('p', { className: 'text-xs text-slate-400' }, 'Cadastre clientes e concorrentes primeiro.'),
