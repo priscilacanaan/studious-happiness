@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programa Equilibra · DBT para crianças, adolescentes e suas famílias</title>
+  <meta name="description" content="Programa Equilibra: Terapia Comportamental Dialética (DBT) para crianças e adolescentes com emoções intensas, com os pais junto em todo o processo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="wrap topo__in">
+    <a href="#" class="marca" aria-label="Programa Equilibra, início">
+      <svg viewBox="0 0 40 40" class="marca__ico" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M6 22c5-6 9-6 14 0s9 6 14 0" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span>Programa <strong>Equilibra</strong></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu">
+      <a href="#reconhece">Para os pais</a>
+      <a href="#dbt">O que é DBT</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#programa">Como funciona</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#contato" class="btn btn--pequeno">Agendar conversa</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__texto">
+        <p class="selo">DBT para crianças, adolescentes e famílias</p>
+        <h1>Quando as emoções do seu filho parecem <span class="destaque">grandes demais</span> para a casa inteira.</h1>
+        <p class="hero__sub">O Programa Equilibra usa a Terapia Comportamental Dialética (DBT) para ensinar habilidades concretas de lidar com emoções intensas. Seu filho aprende, e você aprende junto.</p>
+        <div class="hero__acoes">
+          <a href="#contato" class="btn">Quero conversar com a equipe</a>
+          <a href="#reconhece" class="btn btn--fantasma">Isso tem a ver com a minha família?</a>
+        </div>
+        <ul class="hero__pontos">
+          <li>Abordagem com base científica</li>
+          <li>Pais incluídos no processo</li>
+          <li>Habilidades para usar no dia a dia</li>
+        </ul>
+      </div>
+      <div class="hero__arte" aria-hidden="true">
+        <div class="balanco">
+          <div class="balanco__barra" id="balanco">
+            <span class="balanco__peso balanco__peso--a">aceitar</span>
+            <span class="balanco__peso balanco__peso--b">mudar</span>
+          </div>
+          <div class="balanco__base"></div>
+        </div>
+        <svg class="ondas" viewBox="0 0 600 120" preserveAspectRatio="none">
+          <path class="onda onda--1" d="M0 60 Q75 20 150 60 T300 60 T450 60 T600 60 V120 H0Z"/>
+          <path class="onda onda--2" d="M0 70 Q75 35 150 70 T300 70 T450 70 T600 70 V120 H0Z"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECONHECE -->
+  <section class="secao" id="reconhece">
+    <div class="wrap">
+      <p class="sobretitulo">Para mães, pais e cuidadores</p>
+      <h2>Você reconhece alguma dessas cenas?</h2>
+      <p class="intro">Toque nas que parecem com a rotina da sua casa. Não é diagnóstico, é um primeiro olhar.</p>
+
+      <div class="cenas" role="group" aria-label="Cenas do dia a dia">
+        <button class="cena" data-peso="2" aria-pressed="false"><span class="cena__emoji">🌋</span>Pequenas frustrações viram explosões que duram muito tempo</button>
+        <button class="cena" data-peso="2" aria-pressed="false"><span class="cena__emoji">🚪</span>Portas batendo, gritos, e depois um silêncio que ninguém sabe quebrar</button>
+        <button class="cena" data-peso="1" aria-pressed="false"><span class="cena__emoji">🫥</span>Ele ou ela se fecha no quarto e você não sabe o que está acontecendo</button>
+        <button class="cena" data-peso="1" aria-pressed="false"><span class="cena__emoji">🎢</span>O humor muda de um minuto para o outro, sem motivo aparente</button>
+        <button class="cena" data-peso="1" aria-pressed="false"><span class="cena__emoji">🏫</span>A escola reclama de brigas, crises ou faltas frequentes</button>
+        <button class="cena" data-peso="1" aria-pressed="false"><span class="cena__emoji">💬</span>Amizades e namoros terminam em conflito ou sofrimento intenso</button>
+        <button class="cena" data-peso="3" aria-pressed="false"><span class="cena__emoji">🩹</span>Você já desconfiou ou soube que ele ou ela se machuca de propósito</button>
+        <button class="cena" data-peso="1" aria-pressed="false"><span class="cena__emoji">😮‍💨</span>Você sente que pisa em ovos e está esgotado(a)</button>
+      </div>
+
+      <div class="leitura" id="leitura" aria-live="polite">
+        <p>Escolha as cenas acima para ver uma leitura.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE É DBT -->
+  <section class="secao secao--areia" id="dbt">
+    <div class="wrap duas-colunas">
+      <div>
+        <p class="sobretitulo">A abordagem</p>
+        <h2>O que é DBT, em palavras simples</h2>
+        <p>A <strong>Terapia Comportamental Dialética (DBT)</strong> foi criada pela psicóloga Marsha Linehan para pessoas que sentem as emoções com muita intensidade. Depois foi adaptada para adolescentes e suas famílias, e também para crianças.</p>
+        <p>"Dialética" quer dizer juntar duas coisas que parecem opostas:</p>
+        <div class="dialetica">
+          <div class="dialetica__lado">
+            <h3>Aceitação</h3>
+            <p>"Faz sentido você estar sentindo isso."</p>
+          </div>
+          <div class="dialetica__e">e</div>
+          <div class="dialetica__lado">
+            <h3>Mudança</h3>
+            <p>"E vamos aprender um jeito novo de lidar."</p>
+          </div>
+        </div>
+        <p>Nem só acolher, nem só cobrar. É nesse equilíbrio que a terapia acontece, e é daí que vem o nome do programa.</p>
+      </div>
+      <figure class="citacao">
+        <blockquote>Criança e adolescente que sentem tudo com intensidade não precisam sentir menos. Precisam de ferramentas para atravessar o que sentem.</blockquote>
+        <figcaption>Equipe Equilibra</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section class="secao" id="habilidades">
+    <div class="wrap">
+      <p class="sobretitulo">O que se aprende</p>
+      <h2>Habilidades que a família inteira passa a usar</h2>
+      <p class="intro">A DBT ensina habilidades organizadas em módulos. Veja um exemplo real de cada um.</p>
+
+      <div class="abas" role="tablist" aria-label="Módulos de habilidades">
+        <button role="tab" aria-selected="true" aria-controls="aba-1" id="t-1">Atenção plena</button>
+        <button role="tab" aria-selected="false" aria-controls="aba-2" id="t-2" tabindex="-1">Tolerância ao mal-estar</button>
+        <button role="tab" aria-selected="false" aria-controls="aba-3" id="t-3" tabindex="-1">Regulação emocional</button>
+        <button role="tab" aria-selected="false" aria-controls="aba-4" id="t-4" tabindex="-1">Relações</button>
+        <button role="tab" aria-selected="false" aria-controls="aba-5" id="t-5" tabindex="-1">Caminho do meio</button>
+      </div>
+
+      <div class="painel" role="tabpanel" id="aba-1" aria-labelledby="t-1">
+        <div class="painel__txt">
+          <h3>Atenção plena (mindfulness)</h3>
+          <p>A base de tudo: perceber o que está sentindo antes de agir. Seu filho aprende a encontrar a <em>mente sábia</em>, o ponto de equilíbrio entre a emoção e a razão.</p>
+        </div>
+        <div class="painel__exemplo"><span>Na prática</span>"Antes de responder, eu paro e percebo: estou com raiva, meu coração está acelerado."</div>
+      </div>
+      <div class="painel" role="tabpanel" id="aba-2" aria-labelledby="t-2" hidden>
+        <div class="painel__txt">
+          <h3>Tolerância ao mal-estar</h3>
+          <p>Habilidades para atravessar uma crise sem piorar a situação. Por exemplo, a habilidade <strong>STOP</strong>: parar, dar um passo atrás, observar e só então seguir com consciência. Ou mudar a química do corpo com água gelada e respiração lenta.</p>
+        </div>
+        <div class="painel__exemplo"><span>Na prática</span>"Agora eu não consigo resolver, mas consigo não explodir. Vou lavar o rosto com água gelada."</div>
+      </div>
+      <div class="painel" role="tabpanel" id="aba-3" aria-labelledby="t-3" hidden>
+        <div class="painel__txt">
+          <h3>Regulação emocional</h3>
+          <p>Entender para que servem as emoções, dar nome a elas e diminuir a vulnerabilidade com sono, alimentação, movimento e momentos bons no dia.</p>
+        </div>
+        <div class="painel__exemplo"><span>Na prática</span>"Dormi mal, então hoje tudo vai parecer maior. Vou pegar mais leve comigo."</div>
+      </div>
+      <div class="painel" role="tabpanel" id="aba-4" aria-labelledby="t-4" hidden>
+        <div class="painel__txt">
+          <h3>Efetividade interpessoal</h3>
+          <p>Pedir o que precisa e dizer não sem destruir a relação nem o respeito por si mesmo. Inclui roteiros práticos para conversas difíceis.</p>
+        </div>
+        <div class="painel__exemplo"><span>Na prática</span>"Mãe, quando você entra no meu quarto sem bater eu me sinto invadido. Pode bater antes?"</div>
+      </div>
+      <div class="painel" role="tabpanel" id="aba-5" aria-labelledby="t-5" hidden>
+        <div class="painel__txt">
+          <h3>Caminho do meio</h3>
+          <p>O módulo criado para famílias com adolescentes. Pais e filhos aprendem a validar um ao outro e a sair do "tudo ou nada": nem rígido demais, nem permissivo demais.</p>
+        </div>
+        <div class="painel__exemplo"><span>Na prática</span>"Entendo que você quer mais liberdade. E eu preciso saber onde você está. Vamos achar um meio-termo?"</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMÔMETRO -->
+  <section class="secao secao--escura" id="termometro">
+    <div class="wrap duas-colunas">
+      <div>
+        <p class="sobretitulo">Experimente</p>
+        <h2>O termômetro das emoções</h2>
+        <p>Uma das primeiras coisas que crianças e adolescentes aprendem é medir a intensidade do que sentem. Cada nível pede uma habilidade diferente. Arraste e veja.</p>
+      </div>
+      <div class="termo">
+        <label for="termo-range" class="termo__rotulo">Quanto está a emoção agora? <strong id="termo-num">3</strong>/10</label>
+        <input type="range" id="termo-range" min="0" max="10" value="3">
+        <div class="termo__barra"><div class="termo__nivel" id="termo-nivel"></div></div>
+        <div class="termo__card" id="termo-card" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="secao" id="programa">
+    <div class="wrap">
+      <p class="sobretitulo">O programa</p>
+      <h2>Como o Equilibra funciona</h2>
+      <p class="intro">A DBT completa combina diferentes frentes de trabalho. Cada família recebe um plano de acordo com a idade e a necessidade.</p>
+
+      <div class="cartoes">
+        <article class="cartao">
+          <div class="cartao__ico">🧩</div>
+          <h3>Terapia individual</h3>
+          <p>Encontros semanais com o terapeuta de referência para entender as crises e aplicar as habilidades na vida real.</p>
+        </article>
+        <article class="cartao">
+          <div class="cartao__ico">👨‍👩‍👧</div>
+          <h3>Grupo de habilidades com a família</h3>
+          <p>Adolescentes e responsáveis aprendem juntos as mesmas habilidades, em grupo, com tarefas para praticar em casa.</p>
+        </article>
+        <article class="cartao">
+          <div class="cartao__ico">📞</div>
+          <h3>Apoio entre sessões</h3>
+          <p>Orientação breve para usar a habilidade certa no momento difícil, dentro de combinados claros.</p>
+        </article>
+        <article class="cartao">
+          <div class="cartao__ico">🤝</div>
+          <h3>Equipe que se reúne</h3>
+          <p>Os terapeutas discutem cada caso em equipe. Ninguém trabalha sozinho, e a família ganha com isso.</p>
+        </article>
+      </div>
+
+      <div class="idades">
+        <div class="idade">
+          <h3>Crianças <span>[EDITAR: faixa etária, ex.: 6 a 12 anos]</span></h3>
+          <p>Nas crianças, o foco está muito nos pais: vocês aprendem a validar, a colocar limites com afeto e a ensinar as habilidades no dia a dia. A criança aprende de forma lúdica, com jogos e histórias.</p>
+        </div>
+        <div class="idade">
+          <h3>Adolescentes <span>[EDITAR: faixa etária, ex.: 13 a 18 anos]</span></h3>
+          <p>Com adolescentes, o jovem é protagonista do tratamento, com espaço próprio e sigilo respeitado. A família participa do grupo de habilidades e de sessões quando necessário.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JORNADA -->
+  <section class="secao secao--areia" id="jornada">
+    <div class="wrap">
+      <p class="sobretitulo">Primeiros passos</p>
+      <h2>Do primeiro contato ao plano da família</h2>
+      <ol class="jornada">
+        <li><span>1</span><h3>Conversa inicial</h3><p>Vocês contam o que está acontecendo e tiram dúvidas sobre o programa.</p></li>
+        <li><span>2</span><h3>Avaliação</h3><p>Encontros para entender a história, a intensidade das emoções e os objetivos de cada um.</p></li>
+        <li><span>3</span><h3>Plano e compromisso</h3><p>Definimos juntos o formato, a frequência e as metas. O jovem também se compromete.</p></li>
+        <li><span>4</span><h3>Acompanhamento</h3><p>Terapia, grupo e revisões periódicas com a família sobre o que está mudando.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PAIS -->
+  <section class="secao" id="pais">
+    <div class="wrap pais">
+      <div class="pais__txt">
+        <p class="sobretitulo">Um recado para você</p>
+        <h2>Você não fez tudo errado. E não precisa fazer isso sozinho(a).</h2>
+        <p>Muitos pais chegam cansados, com culpa e com medo. Já tentaram conversar, castigar, ceder, e nada parece funcionar por muito tempo.</p>
+        <p>Na DBT, a família não é vista como culpada. É vista como parte da solução. Vocês aprendem as mesmas habilidades que seu filho, e a casa inteira ganha uma linguagem em comum para os momentos difíceis.</p>
+        <a href="#contato" class="btn">Dar o primeiro passo</a>
+      </div>
+      <ul class="pais__lista">
+        <li>Entender o que acontece por trás das crises</li>
+        <li>Validar sem concordar com tudo</li>
+        <li>Colocar limites sem entrar em guerra</li>
+        <li>Cuidar de você no meio disso tudo</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section class="secao secao--areia" id="equipe">
+    <div class="wrap">
+      <p class="sobretitulo">Quem cuida</p>
+      <h2>Equipe</h2>
+      <p class="intro">[EDITAR: texto curto sobre a formação da equipe em DBT.]</p>
+      <div class="equipe">
+        <article class="pessoa">
+          <div class="pessoa__foto" aria-hidden="true">Foto</div>
+          <h3>[EDITAR: Nome]</h3>
+          <p class="pessoa__crp">Psicóloga · CRP [EDITAR]</p>
+          <p>[EDITAR: formação e papel no programa]</p>
+        </article>
+        <article class="pessoa">
+          <div class="pessoa__foto" aria-hidden="true">Foto</div>
+          <h3>[EDITAR: Nome]</h3>
+          <p class="pessoa__crp">Psicólogo(a) · CRP [EDITAR]</p>
+          <p>[EDITAR: formação e papel no programa]</p>
+        </article>
+        <article class="pessoa">
+          <div class="pessoa__foto" aria-hidden="true">Foto</div>
+          <h3>[EDITAR: Nome]</h3>
+          <p class="pessoa__crp">Psicólogo(a) · CRP [EDITAR]</p>
+          <p>[EDITAR: formação e papel no programa]</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="secao" id="duvidas">
+    <div class="wrap estreito">
+      <p class="sobretitulo">Perguntas frequentes</p>
+      <h2>Dúvidas que os pais costumam ter</h2>
+      <div class="faq">
+        <details>
+          <summary>Meu filho precisa ter um diagnóstico para participar?</summary>
+          <p>Não. A DBT é indicada para quem tem dificuldade importante em lidar com emoções intensas, com ou sem diagnóstico. Na avaliação inicial entendemos se o programa é o mais indicado para a sua família.</p>
+        </details>
+        <details>
+          <summary>E se meu filho não quiser fazer terapia?</summary>
+          <p>É muito comum. Parte do começo do trabalho é justamente construir motivação e compromisso com o adolescente. Enquanto isso, os pais já podem começar a aprender habilidades.</p>
+        </details>
+        <details>
+          <summary>Os pais vão saber o que meu filho conta na sessão?</summary>
+          <p>O adolescente tem direito ao sigilo, e isso é combinado com todos desde o início. Situações de risco à vida são a exceção, e a família é informada.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo dura o programa?</summary>
+          <p>[EDITAR: duração e formato do programa de vocês.]</p>
+        </details>
+        <details>
+          <summary>Os atendimentos são presenciais ou online?</summary>
+          <p>[EDITAR: modalidades, endereço e cidade.]</p>
+        </details>
+        <details>
+          <summary>Vocês atendem por convênio?</summary>
+          <p>[EDITAR: informação sobre convênios e reembolso.]</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="secao secao--escura" id="contato">
+    <div class="wrap duas-colunas">
+      <div>
+        <p class="sobretitulo">Contato</p>
+        <h2>Vamos conversar sobre a sua família?</h2>
+        <p>Preencha e a mensagem abre pronta no WhatsApp. Você revisa antes de enviar.</p>
+        <ul class="contatos">
+          <li>📍 <span id="c-endereco">[EDITAR: endereço]</span></li>
+          <li>✉️ <span id="c-email">[EDITAR: email]</span></li>
+          <li>📷 <span id="c-insta">[EDITAR: @instagram]</span></li>
+        </ul>
+      </div>
+      <form class="form" id="form">
+        <label>Seu nome<input name="nome" required autocomplete="name"></label>
+        <label>Você é
+          <select name="papel">
+            <option>Mãe</option><option>Pai</option><option>Responsável</option><option>Profissional que encaminha</option><option>Sou o(a) adolescente</option>
+          </select>
+        </label>
+        <label>Idade da criança ou adolescente<input name="idade" inputmode="numeric" placeholder="ex.: 14"></label>
+        <label>O que está acontecendo? (opcional)<textarea name="msg" rows="3" placeholder="Conte só o que se sentir à vontade."></textarea></label>
+        <button class="btn btn--claro" type="submit">Abrir no WhatsApp</button>
+        <p class="form__nota">Nada é enviado automaticamente. O site não guarda seus dados.</p>
+      </form>
+    </div>
+  </section>
+
+  <aside class="crise">
+    <div class="wrap">
+      <strong>Em uma situação de risco imediato à vida,</strong> não espere: ligue para o SAMU (192) ou procure um pronto-socorro. Para apoio emocional 24 horas, o CVV atende pelo 188.
+    </div>
+  </aside>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape__in">
+    <div>
+      <p class="marca marca--rodape">Programa <strong>Equilibra</strong></p>
+      <p>DBT para crianças, adolescentes e famílias.</p>
+    </div>
+    <div>
+      <p>Responsável técnica: [EDITAR: Nome] · CRP [EDITAR]</p>
+      <p>© <span id="ano"></span> Programa Equilibra</p>
+    </div>
+  </div>
+</footer>
+
+<a class="whats" id="whats" href="#contato" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5l-.6-.3Z"/></svg>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
