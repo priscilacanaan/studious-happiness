@@ -78,7 +78,7 @@ abas.forEach((aba, i) => {
 // ---------- Termômetro ----------
 const NIVEIS = [
   { ate: 2, titulo: "Tranquilo", txt: "Ótimo momento para praticar atenção plena e cuidar do básico: sono, comida, movimento. É assim que a gente fica menos vulnerável depois." },
-  { ate: 4, titulo: "Incomodado", txt: "Dê nome à emoção: \"estou frustrado\". Só nomear já ajuda o cérebro a baixar o volume. Depois, pergunte: o que eu preciso agora?" },
+  { ate: 4, titulo: "Incomodado", txt: "Dê nome à emoção: “estou frustrado”. Só nomear já ajuda o cérebro a baixar o volume. Depois, pergunte: o que eu preciso agora?" },
   { ate: 6, titulo: "Ficando difícil", txt: "Hora de checar os fatos: a emoção combina com a situação? Se combina, resolva o problema. Se não, tente fazer o oposto do que ela pede." },
   { ate: 8, titulo: "Quase explodindo", txt: "Não é hora de conversar sério. Use o STOP: pare, dê um passo atrás, observe, e só depois siga. Afastar-se por alguns minutos é uma habilidade, não uma fuga." },
   { ate: 10, titulo: "Crise", txt: "Mude a química do corpo: água gelada no rosto, exercício intenso por alguns minutos, respiração lenta. Primeiro o corpo acalma, depois a cabeça pensa." },
