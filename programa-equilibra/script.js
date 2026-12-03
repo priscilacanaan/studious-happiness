@@ -129,8 +129,13 @@ document.getElementById("form").addEventListener("submit", e => {
   if (d.get("msg")) t += `\n\n${d.get("msg")}`;
   t += "\n\nGostaria de saber mais sobre o Programa Equilibra.";
   const url = linkWhats(t);
-  if (url) window.open(url, "_blank", "noopener");
-  else alert("O número de WhatsApp ainda não foi configurado no site (script.js, CONFIG.whatsapp).");
+  const nota = e.target.querySelector(".form__nota");
+  if (url) {
+    nota.innerHTML = 'Mensagem pronta. <a href="" target="_blank" rel="noopener" class="form__link">Abrir no WhatsApp</a>';
+    nota.querySelector("a").href = url;
+  } else {
+    nota.textContent = "O WhatsApp do programa ainda está sendo configurado. Enquanto isso, use os contatos ao lado.";
+  }
 });
 
 // ---------- Revelar seções ao rolar ----------
