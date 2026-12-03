@@ -102,6 +102,7 @@ atualizarTermo();
 const balanco = document.getElementById("balanco");
 if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
   document.querySelector(".hero").addEventListener("mousemove", e => {
+    if (document.getElementById("arte").classList.contains("arte--3d")) return;
     const x = e.clientX / innerWidth - 0.5;
     balanco.style.animation = "none";
     balanco.style.transform = `rotate(${x * 14}deg)`;

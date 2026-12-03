@@ -15,3 +15,9 @@ Site estático (HTML + CSS + JS, sem build). Abra `index.html` no navegador.
 - Persona: mães e pais. Linguagem acolhedora, sem culpa e sem promessa de resultado.
 - Partes interativas: "Você reconhece?", abas das habilidades da DBT, termômetro das emoções e formulário que abre o WhatsApp com a mensagem pronta.
 - Aviso de crise (SAMU 192, CVV 188) fixo antes do rodapé.
+
+## Balança 3D (abertura)
+- `balanca.js` + `vendor/three.min.js` (three.js 0.149, licença MIT, salvo junto para não depender de CDN).
+- Arraste "aceitar" (peso 3) e "mudar" (peso 2) pela barra, ou use os dois controles abaixo dela (teclado e leitor de tela).
+- Equilíbrio quando 3 × distância de "aceitar" ≈ 2 × distância de "mudar". A plataforma fica dourada e um anel pulsa.
+- Sem WebGL, aparece a balança antiga em CSS. Com "reduzir movimento" ativo, os pesos não caem e a balança quase não oscila.
