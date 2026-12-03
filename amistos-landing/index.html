@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMISTOS · Radar 360 | Pare de empurrar sua empresa no escuro</title>
+  <meta name="description" content="Descubra em 5 minutos os gargalos invisíveis que drenam o lucro da sua empresa. Radar 360 gratuito da AMISTOS: diagnóstico de maturidade em 5 dimensões." />
+  <meta name="theme-color" content="#0B2541" />
+  <meta property="og:title" content="AMISTOS · Radar 360 gratuito" />
+  <meta property="og:description" content="Diagnóstico de maturidade empresarial em 5 minutos. Veja onde seu lucro está vazando." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="brand" aria-label="AMISTOS, início">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-opacity=".35" />
+          <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-opacity=".35" />
+          <path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#EBC05F" opacity=".9" />
+          <circle cx="20" cy="20" r="3" fill="#EBC05F" />
+        </svg>
+        <span class="brand__word">AMISTOS</span>
+      </a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#dores">Desafios</a>
+        <a href="#radar">Radar 360</a>
+        <a href="#solucoes">Soluções</a>
+        <a href="#metodo">Método</a>
+        <a href="#tayane">Quem conduz</a>
+      </nav>
+      <a href="#radar" class="btn btn--gold btn--sm magnetic">Fazer meu Check-up</a>
+      <button class="nav__burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <div class="nav__mobile" hidden>
+      <a href="#dores">Desafios</a>
+      <a href="#radar">Radar 360</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#metodo">Método</a>
+      <a href="#tayane">Quem conduz</a>
+      <a href="#radar" class="btn btn--gold">Fazer meu Check-up gratuito</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grid"></div>
+        <div class="hero__glow hero__glow--a"></div>
+        <div class="hero__glow hero__glow--b"></div>
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow reveal"><span class="pulse-dot"></span> Radar 360 · Diagnóstico gratuito</p>
+          <h1 class="hero__title reveal">
+            Pare de empurrar<br />sua empresa <span class="hero__dark">no escuro<span class="hero__beam" aria-hidden="true"></span></span>.
+          </h1>
+          <p class="hero__lead reveal">
+            Descubra os <strong>gargalos invisíveis</strong> que estão drenando seu lucro e recupere o controle da sua operação.
+            Analise sua maturidade empresarial em <strong>5 minutos</strong>.
+          </p>
+          <div class="hero__cta reveal">
+            <a href="#radar" class="btn btn--gold btn--lg magnetic">
+              Fazer meu Check-up Gratuito
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a href="#metodo" class="btn btn--ghost btn--lg">Ver como funciona</a>
+          </div>
+          <ul class="hero__trust reveal" aria-label="O que você recebe">
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>15 perguntas estratégicas</li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Resultado visual na hora</li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>Sem cartão, sem compromisso</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" data-parallax>
+          <div class="radar-card">
+            <div class="radar-card__head">
+              <span>Exemplo de mapeamento</span>
+              <span class="chip chip--live"><i></i> ao vivo</span>
+            </div>
+            <div class="radar-wrap">
+              <svg class="radar" id="heroRadar" viewBox="-190 -160 380 320" role="img" aria-label="Gráfico radar de exemplo com 5 dimensões do negócio"></svg>
+              <div class="radar-sweep" aria-hidden="true"></div>
+            </div>
+            <div class="radar-card__foot">
+              <div><small>Maturidade geral</small><strong><span data-count="2.6" data-decimals="1">0</span><em>/5</em></strong></div>
+              <div class="leak"><small>Maior vazamento</small><strong>Máquina de Vendas</strong></div>
+            </div>
+          </div>
+          <div class="float-card float-card--a">
+            <span class="float-card__icon">⚠</span>
+            <div><small>Gargalo detectado</small><b>Retrabalho sem padrão</b></div>
+          </div>
+          <div class="float-card float-card--b">
+            <span class="float-card__icon float-card__icon--gold">↗</span>
+            <div><small>Próximo nível</small><b>Metas SMART + rito semanal</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="media-strip reveal">
+          <span class="media-strip__label">Conteúdo e palestras em</span>
+          <div class="marquee" aria-label="Na mídia">
+            <div class="marquee__track">
+              <span>TEDx Itaim Bibi</span><span>Sebrae Play</span><span>HackTown</span><span>FIAP Decode</span>
+              <span>TEDx Itaim Bibi</span><span>Sebrae Play</span><span>HackTown</span><span>FIAP Decode</span>
+              <span>TEDx Itaim Bibi</span><span>Sebrae Play</span><span>HackTown</span><span>FIAP Decode</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DORES -->
+    <section class="section section--light" id="dores">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow eyebrow--dark">O diagnóstico começa aqui</p>
+          <h2>Sua empresa cresce ou você apenas <span class="mark">apaga incêndios</span>?</h2>
+          <p class="section__lead">Marque o que você viveu nos últimos 30 dias. Seja honesto: ninguém está olhando.</p>
+        </div>
+
+        <div class="symptoms">
+          <div class="symptoms__list reveal" role="group" aria-label="Sintomas da operação">
+            <button class="symptom" data-dim="Eficiência Operacional" aria-pressed="false"><span class="symptom__box"></span>Passo o dia apagando incêndios operacionais</button>
+            <button class="symptom" data-dim="Gestão e Monitoramento" aria-pressed="false"><span class="symptom__box"></span>Não sei qual é o meu lucro real no fim do mês</button>
+            <button class="symptom" data-dim="Eficiência Operacional" aria-pressed="false"><span class="symptom__box"></span>Se eu saio, a operação para ou erra</button>
+            <button class="symptom" data-dim="Pessoas e Cultura" aria-pressed="false"><span class="symptom__box"></span>Minha equipe parece desmotivada</button>
+            <button class="symptom" data-dim="Máquina de Vendas" aria-pressed="false"><span class="symptom__box"></span>Defino preço "no feeling" ou olhando a concorrência</button>
+            <button class="symptom" data-dim="Presença e Tecnologia" aria-pressed="false"><span class="symptom__box"></span>A tecnologia não conversa com a realidade do negócio</button>
+            <button class="symptom" data-dim="Diferencial e Inovação" aria-pressed="false"><span class="symptom__box"></span>Vendo os mesmos produtos do mesmo jeito há anos</button>
+          </div>
+
+          <aside class="thermo reveal" aria-live="polite">
+            <div class="thermo__gauge">
+              <svg viewBox="0 0 200 120" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0" x2="1">
+                    <stop offset="0" stop-color="#3FB68B" />
+                    <stop offset=".55" stop-color="#EBC05F" />
+                    <stop offset="1" stop-color="#E2554F" />
+                  </linearGradient>
+                </defs>
+                <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="#E6E9EE" stroke-width="14" stroke-linecap="round" />
+                <path id="gaugeArc" d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="url(#gaugeGrad)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100" />
+                <g id="gaugeNeedle" style="transform-origin:100px 105px; transform: rotate(-90deg)">
+                  <line x1="100" y1="105" x2="100" y2="40" stroke="#103456" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="100" cy="105" r="8" fill="#103456" />
+                </g>
+              </svg>
+            </div>
+            <p class="thermo__label" id="thermoLabel">Modo incêndio: <b>0 de 7</b></p>
+            <p class="thermo__msg" id="thermoMsg">Marque os sintomas ao lado para ver a leitura.</p>
+            <a href="#radar" class="btn btn--navy btn--block">Medir com precisão no Radar 360</a>
+          </aside>
+        </div>
+
+        <p class="truth reveal">Isso não é falta de competência. <strong>É falta de sistema.</strong></p>
+      </div>
+    </section>
+
+    <!-- PILARES -->
+    <section class="section section--light section--tight">
+      <div class="container">
+        <div class="pillars">
+          <article class="pillar spot reveal">
+            <span class="pillar__n">01</span>
+            <h3>Visão Holística</h3>
+            <p>Mapeie todas as dimensões do seu negócio em um único painel. Entenda como cada área impacta o resultado final.</p>
+          </article>
+          <article class="pillar spot reveal">
+            <span class="pillar__n">02</span>
+            <h3>Colaboração Real</h3>
+            <p>Alinhe sua equipe em torno de objetivos claros. Identifique gargalos de comunicação e melhore a sinergia.</p>
+          </article>
+          <article class="pillar spot reveal">
+            <span class="pillar__n">03</span>
+            <h3>Decisões C-Level</h3>
+            <p>Baseie suas estratégias em dados concretos, não em intuição. Eleve o nível da sua gestão para o padrão executivo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RADAR QUIZ -->
+    <section class="section section--dark quiz-section" id="radar">
+      <div class="hero__glow hero__glow--c" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <p class="eyebrow">Radar 360 · Gratuito</p>
+          <h2>Seu raio-x em <span class="gold">5 dimensões</span>. Agora.</h2>
+          <p class="section__lead">15 perguntas. Cerca de 5 minutos. O gráfico se desenha enquanto você responde.</p>
+        </div>
+
+        <div class="quiz reveal" id="quiz">
+          <div class="quiz__panel">
+            <!-- start -->
+            <div class="quiz__step quiz__intro is-active" data-step="intro">
+              <div class="quiz__dims">
+                <span>Gestão e Monitoramento</span><span>Eficiência Operacional</span><span>Máquina de Vendas</span><span>Diferencial e Inovação</span><span>Presença e Tecnologia</span>
+              </div>
+              <h3>Responda pensando nos <span class="gold">últimos 12 meses</span>, como a empresa é hoje, não como você gostaria que fosse.</h3>
+              <button class="btn btn--gold btn--lg magnetic" id="quizStart">Começar meu Radar 360
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+              <p class="quiz__fine">Você vê o resultado na tela antes de deixar qualquer contato.</p>
+            </div>
+
+            <!-- questions -->
+            <div class="quiz__step" data-step="q">
+              <div class="quiz__top">
+                <span class="quiz__dimlabel" id="qDim">Gestão e Monitoramento</span>
+                <span class="quiz__count"><b id="qNum">1</b>/15</span>
+              </div>
+              <div class="quiz__bar"><span id="qBar"></span></div>
+              <h3 class="quiz__q" id="qText">Pergunta</h3>
+              <div class="quiz__opts" id="qOpts" role="radiogroup"></div>
+              <div class="quiz__nav">
+                <button class="btn btn--ghost btn--sm" id="qPrev">← Anterior</button>
+                <span class="quiz__hint">Dica: use as teclas 1 a 5</span>
+              </div>
+            </div>
+
+            <!-- result -->
+            <div class="quiz__step" data-step="result">
+              <p class="eyebrow">Seu resultado</p>
+              <h3 class="result__title">Maturidade geral: <span class="gold" id="rScore">0</span><span class="muted">/5</span></h3>
+              <p class="result__level" id="rLevel"></p>
+              <ul class="result__bars" id="rBars"></ul>
+              <div class="result__leak">
+                <small>Onde seu lucro mais vaza</small>
+                <strong id="rLeak"></strong>
+                <p id="rLeakTip"></p>
+              </div>
+            </div>
+
+            <!-- lead -->
+            <div class="quiz__step" data-step="lead">
+              <p class="eyebrow">Última etapa</p>
+              <h3>Para onde enviamos seu diagnóstico e plano de ação?</h3>
+              <form class="lead" id="leadForm" novalidate>
+                <div class="field"><input id="fNome" name="nome" required placeholder=" " autocomplete="name" /><label for="fNome">Nome completo</label></div>
+                <div class="field"><input id="fEmail" name="email" type="email" required placeholder=" " autocomplete="email" /><label for="fEmail">E-mail</label></div>
+                <div class="field"><input id="fWhats" name="whatsapp" type="tel" required placeholder=" " autocomplete="tel" inputmode="tel" /><label for="fWhats">WhatsApp</label></div>
+                <div class="field"><input id="fEmpresa" name="empresa" required placeholder=" " autocomplete="organization" /><label for="fEmpresa">Empresa</label></div>
+                <div class="field field--select">
+                  <select id="fSetor" name="setor" required>
+                    <option value="" disabled selected>Setor</option>
+                    <option>Varejo</option><option>Serviços</option><option>Manufatura</option><option>Tecnologia</option><option>Saúde</option><option>Educação</option><option>Financeiro</option><option>Outro</option>
+                  </select>
+                </div>
+                <div class="field field--select">
+                  <select id="fTam" name="colaboradores" required>
+                    <option value="" disabled selected>Nº de colaboradores</option>
+                    <option>1 a 10</option><option>11 a 50</option><option>51 a 100</option><option>101 a 500</option><option>Mais de 500</option>
+                  </select>
+                </div>
+                <label class="check"><input type="checkbox" id="fLgpd" required /><span></span>Concordo em receber comunicações e autorizo o tratamento dos meus dados conforme a LGPD.</label>
+                <p class="lead__err" id="leadErr" role="alert"></p>
+                <button class="btn btn--gold btn--lg btn--block" type="submit">Receber meu plano de ação</button>
+              </form>
+            </div>
+
+            <!-- done -->
+            <div class="quiz__step" data-step="done">
+              <div class="done__icon">✓</div>
+              <h3>Pronto, <span id="dName"></span>! Seu Radar foi registrado.</h3>
+              <p class="muted">Para acelerar, envie seu resultado direto para a Tayane no WhatsApp. A conversa já vai com o seu raio-x.</p>
+              <a class="btn btn--gold btn--lg" id="dWhats" target="_blank" rel="noopener">Enviar meu resultado no WhatsApp</a>
+              <button class="btn btn--ghost btn--sm" id="quizRestart">Refazer o Radar</button>
+            </div>
+          </div>
+
+          <div class="quiz__chart">
+            <svg class="radar radar--quiz" id="quizRadar" viewBox="-195 -165 390 330" role="img" aria-label="Seu radar de maturidade"></svg>
+            <div class="quiz__chartcta" id="chartCta" hidden>
+              <button class="btn btn--gold btn--block magnetic" id="toLead">Quero o plano de ação completo</button>
+              <p class="quiz__fine">Inclui leitura por dimensão e próximos passos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFERTA -->
+    <section class="section section--light" id="solucoes">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <p class="eyebrow eyebrow--dark">Diagnóstico de Maturidade 360°</p>
+          <h2>O primeiro passo para a transformação.</h2>
+          <p class="section__lead">Entenda exatamente onde sua empresa está e o que precisa ser feito para alcançar o próximo nível.</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan spot reveal">
+            <header>
+              <h3>Radar de Autopercepção</h3>
+              <p class="plan__price">Gratuito</p>
+            </header>
+            <ul>
+              <li>15 perguntas estratégicas</li>
+              <li>Diagnóstico visual imediato</li>
+              <li>Relatório detalhado</li>
+              <li>Acesso imediato aos resultados</li>
+            </ul>
+            <a href="#radar" class="btn btn--navy btn--block">Iniciar Radar Gratuito</a>
+          </article>
+
+          <article class="plan plan--premium spot reveal">
+            <span class="plan__badge">Premium</span>
+            <header>
+              <h3>Check-up Aprofundado</h3>
+              <p class="plan__price">Sessão Estratégica</p>
+            </header>
+            <ul>
+              <li>Tudo do Radar de Autopercepção</li>
+              <li>Entrevista 1:1 com especialistas</li>
+              <li>Análise profunda de contexto</li>
+              <li>Mapa 5W2H personalizado</li>
+              <li>Roadmap de execução claro</li>
+            </ul>
+            <a href="#" class="btn btn--gold btn--block wa-link" data-msg="Olá, Tay! Vim pela landing page e quero agendar o Check-up Aprofundado (Sessão Estratégica).">Agendar Check-up</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUMANAI -->
+    <section class="section section--dark" id="humanai">
+      <div class="container">
+        <div class="split">
+          <div class="section__head reveal">
+            <p class="eyebrow">HumanAI</p>
+            <h2>Transformando pessoas em líderes e organizações em <span class="gold">máquinas de eficiência</span>.</h2>
+            <p class="section__lead">O sucesso depende do fator humano. RH, T&amp;D e cultura para criar equipes autônomas e engajadas, agora com IA no dia a dia.</p>
+            <a href="#" class="btn btn--gold magnetic wa-link" data-msg="Olá, Tay! Vim pela landing page e quero escalar meu time com o HumanAI.">Quero escalar meu time com o HumanAI</a>
+          </div>
+          <div class="bento">
+            <article class="tile tile--wide spot reveal">
+              <span class="tile__ico">◎</span>
+              <h3>Letramento em IA</h3>
+              <p>Capacitação da sua equipe para utilizar Inteligência Artificial no dia a dia, aumentando a produtividade e a inovação.</p>
+            </article>
+            <article class="tile spot reveal">
+              <span class="tile__ico">✦</span>
+              <h3>Recrutamento de Elite</h3>
+              <p>Atração e seleção de talentos de alta performance alinhados à cultura e aos objetivos do negócio.</p>
+            </article>
+            <article class="tile spot reveal">
+              <span class="tile__ico">▲</span>
+              <h3>Trilhas de Liderança</h3>
+              <p>Desenvolvimento contínuo para formar líderes que inspiram e levam a empresa a novos patamares.</p>
+            </article>
+            <article class="tile spot reveal">
+              <span class="tile__ico">⬡</span>
+              <h3>Governança e Cultura</h3>
+              <p>Processos claros e uma cultura organizacional sólida, orientada a resultados.</p>
+            </article>
+            <article class="tile spot reveal">
+              <span class="tile__ico">◐</span>
+              <h3>Gestão de Clima</h3>
+              <p>Monitoramento e ações práticas para um ambiente saudável, engajador e de alta retenção.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METODO -->
+    <section class="section section--light" id="metodo">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <p class="eyebrow eyebrow--dark">Execução Próxima</p>
+          <h2>Não entregamos só o plano.<br />Caminhamos <span class="mark">lado a lado</span>.</h2>
+          <p class="section__lead">Um processo estruturado e validado para transformar desafios complexos em resultados mensuráveis.</p>
+        </div>
+
+        <ol class="timeline" id="timeline">
+          <li class="reveal"><span class="timeline__dot">1</span><div><small>Escuta</small><h3>Descoberta</h3><p>Imersão profunda na realidade da sua empresa para entender dores e objetivos.</p></div></li>
+          <li class="reveal"><span class="timeline__dot">2</span><div><small>Causa</small><h3>Diagnóstico</h3><p>Análise de dados e identificação das raízes dos problemas estruturais.</p></div></li>
+          <li class="reveal"><span class="timeline__dot">3</span><div><small>Plano</small><h3>Co-desenho</h3><p>Criação conjunta de estratégias e planos de ação viáveis e personalizados.</p></div></li>
+          <li class="reveal"><span class="timeline__dot">4</span><div><small>Mudança</small><h3>Implementação</h3><p>Execução guiada com acompanhamento próximo para garantir a adoção.</p></div></li>
+          <li class="reveal"><span class="timeline__dot">5</span><div><small>Melhoria</small><h3>Métricas</h3><p>Acompanhamento de KPIs e ajustes contínuos para evolução sustentável.</p></div></li>
+          <span class="timeline__line" aria-hidden="true"><i></i></span>
+        </ol>
+
+        <div class="pdca reveal">
+          <div class="pdca__wrap" aria-hidden="true"><div class="pdca__ring"></div><span class="pdca__label">PDCA</span></div>
+          <div>
+            <h3>Nossa base: o ciclo PDCA</h3>
+            <div class="pdca__grid">
+              <div><b>Planejar</b><small>Diagnóstico</small></div>
+              <div><b>Executar</b><small>Padronização</small></div>
+              <div><b>Checar</b><small>KPIs</small></div>
+              <div><b>Agir</b><small>Inovação</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAYANE -->
+    <section class="section section--cream" id="tayane">
+      <div class="container founder">
+        <div class="founder__photo reveal">
+          <div class="founder__frame">
+            <img src="https://horizons-cdn.hostinger.com/24df91da-3871-4153-9190-7079d8448c42/834e20031b416da38340972de9857a1b.jpg" alt="Tayane Souto, fundadora da AMISTOS" loading="lazy" onerror="this.parentElement.classList.add('is-fallback'); this.remove();" />
+            <span class="founder__initials" aria-hidden="true">TS</span>
+          </div>
+          <div class="founder__badge"><b>TEDx</b><span>Itaim Bibi</span></div>
+        </div>
+        <div class="founder__copy">
+          <p class="eyebrow eyebrow--dark reveal">Quem conduz</p>
+          <h2 class="reveal">Tayane Souto</h2>
+          <p class="founder__role reveal">Founder da AMISTOS · Estrategista de Negócios, Operações, Transformação Digital e IA</p>
+          <blockquote class="reveal">“Transformo complexidade em movimento e visão estratégica em resultados tangíveis.”</blockquote>
+          <p class="reveal">Com uma trajetória sólida liderando projetos de alta complexidade, dedica-se a transformar o caos operacional em estruturas eficientes e escaláveis, unindo visão estratégica, otimização de processos e adoção inteligente de novas tecnologias.</p>
+          <p class="reveal">Cada negócio possui um ecossistema único. As melhores soluções surgem quando dados analíticos encontram a experiência de quem vive a operação todos os dias.</p>
+
+          <div class="media reveal">
+            <a href="https://www.youtube.com/watch?v=jqWZJEDi6uE&amp;t=1s" target="_blank" rel="noopener" class="media__item spot">
+              <small>Palestra</small><b>TEDx Itaim Bibi</b><span>Ideias que aproximam o futuro da realidade.</span><i>Assistir ↗</i>
+            </a>
+            <a href="https://www.sebraeplay.com.br/content/habilidades-intraempreendedoras" target="_blank" rel="noopener" class="media__item spot">
+              <small>Conteúdo</small><b>Sebrae Play · HackTown</b><span>Inovação na prática, do conceito à aplicação.</span><i>Acessar ↗</i>
+            </a>
+            <a href="https://www.youtube.com/watch?v=J58xD3k6HMQ&amp;t=1s" target="_blank" rel="noopener" class="media__item spot">
+              <small>Podcast</small><b>FIAP Decode</b><span>Conversas sobre IA, estratégia e pessoas.</span><i>Assistir ↗</i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMATOS -->
+    <section class="section section--light section--tight">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <p class="eyebrow eyebrow--dark">Como transformamos clareza em movimento</p>
+          <h2>Quatro formatos. Um objetivo: resultado no caixa.</h2>
+        </div>
+        <div class="formats">
+          <article class="format spot reveal"><span>01</span><h3>Palestras</h3><p>Para despertar novas perspectivas e aproximar temas complexos da realidade das pessoas.</p></article>
+          <article class="format spot reveal"><span>02</span><h3>Workshops</h3><p>Para transformar conteúdo em experimentação, construção coletiva e aplicação prática.</p></article>
+          <article class="format spot reveal"><span>03</span><h3>Consultoria</h3><p>Para diagnosticar desafios, organizar prioridades e estruturar caminhos possíveis.</p></article>
+          <article class="format spot reveal"><span>04</span><h3>Mentoria</h3><p>Para apoiar líderes, profissionais e empreendedores em decisões e movimentos estratégicos.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--light section--tight" id="faq">
+      <div class="container faq">
+        <div class="section__head reveal">
+          <p class="eyebrow eyebrow--dark">Perguntas frequentes</p>
+          <h2>Antes de começar.</h2>
+          <p class="section__lead">Ainda com dúvida? <a href="#" class="link wa-link" data-msg="Olá, Tay! Vim pela landing page e tenho uma dúvida sobre o Radar 360.">Fale direto no WhatsApp</a>.</p>
+        </div>
+        <div class="faq__list reveal">
+          <details><summary>O Radar 360 é mesmo gratuito?</summary><p>Sim. O Radar de Autopercepção é gratuito e você vê o resultado na tela assim que termina. O Check-up Aprofundado é a etapa premium, com sessão estratégica 1:1.</p></details>
+          <details><summary>Quanto tempo leva?</summary><p>Cerca de 5 minutos. São 15 perguntas de múltipla escolha, divididas em 5 dimensões do negócio.</p></details>
+          <details><summary>Serve para empresa pequena?</summary><p>Serve. As perguntas vão do “ainda não tenho isso” até o nível mais avançado, para que qualquer empresa encontre o próprio ponto de partida.</p></details>
+          <details><summary>O que eu faço com o resultado?</summary><p>Você enxerga onde o lucro está vazando e qual dimensão priorizar. Se quiser ir além, o Check-up Aprofundado transforma isso em um roadmap de execução com mapa 5W2H.</p></details>
+          <details><summary>Meus dados ficam seguros?</summary><p>Seus dados são tratados conforme a LGPD e usados apenas para enviar seu diagnóstico e conteúdos estratégicos da AMISTOS.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final">
+      <div class="container final__inner reveal">
+        <svg class="final__radar" viewBox="-100 -100 200 200" aria-hidden="true">
+          <circle r="90" /><circle r="60" /><circle r="30" />
+        </svg>
+        <h2>O futuro não precisa ser um <span class="gold">bicho de sete cabeças</span>.</h2>
+        <p>Vamos tirar seus planos do papel? Comece pelo raio-x. Leva 5 minutos.</p>
+        <div class="hero__cta hero__cta--center">
+          <a href="#radar" class="btn btn--gold btn--lg magnetic">Fazer meu Check-up Gratuito</a>
+          <a href="#" class="btn btn--ghost btn--lg wa-link" data-msg="Olá, Tay! Vim pela landing page da AMISTOS e quero conversar.">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="#top" class="brand"><span class="brand__word">AMISTOS</span></a>
+        <p>Estratégia · Inovação · IA · Desenvolvimento Humano</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="mailto:contato@amistos.com.br">contato@amistos.com.br</a>
+        <a href="https://www.linkedin.com/in/tayanesouto/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/tayanesouto/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <small>© 2026 AMISTOS. Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <!-- floating -->
+  <a href="#" class="wa-float wa-link" data-msg="Olá, Tay! Vim pela landing page da AMISTOS e quero continuar a conversa." aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4Z"/></svg>
+  </a>
+  <div class="mobile-cta" id="mobileCta">
+    <a href="#radar" class="btn btn--gold btn--block">Fazer meu Check-up Gratuito · 5 min</a>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
