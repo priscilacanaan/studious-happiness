@@ -29,6 +29,7 @@
       <a href="#reconhece">Para os pais</a>
       <a href="#dbt">O que é DBT</a>
       <a href="#habilidades">Habilidades</a>
+      <a href="#stop">Respire</a>
       <a href="#programa">Como funciona</a>
       <a href="#equipe">Equipe</a>
       <a href="#duvidas">Dúvidas</a>
@@ -204,6 +205,49 @@
         <input type="range" id="termo-range" min="0" max="10" value="3">
         <div class="termo__barra"><div class="termo__nivel" id="termo-nivel"></div></div>
         <div class="termo__card" id="termo-card" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP GUIADO -->
+  <section class="secao secao--areia" id="stop">
+    <div class="wrap">
+      <p class="sobretitulo">Pratique agora</p>
+      <h2>STOP com respiração guiada</h2>
+      <p class="intro">Uma habilidade da DBT para quando a emoção está quase explodindo. Leva cerca de um minuto. Faça junto com seu filho, ou sozinho(a) quando precisar.</p>
+
+      <div class="stop">
+        <ol class="stop__etapas" aria-label="Etapas do STOP">
+          <li data-etapa="S"><b>S</b><span>Pare</span></li>
+          <li data-etapa="T"><b>T</b><span>Passo atrás</span></li>
+          <li data-etapa="O"><b>O</b><span>Observe</span></li>
+          <li data-etapa="P"><b>P</b><span>Prossiga</span></li>
+        </ol>
+
+        <div class="stop__palco">
+          <div class="respira" id="respira" aria-hidden="true">
+            <div class="respira__halo"></div>
+            <div class="respira__bola" id="respira-bola"></div>
+            <div class="respira__texto">
+              <strong id="stop-titulo">Pronto para começar?</strong>
+              <span id="stop-conta"></span>
+            </div>
+          </div>
+          <p class="stop__guia" id="stop-guia" aria-live="polite">Aperte começar. Vamos parar, respirar devagar, observar e só depois seguir.</p>
+          <div class="stop__barra" aria-hidden="true"><div id="stop-progresso"></div></div>
+        </div>
+
+        <div class="stop__controles">
+          <button class="btn" id="stop-iniciar" type="button">Começar</button>
+          <button class="btn btn--fantasma" id="stop-reiniciar" type="button" hidden>Recomeçar</button>
+          <fieldset class="stop__ritmo">
+            <legend>Respirações</legend>
+            <label><input type="radio" name="ciclos" value="3" checked> 3</label>
+            <label><input type="radio" name="ciclos" value="5"> 5</label>
+            <label><input type="radio" name="ciclos" value="8"> 8</label>
+          </fieldset>
+        </div>
+        <p class="stop__nota">Inspire pelo nariz em 4 tempos, segure 1, solte pela boca em 6. Soltar o ar mais devagar do que puxa ajuda o corpo a desacelerar.</p>
       </div>
     </div>
   </section>
@@ -402,6 +446,7 @@
 
 <script src="vendor/three.min.js"></script>
 <script src="balanca.js"></script>
+<script src="stop.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

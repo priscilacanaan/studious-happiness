@@ -21,3 +21,7 @@ Site estático (HTML + CSS + JS, sem build). Abra `index.html` no navegador.
 - Arraste "aceitar" (peso 3) e "mudar" (peso 2) pela barra, ou use os dois controles abaixo dela (teclado e leitor de tela).
 - Equilíbrio quando 3 × distância de "aceitar" ≈ 2 × distância de "mudar". A plataforma fica dourada e um anel pulsa.
 - Sem WebGL, aparece a balança antiga em CSS. Com "reduzir movimento" ativo, os pesos não caem e a balança quase não oscila.
+
+## STOP guiado (seção "Respire")
+- `stop.js`. Etapas: Pare (5 s), Passo atrás com respiração 4 · 1 · 6 (3, 5 ou 8 ciclos), Observe (3 perguntas), Prossiga.
+- Botões Começar/Pausar/Continuar e Recomeçar; pausa sozinho se a pessoa troca de aba. O termômetro sugere o STOP a partir do nível 7.

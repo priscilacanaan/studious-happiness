@@ -93,7 +93,7 @@ function atualizarTermo() {
   num.textContent = v;
   nivel.style.width = Math.max(v * 10, 4) + "%";
   nivel.style.backgroundPosition = `${v * 10}% 0`;
-  card.innerHTML = `<h3>${n.titulo}</h3><p>${n.txt}</p>`;
+  card.innerHTML = `<h3>${n.titulo}</h3><p>${n.txt}</p>` + (v >= 7 ? `<a class="termo__link" href="#stop">Fazer o STOP guiado agora →</a>` : "");
 }
 range.addEventListener("input", atualizarTermo);
 atualizarTermo();

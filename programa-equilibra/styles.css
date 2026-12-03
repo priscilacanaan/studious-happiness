@@ -53,7 +53,9 @@ a { color: var(--verde); }
 .topo__in { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .marca { display: flex; align-items: center; gap: .55rem; text-decoration: none; color: var(--verde-escuro); font-family: var(--titulo); font-size: 1.25rem; }
 .marca__ico { width: 36px; height: 36px; color: var(--verde); }
-.menu { display: flex; align-items: center; gap: 1.4rem; }
+.menu { display: flex; align-items: center; gap: 1.1rem; }
+.menu a { white-space: nowrap; }
+[hidden] { display: none !important; }
 .menu a:not(.btn) { text-decoration: none; color: var(--texto); font-weight: 600; font-size: .97rem; }
 .menu a:not(.btn):hover { color: var(--coral-escuro); }
 .menu-btn { display: none; background: none; border: 2px solid var(--salvia); border-radius: 999px; padding: .4rem 1rem; font: inherit; font-weight: 700; color: var(--verde-escuro); }
@@ -208,10 +210,54 @@ a { color: var(--verde); }
 .whats:hover { transform: scale(1.08); }
 .whats svg { width: 32px; height: 32px; }
 
+
+/* STOP guiado */
+.stop { background: #fff; border-radius: 28px; padding: clamp(1.4rem, 3vw, 2.6rem); box-shadow: var(--sombra); display: grid; gap: 1.6rem; }
+.stop__etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+.stop__etapas li { display: flex; align-items: center; gap: .6rem; padding: .7rem .9rem; border-radius: 16px; background: var(--areia); color: var(--suave); font-weight: 700; transition: background .4s, color .4s, transform .4s; }
+.stop__etapas b { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; flex: none; border-radius: 50%; background: #fff; font-family: var(--titulo); font-size: 1.2rem; color: var(--verde-escuro); }
+.stop__etapas li.ativa { background: var(--verde); color: #fff; transform: translateY(-3px); }
+.stop__etapas li.ativa b { background: var(--mel); }
+.stop__etapas li.feita { color: var(--verde); }
+.stop__etapas li.feita::after { content: "✓"; margin-left: auto; color: var(--verde); }
+.stop__palco { display: grid; justify-items: center; gap: 1rem; }
+.respira { position: relative; width: min(340px, 78vw); aspect-ratio: 1; display: grid; place-items: center; }
+.respira__halo { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed #c9dccf; }
+.respira__bola { position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #e2efe8 0, #a9c8b9 40%, #5f8f7c 85%, #2f5d55 100%); box-shadow: 0 30px 60px -25px rgba(31, 63, 58, .6), inset 0 -12px 30px rgba(0, 0, 0, .12); transform: scale(.55); transition-property: transform, filter; transition-timing-function: cubic-bezier(.45, 0, .55, 1); }
+.respira--segura .respira__bola { filter: brightness(1.06); }
+.respira--etapa .respira__bola { background: radial-gradient(circle at 50% 42%, #fff0e8 0, #f3b49f 40%, #e8846b 80%, #b5533a 100%); }
+.respira__texto { position: relative; display: grid; justify-items: center; text-align: center; color: #14302a; text-shadow: 0 1px 10px rgba(255, 255, 255, .55); pointer-events: none; }
+.respira__texto strong { font-family: var(--titulo); font-size: clamp(1.4rem, 3.4vw, 2rem); line-height: 1.1; max-width: 9em; }
+.respira__texto span { font-size: 2.6rem; font-weight: 700; font-variant-numeric: tabular-nums; min-height: 1.2em; }
+.stop__guia { margin: 0; max-width: 34em; text-align: center; font-size: 1.12rem; color: var(--texto); min-height: 3.4em; }
+.stop__barra { width: min(420px, 90%); height: 6px; border-radius: 6px; background: var(--areia); overflow: hidden; }
+.stop__barra div { height: 100%; width: 100%; background: linear-gradient(90deg, var(--salvia), var(--coral)); transform: scaleX(0); transform-origin: left; }
+.stop__controles { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; justify-content: center; align-items: center; }
+.stop__ritmo { border: 0; margin: 0; padding: 0; display: flex; align-items: center; gap: .4rem; }
+.stop__ritmo legend { float: left; margin-right: .5rem; font-weight: 700; color: var(--suave); font-size: .95rem; }
+.stop__ritmo label { cursor: pointer; }
+.stop__ritmo input { position: absolute; opacity: 0; }
+.stop__ritmo label { display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: 999px; background: var(--areia); font-weight: 700; color: var(--verde-escuro); }
+.stop__ritmo label:has(input:checked) { background: var(--verde); color: #fff; }
+.stop__ritmo label:has(input:focus-visible) { outline: 3px solid var(--mel); outline-offset: 2px; }
+.stop__nota { margin: 0; text-align: center; font-size: .92rem; color: var(--suave); }
+.termo__link { display: inline-block; margin-top: .7rem; font-weight: 700; color: var(--coral-escuro); }
+@media (max-width: 700px) {
+  .stop__etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .respira__bola { transform: scale(.8) !important; }
+}
+
 /* revelar ao rolar */
 .revelar { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .revelar.visivel { opacity: 1; transform: none; }
 
+@media (max-width: 1120px) {
+  .menu-btn { display: block; }
+  .menu { position: absolute; top: 72px; left: 0; right: 0; background: var(--creme); flex-direction: column; padding: 1.5rem; gap: 1rem; box-shadow: 0 10px 20px -10px rgba(0,0,0,.2); display: none; }
+  .menu.aberto { display: flex; }
+}
 @media (max-width: 960px) {
   .hero__in, .duas-colunas, .pais, .painel { grid-template-columns: 1fr; }
   .hero__arte { height: 400px; }
