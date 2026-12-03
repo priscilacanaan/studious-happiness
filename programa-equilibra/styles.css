@@ -74,7 +74,7 @@ a { color: var(--verde); }
 .balanco__peso--b { right: 2%; background: var(--coral); color: #fff; }
 .balanco__base { width: 0; height: 0; border-left: 28px solid transparent; border-right: 28px solid transparent; border-bottom: 44px solid var(--verde-escuro); margin-top: 2px; }
 @keyframes balancar { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
-.ondas { position: absolute; bottom: 0; left: 0; width: 100%; height: 120px; }
+.ondas { position: absolute; bottom: 0; left: 0; width: 100%; height: 120px; overflow: hidden; border-radius: 0 0 24px 24px; }
 .onda--1 { fill: var(--salvia); opacity: .45; animation: onda 7s ease-in-out infinite; }
 .onda--2 { fill: var(--verde); opacity: .25; animation: onda 9s ease-in-out infinite reverse; }
 @keyframes onda { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-30px); } }
@@ -212,6 +212,17 @@ a { color: var(--verde); }
   .cartoes, .idades, .jornada { grid-template-columns: 1fr; }
   .dialetica { flex-direction: column; }
   .destaque { white-space: normal; }
+  .hero__in { padding: 3rem 0 2rem; gap: 1rem; }
+  .hero__arte { height: 210px; }
+  .balanco { inset: 10px 0 60px; }
+  .balanco__peso { font-size: 1rem; padding: .6rem .9rem; }
+  .ondas { height: 70px; }
+  .duas-colunas { gap: 2rem; }
+  .abas { flex-wrap: nowrap; overflow-x: auto; margin-inline: -4%; padding: 0 4% .4rem; scrollbar-width: none; }
+  .abas::-webkit-scrollbar { display: none; }
+  .abas button { flex: 0 0 auto; }
+  .painel { padding: 1.5rem; gap: 1.2rem; }
+  .termo, .form { padding: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
