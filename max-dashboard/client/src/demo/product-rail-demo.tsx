@@ -3,7 +3,17 @@
 import ClothingRailHero from "@/components/ui/product-rail-gallery";
 import type { RailGarment } from "@/components/ui/product-rail-gallery";
 
-export const RAIL_DEMO_ITEMS: RailGarment[] = [
+// Fotos externas (cdn.21st.dev). Ficam desligadas porque o CDN não carrega em
+// todos os ambientes e as peças apareciam como imagens quebradas. Com
+// USE_PHOTOS = false, o componente desenha as ilustrações embutidas (kind/color).
+const USE_PHOTOS = false;
+
+const withPhotos = (items: RailGarment[]): RailGarment[] =>
+  USE_PHOTOS
+    ? items
+    : items.map(({ image: _image, backImage: _backImage, sideImage: _sideImage, ...rest }) => rest);
+
+const PHOTO_ITEMS: RailGarment[] = [
   {
     id: "bone-tee",
     name: "Heavyweight tee · Bone",
@@ -125,6 +135,8 @@ export const RAIL_DEMO_ITEMS: RailGarment[] = [
     sideImage: "https://cdn.21st.dev/assets/mirror/bf/bf94beeafb21f9cb21aa45057a67dc8a2e23ba95c7ac0f79dd27ba3ce4a1230c.webp",
   },
 ];
+
+export const RAIL_DEMO_ITEMS: RailGarment[] = withPhotos(PHOTO_ITEMS);
 
 export default function ClothingRailHeroDemo({ autoplay = true }: { autoplay?: boolean }) {
   return (
