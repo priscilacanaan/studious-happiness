@@ -1,6 +1,8 @@
 /* AMISTOS · Landing Radar 360 */
 (() => {
   const WHATS = '5511997726066';
+  // Chave pública (publishable) do Supabase: segura no navegador, as regras do banco limitam o acesso.
+  const CRM = { url: 'https://trfbgdqqovsrwgbgumxf.supabase.co', key: 'sb_publishable_XwxOtMD7nkcsIdexipkMFw_igZea3O2' };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -315,8 +317,22 @@
       `Nome: ${data.nome}\nEmpresa: ${data.empresa} (${data.setor}, ${data.colaboradores} colaboradores)\nE-mail: ${data.email}\n\n` +
       `Maturidade geral: ${fmt(r.avg)}/5\n${lines}\n\nMaior vazamento: ${DIMS[r.low]}.\nQuero receber meu plano de ação.`;
 
-    // Ponto de integração: envie `payload` para o CRM / planilha / automação da AMISTOS.
-    const payload = { ...data, resultado: r, respostas: answers, origem: 'landing-radar-360', data: new Date().toISOString() };
+    // Salva o lead no CRM (Supabase). O visitante só consegue criar, nunca ler.
+    const payload = {
+      nome: data.nome.trim(), email: data.email.trim(), whatsapp: data.whatsapp, empresa: data.empresa.trim(),
+      setor: data.setor, colaboradores: data.colaboradores, lgpd: true,
+      score: Math.round(r.avg * 10) / 10,
+      dims: r.s.map((v) => Math.round(v * 10) / 10),
+      maior_vazamento: DIMS[r.low],
+      respostas: Q.map((q, i) => ({ dim: DIMS[q[0]], pergunta: q[1], nota: answers[i] + 1, resposta: q[2][answers[i]] })),
+      origem: 'landing-radar-360',
+    };
+    fetch(`${CRM.url}/rest/v1/leads`, {
+      method: 'POST',
+      headers: { apikey: CRM.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => { try { localStorage.setItem('amistos_lead_pendente', JSON.stringify(payload)); } catch (_) { /* ignore */ } });
     window.dispatchEvent(new CustomEvent('amistos:lead', { detail: payload }));
     if (window.dataLayer) window.dataLayer.push({ event: 'generate_lead', form: 'radar360', score: r.avg });
 

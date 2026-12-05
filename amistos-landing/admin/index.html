@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AMISTOS · Painel de Leads</title>
+  <meta name="theme-color" content="#071a2e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- ============ LOGIN ============ -->
+  <section class="auth" id="auth" hidden>
+    <div class="auth__brand">
+      <div class="auth__grid" aria-hidden="true"></div>
+      <a class="brand" href="../index.html">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#EBC05F" opacity=".9"/><circle cx="20" cy="20" r="3" fill="#EBC05F"/></svg>
+        <span class="brand__word">AMISTOS</span>
+      </a>
+      <div class="auth__pitch">
+        <p class="eyebrow">Painel de Leads</p>
+        <h1>Cada diagnóstico vira uma <span class="gold">conversa</span>. Cada conversa, um <span class="gold">cliente</span>.</h1>
+        <p>Leads do Radar 360 chegam aqui em tempo real, com a nota de cada dimensão e o maior vazamento de lucro já mapeado.</p>
+      </div>
+      <div class="auth__radar" aria-hidden="true"><span></span></div>
+    </div>
+
+    <div class="auth__panel">
+      <div class="auth__card">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="is-active" data-auth="login">Entrar</button>
+          <button role="tab" data-auth="signup">Primeiro acesso</button>
+          <button role="tab" data-auth="reset">Esqueci a senha</button>
+        </div>
+
+        <form class="auth__form" id="authForm" novalidate>
+          <h2 id="authTitle">Bem-vinda de volta</h2>
+          <p class="muted" id="authSub">Entre com seu e-mail e senha.</p>
+          <label class="fld"><span>E-mail</span><input type="email" id="aEmail" autocomplete="email" required /></label>
+          <label class="fld" id="pwWrap"><span>Senha</span><input type="password" id="aPass" autocomplete="current-password" minlength="8" required />
+            <button type="button" class="fld__eye" id="eye" aria-label="Mostrar senha">👁</button></label>
+          <p class="auth__msg" id="authMsg" role="alert"></p>
+          <button class="btn btn--gold btn--block" id="authBtn" type="submit">Entrar</button>
+          <p class="auth__fine" id="authFine">Acesso restrito à equipe AMISTOS.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEM ACESSO ============ -->
+  <section class="pending" id="pending" hidden>
+    <div class="pending__card">
+      <div class="pending__icon">⏳</div>
+      <h2>Seu acesso ainda não foi liberado</h2>
+      <p>Você entrou como <b id="pendingEmail"></b>, mas este e-mail não está na equipe. Peça para a superadmin te convidar e depois entre de novo.</p>
+      <button class="btn btn--navy" data-logout>Sair</button>
+    </div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <a class="brand" href="../index.html" target="_blank" title="Abrir a landing page">
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-opacity=".35"/><path d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z" fill="#EBC05F" opacity=".9"/><circle cx="20" cy="20" r="3" fill="#EBC05F"/></svg>
+        <span class="brand__word">AMISTOS</span>
+      </a>
+      <nav class="side__nav">
+        <button class="is-active" data-view="pipeline"><span>▦</span>Pipeline</button>
+        <button data-view="team" data-super><span>◎</span>Equipe</button>
+      </nav>
+      <div class="side__live"><i></i> Tempo real ligado</div>
+      <div class="me">
+        <div class="avatar" id="meAvatar">?</div>
+        <div class="me__info"><b id="meEmail"></b><span class="role" id="meRole"></span></div>
+        <button class="icon-btn" data-logout title="Sair" aria-label="Sair">⏻</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- PIPELINE -->
+      <section class="view is-active" data-view="pipeline">
+        <header class="top">
+          <div>
+            <h1>Pipeline de leads</h1>
+            <p class="muted" id="lastSync">Carregando…</p>
+          </div>
+          <div class="top__actions">
+            <label class="search"><span>⌕</span><input id="q" placeholder="Buscar nome, empresa, e-mail…" /></label>
+            <select id="fSetor" class="sel"><option value="">Todos os setores</option></select>
+            <button class="btn btn--ghost" id="exportBtn">Exportar CSV</button>
+            <button class="btn btn--gold" id="newLeadBtn">+ Novo lead</button>
+          </div>
+        </header>
+
+        <div class="kpis" id="kpis"></div>
+        <div class="board" id="board"></div>
+      </section>
+
+      <!-- TEAM -->
+      <section class="view" data-view="team">
+        <header class="top">
+          <div>
+            <h1>Equipe</h1>
+            <p class="muted">Só a superadmin vê esta área. Convide pelo e-mail; a pessoa cria a senha em “Primeiro acesso”.</p>
+          </div>
+        </header>
+        <div class="team">
+          <form class="invite card" id="inviteForm">
+            <h3>Convidar pessoa</h3>
+            <label class="fld"><span>E-mail</span><input type="email" id="iEmail" required /></label>
+            <label class="fld"><span>Papel</span>
+              <select id="iRole"><option value="admin">Admin · vê e move leads</option><option value="superadmin">Superadmin · tudo + equipe</option></select>
+            </label>
+            <p class="auth__msg" id="inviteMsg" role="alert"></p>
+            <button class="btn btn--gold btn--block">Enviar convite</button>
+          </form>
+          <div class="card">
+            <h3>Na equipe</h3>
+            <ul class="people" id="people"></ul>
+            <h3 class="mt">Convites pendentes</h3>
+            <ul class="people" id="invites"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ DRAWER ============ -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dTitle">
+    <header class="drawer__head">
+      <div>
+        <p class="eyebrow" id="dWhen"></p>
+        <h2 id="dTitle"></h2>
+        <p class="muted" id="dCompany"></p>
+      </div>
+      <button class="icon-btn" id="dClose" aria-label="Fechar">✕</button>
+    </header>
+    <div class="drawer__body">
+      <div class="quick">
+        <a class="btn btn--wa" id="dWa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn--ghost" id="dMail">E-mail</a>
+        <button class="btn btn--ghost" id="dCopy">Copiar contato</button>
+      </div>
+
+      <div class="grid2">
+        <label class="fld"><span>Etapa</span><select id="dStatus"></select></label>
+        <label class="fld"><span>Valor estimado (R$)</span><input id="dValor" inputmode="decimal" placeholder="0,00" /></label>
+        <label class="fld"><span>Responsável</span><select id="dOwner"><option value="">Sem responsável</option></select></label>
+        <div class="fld fld--static"><span>Setor · Equipe</span><b id="dSetor"></b></div>
+      </div>
+
+      <div class="score card card--dark">
+        <svg id="dRadar" viewBox="-185 -120 370 235" aria-label="Radar do lead"></svg>
+        <div>
+          <small>Maturidade geral</small>
+          <strong id="dScore"></strong>
+          <small>Maior vazamento</small>
+          <b class="gold" id="dLeak"></b>
+        </div>
+      </div>
+
+      <details class="answers" id="dAnswersWrap">
+        <summary>Respostas do Radar 360</summary>
+        <ol id="dAnswers"></ol>
+      </details>
+
+      <div class="notes">
+        <h3>Histórico</h3>
+        <form id="noteForm" class="note-form">
+          <textarea id="noteText" rows="2" placeholder="Registrar ligação, próximo passo, combinado…" required></textarea>
+          <button class="btn btn--navy">Salvar nota</button>
+        </form>
+        <ul class="timeline" id="dTimeline"></ul>
+      </div>
+
+      <button class="danger" id="dDelete" data-super>Excluir lead</button>
+    </div>
+  </aside>
+
+  <!-- ============ NOVO LEAD ============ -->
+  <dialog class="modal" id="newLead">
+    <form method="dialog" id="newLeadForm">
+      <h2>Novo lead</h2>
+      <p class="muted">Para contatos que chegaram por indicação, evento ou WhatsApp.</p>
+      <div class="grid2">
+        <label class="fld"><span>Nome</span><input name="nome" required /></label>
+        <label class="fld"><span>Empresa</span><input name="empresa" required /></label>
+        <label class="fld"><span>E-mail</span><input name="email" type="email" required /></label>
+        <label class="fld"><span>WhatsApp</span><input name="whatsapp" required /></label>
+        <label class="fld"><span>Setor</span><select name="setor"><option>Varejo</option><option>Serviços</option><option>Manufatura</option><option>Tecnologia</option><option>Saúde</option><option>Educação</option><option>Financeiro</option><option>Outro</option></select></label>
+        <label class="fld"><span>Origem</span><select name="origem"><option value="indicacao">Indicação</option><option value="evento">Evento / palestra</option><option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="linkedin">LinkedIn</option><option value="outro">Outro</option></select></label>
+      </div>
+      <p class="auth__msg" id="newLeadMsg"></p>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" value="cancel" formnovalidate>Cancelar</button>
+        <button class="btn btn--gold" value="ok">Criar lead</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

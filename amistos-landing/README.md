@@ -15,7 +15,14 @@ Arquivos estáticos: abra `index.html` no navegador ou publique a pasta em qualq
 - Azul-marinho `#103456`, dourado `#EBC05F`, off-white `#FDFDF9`, cinza `#A8A9A9`.
 - Montserrat (títulos) e Inter (texto).
 
+## Painel de leads (`admin/`)
+- Login com e-mail e senha (Supabase Auth). Papéis: **superadmin** (tudo + equipe) e **admin** (vê e move leads).
+- Superadmin inicial: o e-mail cadastrado no convite inicial. Ela entra em `admin/` → "Primeiro acesso", cria a senha e confirma pelo e-mail.
+- Kanban: Novos → Em contato → Diagnóstico agendado → Proposta enviada → Fechado / Perdido. Arrastar e soltar, histórico, notas, valor, responsável, CSV.
+- Tempo real: lead novo da landing aparece na hora.
+- `admin/?demo` abre com dados fictícios, sem login, só para visualizar.
+- Banco: projeto Supabase `amistos`. Visitante só consegue criar lead; ler, editar e apagar exige login de admin (RLS).
+
 ## Para colocar no ar
-- Ligar o formulário a um CRM ou planilha: escutar o evento `amistos:lead` em `app.js` (já dispara com todos os dados e respostas).
 - Trocar a marca em texto do topo pelo arquivo oficial da logo, se preferir.
 - Política de Privacidade e Termos: adicionar os links no rodapé.
