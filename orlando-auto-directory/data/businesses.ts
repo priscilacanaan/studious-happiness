@@ -409,5 +409,30 @@ export const businesses: Business[] = [
       }
     ],
     "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/13659653266; details: Google Maps listing provided by the owner/user, 2026-12-06"
+  },
+  {
+    "slug": "tire-kingdom-winter-park-2701-lee-rd",
+    "name": "Tire Kingdom",
+    "status": "draft",
+    "sample": false,
+    "categorySlugs": [
+      "tires"
+    ],
+    "certifications": [],
+    "locations": [
+      {
+        "address": "2701 Lee Rd, Winter Park FL 32789",
+        "areaSlug": "winter-park",
+        "phone": "+1 407-917-4962",
+        "website": "https://mavis.com"
+      }
+    ],
+    "photo": {
+      "src": "/photos/tire-kingdom-winter-park.webp",
+      "alt": "Tire Kingdom store in Winter Park at dusk: tan stone building with two lit red Tire Kingdom crown signs and a row of open service bays.",
+      "width": 1294,
+      "height": 570
+    },
+    "source": "Google Maps listing and photo provided by the owner/user, 2026-12-06. Hours not stored: the listing shows only 'Opens 9AM'. Kept as draft until confirmed by the owner."
   }
 ];

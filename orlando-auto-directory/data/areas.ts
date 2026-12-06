@@ -27,4 +27,12 @@ export const areas: Area[] = [
     center: { lat: 28.2461, lng: -81.2602 },
     radiusKm: 7,
   },
+  {
+    slug: "winter-park",
+    name: { en: "Winter Park", es: "Winter Park", pt: "Winter Park" },
+    county: "Orange",
+    note: "North of downtown Orlando, about 14 km from South Hiawassee. Added for manually supplied listings; no OSM query covers it yet. Center taken from the first listing (Lee Rd).",
+    center: { lat: 28.606, lng: -81.386 },
+    radiusKm: 5,
+  },
 ];
