@@ -180,7 +180,7 @@ for (const el of data.elements ?? []) {
     sample: false,
     categorySlugs,
     certifications: [],
-    locations: [location],
+    locations: [location, ...(fix.extraLocations ?? [])],
     ...(fix.photo ? { photo: fix.photo } : {}),
     ...(fix.lgbtqFriendly ? { lgbtqFriendly: true } : {}),
     source:

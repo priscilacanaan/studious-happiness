@@ -534,12 +534,21 @@ export const businesses: Business[] = [
     "certifications": [],
     "locations": [
       {
-        "address": "5400 West Colonial Drive, FL",
+        "address": "5400 W Colonial Dr, Orlando FL 32808",
         "areaSlug": "south-hiawassee",
-        "phone": "+1-407-704-6911"
+        "phone": "+1 407-704-6911",
+        "website": "https://royalonetires.com",
+        "hours": "Mo-Sa 08:30-18:00"
+      },
+      {
+        "address": "3136 W Colonial Dr A, Orlando FL 32808",
+        "areaSlug": "orlando-other",
+        "phone": "+1 407-292-1874",
+        "website": "https://royalonetires.com",
+        "hours": "Mo-Sa 09:00-19:00"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/832702119"
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/832702119; details: Google Maps listings provided by the owner/user, 2026-12-06"
   },
   {
     "slug": "safelite-autoglass-node-5320877794",
