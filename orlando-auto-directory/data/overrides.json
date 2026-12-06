@@ -41,12 +41,20 @@
     }
   },
   "way/312366248": {
-    "note": "Firestone Complete Auto Care, Kissimmee. Details from a Google Maps listing provided by the owner, 2026-12-06. OSM phone (+1 407-624-5240) differs from Google (+1 321-250-6795); Google value used. Closing hours not shown, so none stored.",
+    "note": "Firestone Complete Auto Care, Kissimmee. Details from a Google Maps listing provided by the owner, 2026-12-06. OSM phone (+1 407-624-5240) differs from Google (+1 321-250-6795); Google value used. Closing hours not shown, so none stored. Hours, LGBTQ+ friendly tag and storefront photo added from the Google Maps listing, 2026-12-06.",
     "address": "1479 Osceola Pkwy, Kissimmee FL 34744",
     "phone": "+1 321-250-6795",
     "website": "https://firestonecompleteautocare.com",
     "sourceExtra": "Google Maps listing, 2026-12-06",
-    "status": "verified"
+    "status": "verified",
+    "hours": "Mo-Fr 07:00-19:00; Sa 07:00-18:00; Su 08:00-17:00",
+    "lgbtqFriendly": true,
+    "photo": {
+      "src": "/photos/firestone-kissimmee.webp",
+      "alt": "Firestone Complete Auto Care store at 1479 Osceola Pkwy in Kissimmee: tan and orange block building with a red Firestone Complete Auto Care sign, a metal awning and a glass entrance.",
+      "width": 1210,
+      "height": 609
+    }
   },
   "node/11759183579": {
     "note": "Pep Boys, 302 W Vine St, Kissimmee (Osceola Village). Phone, hours and storefront photo from the Google Maps listing supplied 2026-12-06.",

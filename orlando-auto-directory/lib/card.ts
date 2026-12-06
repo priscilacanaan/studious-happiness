@@ -19,6 +19,7 @@ export function toCardData(b: Business, lang: Lang, d: Dict): CardData {
     })),
     source: b.source,
     photo: b.photo,
+    lgbtqFriendly: b.lgbtqFriendly,
   };
 }
 
@@ -33,4 +34,5 @@ export const cardLabels = (d: Dict): CardLabels => ({
   sourceLabel: d.sourceLabel,
   locationsHeading: d.locationsHeading,
   adLabel: d.adLabel,
+  lgbtqLabel: d.lgbtqFriendly,
 });

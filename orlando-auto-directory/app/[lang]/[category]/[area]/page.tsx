@@ -82,6 +82,7 @@ export default async function CategoryAreaPage({ params }: Props) {
                       <strong>{b.name}</strong>
                     </CardLink>
                     <span className={statusClass(b.status)}>{statusLabel(b.status, d)}</span>
+                    {b.lgbtqFriendly && <span className="badge badge-pride">🏳️‍🌈 {d.lgbtqFriendly}</span>}
                   </div>
                   <div className="muted">
                     {b.locations

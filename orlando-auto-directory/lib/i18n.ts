@@ -59,6 +59,7 @@ export interface Dict {
   claimHeading: string;
   claimText: string;
   claimButton: string;
+  lgbtqFriendly: string;
   footer: string;
   attribution: string;
   metaDescription: (category: string, area: string) => string;
@@ -115,6 +116,7 @@ export const dict: Record<Lang, Dict> = {
     claimHeading: "Is this your business?",
     claimText: "Claim this listing to correct details, add photos and request verification.",
     claimButton: "Claim this listing",
+    lgbtqFriendly: "LGBTQ+ friendly",
     attribution: "Business data © OpenStreetMap contributors (ODbL).",
     footer: "Information may be out of date. Confirm hours and prices directly with the business.",
     metaDescription: (c, a) => `${c} in ${a}, Florida: shops and listings in the Orlando area.`,
@@ -169,6 +171,7 @@ export const dict: Record<Lang, Dict> = {
     claimHeading: "¿Es tu negocio?",
     claimText: "Reclama este anuncio para corregir datos, añadir fotos y pedir la verificación.",
     claimButton: "Reclamar este anuncio",
+    lgbtqFriendly: "Amigable con LGBTQ+",
     attribution: "Datos de negocios © colaboradores de OpenStreetMap (ODbL).",
     footer:
       "La información puede estar desactualizada. Confirma horarios y precios directamente con el negocio.",
@@ -221,9 +224,10 @@ export const dict: Record<Lang, Dict> = {
     cardWebsite: "Site",
     cardDirections: "Como chegar",
     cardOpenPage: "Abrir página completa",
-    claimHeading: "¿Es tu negocio?",
-    claimText: "Reclama este anuncio para corregir datos, añadir fotos y pedir la verificación.",
-    claimButton: "Reclamar este anuncio",
+    claimHeading: "É o seu negócio?",
+    claimText: "Reivindique este anúncio para corrigir dados, adicionar fotos e pedir a verificação.",
+    claimButton: "Reivindicar este anúncio",
+    lgbtqFriendly: "Amigável a LGBTQ+",
     attribution: "Dados dos estabelecimentos © colaboradores do OpenStreetMap (ODbL).",
     footer:
       "As informações podem estar desatualizadas. Confirme horários e preços diretamente com o estabelecimento.",

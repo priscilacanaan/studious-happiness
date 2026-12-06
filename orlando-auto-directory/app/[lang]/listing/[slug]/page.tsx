@@ -98,6 +98,7 @@ export default async function ListingPage({ params }: Props) {
                 {n}
               </span>
             ))}
+            {business.lgbtqFriendly && <span className="chip chip-pride">🏳️‍🌈 {d.lgbtqFriendly}</span>}
           </div>
 
           <section className="claim-box">

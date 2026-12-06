@@ -751,3 +751,11 @@ a:hover {
   justify-content: center;
   margin: 16px 0;
 }
+
+/* LGBTQ+ friendly tag */
+.chip-pride,
+.badge-pride {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}

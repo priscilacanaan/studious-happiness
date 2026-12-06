@@ -60,4 +60,6 @@ export interface Business {
   locations: Location[];
   source: string;
   photo?: Photo;
+  /** Shown as a tag when the business's own listing says it is LGBTQ+ friendly. */
+  lgbtqFriendly?: boolean;
 }

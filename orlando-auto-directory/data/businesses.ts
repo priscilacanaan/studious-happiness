@@ -202,10 +202,18 @@ export const businesses: Business[] = [
         "address": "1479 Osceola Pkwy, Kissimmee FL 34744",
         "areaSlug": "kissimmee-us192",
         "phone": "+1 321-250-6795",
-        "website": "https://firestonecompleteautocare.com"
+        "website": "https://firestonecompleteautocare.com",
+        "hours": "Mo-Fr 07:00-19:00; Sa 07:00-18:00; Su 08:00-17:00"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/312366248; details: Google Maps listing, 2026-12-06"
+    "photo": {
+      "src": "/photos/firestone-kissimmee.webp",
+      "alt": "Firestone Complete Auto Care store at 1479 Osceola Pkwy in Kissimmee: tan and orange block building with a red Firestone Complete Auto Care sign, a metal awning and a glass entrance.",
+      "width": 1210,
+      "height": 609
+    },
+    "lgbtqFriendly": true,
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/312366248; details: Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   },
   {
     "slug": "goodyear-way-646448070",

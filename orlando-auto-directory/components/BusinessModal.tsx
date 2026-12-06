@@ -22,6 +22,7 @@ export interface CardData {
   locations: CardLocation[];
   source: string;
   photo?: Photo;
+  lgbtqFriendly?: boolean;
 }
 
 export interface CardLabels {
@@ -35,6 +36,7 @@ export interface CardLabels {
   sourceLabel: string;
   locationsHeading: string;
   adLabel: string;
+  lgbtqLabel: string;
 }
 
 const withScheme = (url: string) => (/^https?:\/\//.test(url) ? url : `https://${url}`);
@@ -103,6 +105,7 @@ export default function BusinessModal({
                 {n}
               </span>
             ))}
+            {data.lgbtqFriendly && <span className="chip chip-pride">🏳️‍🌈 {labels.lgbtqLabel}</span>}
           </div>
 
           <h3 className="modal-sub">{labels.locationsHeading}</h3>

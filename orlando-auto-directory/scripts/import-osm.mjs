@@ -182,6 +182,7 @@ for (const el of data.elements ?? []) {
     certifications: [],
     locations: [location],
     ...(fix.photo ? { photo: fix.photo } : {}),
+    ...(fix.lgbtqFriendly ? { lgbtqFriendly: true } : {}),
     source:
       `OpenStreetMap (© OpenStreetMap contributors, ODbL), ${el.type}/${el.id}` +
       (fix.sourceExtra ? `; details: ${fix.sourceExtra}` : ""),
