@@ -17,6 +17,9 @@ export interface Area {
   county: string;
   /** Por que a área foi escolhida e o que ainda precisa ser validado. */
   note: string;
+  /** Centro e raio aproximados, usados para atribuir listagens importadas a um bairro. */
+  center: { lat: number; lng: number };
+  radiusKm: number;
 }
 
 export interface Location {

@@ -26,6 +26,21 @@ npm run typecheck
 npm run build
 ```
 
+## Importar dados reais (OpenStreetMap)
+
+Os dados atuais em `data/businesses.ts` são de exemplo. Para trocar por estabelecimentos reais:
+
+1. Rode a consulta de `scripts/overpass-query.ql` em https://overpass-turbo.eu/ e exporte o resultado em JSON (dados brutos), salvando como `osm.json`.
+2. Importe:
+
+```bash
+node scripts/import-osm.mjs osm.json
+```
+
+O script atribui cada estabelecimento ao bairro mais próximo (centro e raio em `data/areas.ts`, aproximados e a validar), descarta entradas sem nome, fora das áreas, sem categoria reconhecida e duplicadas, e **sobrescreve `data/businesses.ts`**. Tudo entra como `rascunho` com a fonte e o id do OpenStreetMap.
+
+Licença: dados © colaboradores do OpenStreetMap, ODbL. Mantenha a atribuição visível (já aparece em "Fonte dos dados" de cada listagem).
+
 ## Estrutura
 
 ```
@@ -37,7 +52,10 @@ app/
 data/
   categories.ts                 categorias e fase
   areas.ts                      bairros de lançamento e observações de validação
-  businesses.ts                 DADOS DE EXEMPLO (substituir)
+  businesses.ts                 DADOS DE EXEMPLO (gerado por scripts/import-osm.mjs quando houver dados reais)
+scripts/
+  overpass-query.ql             consulta Overpass para oficinas e pneus
+  import-osm.mjs                converte JSON da Overpass em data/businesses.ts
 lib/
   types.ts                      modelo: categoria, bairro, empresa, unidade, certificação
   directory.ts                  consultas e regra de indexação
