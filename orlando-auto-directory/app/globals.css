@@ -732,3 +732,15 @@ a:hover {
   border-radius: var(--r-md);
   color: var(--ink);
 }
+
+/* Claim this listing */
+.claim-box {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius, 12px);
+  background: var(--orange-50, #fff7ed);
+}
+.claim-box h2 {
+  margin-top: 0;
+}

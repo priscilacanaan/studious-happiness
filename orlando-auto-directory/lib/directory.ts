@@ -6,6 +6,9 @@ import type { Area, Business, Category } from "@/lib/types";
 /** A category+area page is only indexed with at least this many real listings. */
 export const MIN_LISTINGS_TO_INDEX = 5;
 
+// Where "Claim this listing" requests go. Placeholder until the real address is set.
+export const claimEmail = "claims@example.com";
+
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const activeCategories = (): Category[] => categories.filter((c) => c.phase === 1);

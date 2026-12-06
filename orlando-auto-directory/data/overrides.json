@@ -41,5 +41,18 @@
   "node/2549293837": {
     "note": "Marked verified at the owner's request, 2026-12-06.",
     "status": "verified"
+  },
+  "node/10023456278": {
+    "note": "Reynoso Auto Repair, Kissimmee. Address, phone and hours from the Google Maps listing and posted shop sign, supplied 2026-12-06; the sign lists Monday-Friday 8:00am-5:00pm, which replaces the OSM value.",
+    "status": "verified",
+    "phone": "+1 407-933-1203",
+    "hours": "Mo-Fr 08:00-17:00",
+    "photo": {
+      "src": "/photos/reynoso-kissimmee.webp",
+      "alt": "Reynoso Auto Repair shop front at 200 W Carroll St, Kissimmee: cream and grey building with a blue Reynoso Auto Repair sign and open service bays.",
+      "width": 1192,
+      "height": 627
+    },
+    "sourceExtra": "Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   }
 }

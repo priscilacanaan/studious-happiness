@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
 import { businesses } from "@/data/businesses";
-import { getArea, getBusiness, getCategory, siteUrl } from "@/lib/directory";
+import { claimEmail, getArea, getBusiness, getCategory, siteUrl } from "@/lib/directory";
 import { dict, isLang, langs, statusClass, statusLabel } from "@/lib/i18n";
 
 export const dynamicParams = false;
@@ -99,6 +99,17 @@ export default async function ListingPage({ params }: Props) {
               </span>
             ))}
           </div>
+
+          <section className="claim-box">
+            <h2>{d.claimHeading}</h2>
+            <p className="muted">{d.claimText}</p>
+            <a
+              className="btn btn-ghost"
+              href={`mailto:${claimEmail}?subject=${encodeURIComponent(`Claim listing: ${business.name} (${slug})`)}`}
+            >
+              {d.claimButton}
+            </a>
+          </section>
 
           <h2>{d.locationsHeading}</h2>
           <ul className="card-list">

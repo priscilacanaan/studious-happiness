@@ -438,7 +438,7 @@ export const businesses: Business[] = [
   {
     "slug": "reynoso-auto-repair-node-10023456278",
     "name": "Reynoso Auto Repair",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "general-repair"
@@ -448,12 +448,18 @@ export const businesses: Business[] = [
       {
         "address": "200 W Carroll St, Kissimmee FL 34741",
         "areaSlug": "kissimmee-us192",
-        "phone": "+1-407-933-1203",
+        "phone": "+1 407-933-1203",
         "website": "https://reynosoautorepair.com",
-        "hours": "Mo-Fr 08:00-16:00"
+        "hours": "Mo-Fr 08:00-17:00"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/10023456278"
+    "photo": {
+      "src": "/photos/reynoso-kissimmee.webp",
+      "alt": "Reynoso Auto Repair shop front at 200 W Carroll St, Kissimmee: cream and grey building with a blue Reynoso Auto Repair sign and open service bays.",
+      "width": 1192,
+      "height": 627
+    },
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/10023456278; details: Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   },
   {
     "slug": "rivian-service-center-way-1020440866",

@@ -56,6 +56,9 @@ export interface Dict {
   cardWebsite: string;
   cardDirections: string;
   cardOpenPage: string;
+  claimHeading: string;
+  claimText: string;
+  claimButton: string;
   footer: string;
   attribution: string;
   metaDescription: (category: string, area: string) => string;
@@ -109,6 +112,9 @@ export const dict: Record<Lang, Dict> = {
     cardWebsite: "Website",
     cardDirections: "Get directions",
     cardOpenPage: "Open full page",
+    claimHeading: "Is this your business?",
+    claimText: "Claim this listing to correct details, add photos and request verification.",
+    claimButton: "Claim this listing",
     attribution: "Business data © OpenStreetMap contributors (ODbL).",
     footer: "Information may be out of date. Confirm hours and prices directly with the business.",
     metaDescription: (c, a) => `${c} in ${a}, Florida: shops and listings in the Orlando area.`,
@@ -160,6 +166,9 @@ export const dict: Record<Lang, Dict> = {
     cardWebsite: "Sitio web",
     cardDirections: "Cómo llegar",
     cardOpenPage: "Abrir página completa",
+    claimHeading: "¿Es tu negocio?",
+    claimText: "Reclama este anuncio para corregir datos, añadir fotos y pedir la verificación.",
+    claimButton: "Reclamar este anuncio",
     attribution: "Datos de negocios © colaboradores de OpenStreetMap (ODbL).",
     footer:
       "La información puede estar desactualizada. Confirma horarios y precios directamente con el negocio.",
@@ -212,6 +221,9 @@ export const dict: Record<Lang, Dict> = {
     cardWebsite: "Site",
     cardDirections: "Como chegar",
     cardOpenPage: "Abrir página completa",
+    claimHeading: "¿Es tu negocio?",
+    claimText: "Reclama este anuncio para corregir datos, añadir fotos y pedir la verificación.",
+    claimButton: "Reclamar este anuncio",
     attribution: "Dados dos estabelecimentos © colaboradores do OpenStreetMap (ODbL).",
     footer:
       "As informações podem estar desatualizadas. Confirme horários e preços diretamente com o estabelecimento.",
