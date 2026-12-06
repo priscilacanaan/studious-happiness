@@ -148,7 +148,7 @@ export const businesses: Business[] = [
   {
     "slug": "express-oil-change-tire-engineers-node-5918673841",
     "name": "Express Oil Change & Tire Engineers",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "tires",
