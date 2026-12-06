@@ -682,7 +682,7 @@ export const businesses: Business[] = [
   {
     "slug": "xtreme-motor-works-node-13659653266",
     "name": "Xtreme Motor Works",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "general-repair"
@@ -690,13 +690,13 @@ export const businesses: Business[] = [
     "certifications": [],
     "locations": [
       {
-        "address": "1610 Main Street, Kissimmee FL 34744",
+        "address": "1610 N Main St, Kissimmee FL 34744",
         "areaSlug": "kissimmee-us192",
         "phone": "+1-407-943-7486",
         "website": "https://mycardontstart.com",
         "hours": "Mo-Fr 08:00-18:00"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/13659653266"
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/13659653266; details: Google Maps listing provided by the owner/user, 2026-12-06"
   }
 ];

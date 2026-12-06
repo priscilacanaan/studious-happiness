@@ -79,5 +79,13 @@
       "height": 569
     },
     "sourceExtra": "Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
+  },
+  "node/13659653266": {
+    "note": "Xtreme Motor Works (site mycardontstart.com), Kissimmee. Verified at the owner's request, 2026-12-06 from the Google Maps listing: address 1610 N Main St, phone +1 407-943-7486, website. OSM hours kept: the Google listing only shows the Monday opening time (08:00).",
+    "status": "verified",
+    "address": "1610 N Main St, Kissimmee FL 34744",
+    "phone": "+1 407-943-7486",
+    "website": "https://mycardontstart.com",
+    "sourceExtra": "Google Maps listing provided by the owner/user, 2026-12-06"
   }
 }
