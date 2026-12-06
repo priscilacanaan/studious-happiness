@@ -411,6 +411,7 @@ export const businesses: Business[] = [
         "address": "302 W Vine St, Kissimmee FL 34741",
         "areaSlug": "kissimmee-us192",
         "phone": "+1 689-621-9364",
+        "hours": "Mo-We 08:00-18:00; Th 08:00-20:30; Fr 08:00-18:00; Sa 08:00-17:00; Su 09:00-17:00",
         "website": "https://www.pepboys.com/stores/FL/Kissimmee/302-W-Vine-St?storeCode=0310"
       }
     ],

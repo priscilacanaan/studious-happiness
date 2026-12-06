@@ -35,7 +35,7 @@
     "status": "verified"
   },
   "node/11759183579": {
-    "note": "Pep Boys, 302 W Vine St, Kissimmee. Phone and storefront photo from the Google Maps listing supplied 2026-12-06. Hours not stored: the listing only shows 'Opens 9AM' without the full schedule.",
+    "note": "Pep Boys, 302 W Vine St, Kissimmee (Osceola Village). Phone, hours and storefront photo from the Google Maps listing supplied 2026-12-06.",
     "status": "verified",
     "address": "302 W Vine St, Kissimmee FL 34741",
     "phone": "+1 689-621-9364",
@@ -45,7 +45,8 @@
       "width": 1275,
       "height": 537
     },
-    "sourceExtra": "Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
+    "sourceExtra": "Google Maps listing and storefront photo provided by the owner/user, 2026-12-06",
+    "hours": "Mo-We 08:00-18:00; Th 08:00-20:30; Fr 08:00-18:00; Sa 08:00-17:00; Su 09:00-17:00"
   },
   "node/2549293837": {
     "note": "Marked verified at the owner's request, 2026-12-06.",
