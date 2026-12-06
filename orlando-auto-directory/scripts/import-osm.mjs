@@ -76,7 +76,35 @@ const slugify = (s) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 60);
 
-const data = JSON.parse(readFileSync(input, "utf8"));
+// Aceita JSON bruto da Overpass ({elements}) ou GeoJSON exportado do Overpass Turbo.
+function fromGeoJson(fc) {
+  const centroid = (g) => {
+    const pts = [];
+    const walk = (c) => (typeof c[0] === "number" ? pts.push(c) : c.forEach(walk));
+    walk(g.coordinates);
+    const n = pts.length || 1;
+    return {
+      lat: pts.reduce((s, p) => s + p[1], 0) / n,
+      lon: pts.reduce((s, p) => s + p[0], 0) / n,
+    };
+  };
+  return {
+    elements: fc.features
+      .filter((f) => f.geometry)
+      .map((f) => {
+        const { "@id": osmId = "", ...tags } = f.properties ?? {};
+        const [type = "node", id = "0"] = String(osmId).split("/");
+        return { type, id, center: centroid(f.geometry), tags };
+      }),
+  };
+}
+
+let data = JSON.parse(readFileSync(input, "utf8"));
+if (data.type === "FeatureCollection") data = fromGeoJson(data);
+if (!data.elements?.length) {
+  console.error("O arquivo não contém nenhum estabelecimento. Rode a consulta de novo.");
+  process.exit(1);
+}
 const seen = new Set();
 const out = [];
 let skippedNoName = 0;
