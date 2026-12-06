@@ -113,7 +113,7 @@
     "sourceExtra": "Google Maps listing provided by the owner/user, 2026-12-06"
   },
   "way/300639669": {
-    "note": "Discount Tire, 1608 Osceola Pkwy Ste. 300, Kissimmee (located in Best Buy). Address, phone, website and storefront photo from the Google Maps listing supplied 2026-12-06. Hours not stored: the listing shows only 'Opens 8AM Mon'. Left as draft until the owner confirms. The OSM name 'Discount Tires' is kept; the sign reads 'Discount Tire'.",
+    "note": "Discount Tire, 1608 Osceola Pkwy Ste. 300, Kissimmee (located in Best Buy). Address, phone, website and storefront photo from the Google Maps listing supplied 2026-12-06. Hours not stored: the listing shows only 'Opens 8AM Mon'. Marked verified at the owner's request, 2026-12-06. The OSM name 'Discount Tires' is kept; the sign reads 'Discount Tire'.",
     "address": "1608 Osceola Pkwy Ste. 300, Kissimmee FL 34741",
     "phone": "+1 407-870-0217",
     "website": "https://discounttire.com",
@@ -123,6 +123,7 @@
       "width": 1152,
       "height": 664
     },
-    "sourceExtra": "Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
+    "sourceExtra": "Google Maps listing and storefront photo provided by the owner/user, 2026-12-06",
+    "status": "verified"
   }
 }

@@ -122,7 +122,7 @@ export const businesses: Business[] = [
   {
     "slug": "discount-tires-way-300639669",
     "name": "Discount Tires",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "tires"
