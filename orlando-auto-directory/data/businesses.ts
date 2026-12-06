@@ -408,12 +408,19 @@ export const businesses: Business[] = [
     "certifications": [],
     "locations": [
       {
-        "address": "302 West Vine Street, Kissimmee FL 34741",
+        "address": "302 W Vine St, Kissimmee FL 34741",
         "areaSlug": "kissimmee-us192",
+        "phone": "+1 689-621-9364",
         "website": "https://www.pepboys.com/stores/FL/Kissimmee/302-W-Vine-St?storeCode=0310"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/11759183579"
+    "photo": {
+      "src": "/photos/pepboys-kissimmee.webp",
+      "alt": "Pep Boys Auto storefront on West Vine Street in Kissimmee: red and blue Pep Boys Auto sign over the entrance, grey block wall and parked cars out front.",
+      "width": 1275,
+      "height": 537
+    },
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/11759183579; details: Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   },
   {
     "slug": "repairtech-automotive-and-diy-node-14113932888",

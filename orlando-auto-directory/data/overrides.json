@@ -35,8 +35,17 @@
     "status": "verified"
   },
   "node/11759183579": {
-    "note": "Marked verified at the owner's request, 2026-12-06.",
-    "status": "verified"
+    "note": "Pep Boys, 302 W Vine St, Kissimmee. Phone and storefront photo from the Google Maps listing supplied 2026-12-06. Hours not stored: the listing only shows 'Opens 9AM' without the full schedule.",
+    "status": "verified",
+    "address": "302 W Vine St, Kissimmee FL 34741",
+    "phone": "+1 689-621-9364",
+    "photo": {
+      "src": "/photos/pepboys-kissimmee.webp",
+      "alt": "Pep Boys Auto storefront on West Vine Street in Kissimmee: red and blue Pep Boys Auto sign over the entrance, grey block wall and parked cars out front.",
+      "width": 1275,
+      "height": 537
+    },
+    "sourceExtra": "Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   },
   "node/2549293837": {
     "note": "Marked verified at the owner's request, 2026-12-06.",
