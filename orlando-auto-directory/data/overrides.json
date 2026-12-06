@@ -1,12 +1,18 @@
 {
   "node/8518858715": {
-    "note": "Jiffy Lube #685, Kissimmee. Details from the business's own page, retrieved 2026-12-06.",
+    "note": "Jiffy Lube #685, Kissimmee. Details from the business's own page, retrieved 2026-12-06. Address, phone and hours re-checked against the Google Maps listing and a storefront photo added, 2026-12-06.",
     "status": "verified",
     "address": "109 E Vine St, Kissimmee FL 34744",
     "phone": "+1 407-870-0790",
     "website": "https://www.jiffylube.com/locations/fl/kissimmee/685",
     "hours": "Mo-Fr 08:00-18:00; Sa 08:00-17:00; Su 09:00-16:00",
-    "sourceExtra": "https://www.jiffylube.com/locations/fl/kissimmee/685"
+    "sourceExtra": "https://www.jiffylube.com/locations/fl/kissimmee/685",
+    "photo": {
+      "src": "/photos/jiffy-lube-kissimmee.webp",
+      "alt": "Jiffy Lube Multicare on East Vine Street in Kissimmee: beige building with a red Jiffy Lube sign and three service bays, an American flag by the entrance.",
+      "width": 1245,
+      "height": 597
+    }
   },
   "node/5918673841": {
     "note": "Express Oil Change & Tire Engineers, 1050 W Osceola Pkwy, Kissimmee. Verified at the owner's request, 2026-12-06. Phone and storefront photo from the Google Maps listing; Google phone (+1 321-333-5782) differs from OSM (+1 407-935-9001) and is used. OSM hours kept: the listing only shows 'Opens 9AM'.",

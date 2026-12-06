@@ -289,7 +289,13 @@ export const businesses: Business[] = [
         "hours": "Mo-Fr 08:00-18:00; Sa 08:00-17:00; Su 09:00-16:00"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/8518858715; details: https://www.jiffylube.com/locations/fl/kissimmee/685"
+    "photo": {
+      "src": "/photos/jiffy-lube-kissimmee.webp",
+      "alt": "Jiffy Lube Multicare on East Vine Street in Kissimmee: beige building with a red Jiffy Lube sign and three service bays, an American flag by the entrance.",
+      "width": 1245,
+      "height": 597
+    },
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/8518858715; details: https://www.jiffylube.com/locations/fl/kissimmee/685; Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   },
   {
     "certifications": [],
