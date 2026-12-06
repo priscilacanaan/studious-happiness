@@ -604,7 +604,13 @@ export const businesses: Business[] = [
         "hours": "Mo-Sa 08:00-17:00"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/832702122; details: Google Maps listing provided by the owner/user, 2026-12-06"
+    "photo": {
+      "src": "/photos/stage-3-automotive.webp",
+      "alt": "Inside Stage 3 Automotive at 5240 W Colonial Dr in Orlando: customer counter and service department, walls with tire brand logos and display tires.",
+      "width": 1195,
+      "height": 536
+    },
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/832702122; details: Google Maps listing and photo provided by the owner/user, 2026-12-06"
   },
   {
     "slug": "the-car-port-specialist-of-belle-isle-ll-node-10097090287",
