@@ -2,8 +2,8 @@
 // Importa um arquivo JSON da Overpass API (OpenStreetMap) e gera data/businesses.ts.
 // Uso: node scripts/import-osm.mjs caminho/para/osm.json
 //
-// Dados: © colaboradores do OpenStreetMap, licença ODbL (https://www.openstreetmap.org/copyright).
-// Toda listagem importada entra como status "rascunho" e mantém a fonte com o id do OSM.
+// Data: © OpenStreetMap contributors, ODbL license (https://www.openstreetmap.org/copyright).
+// Every imported listing gets status "draft" and keeps its OSM id as the source.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -16,11 +16,8 @@ if (!input) {
   process.exit(1);
 }
 
-// Mantém em sincronia com data/areas.ts (centro e raio aproximados).
-const areas = [
-  { slug: "kissimmee-us192", center: { lat: 28.3, lng: -81.45 }, radiusKm: 9 },
-  { slug: "south-hiawassee", center: { lat: 28.5, lng: -81.465 }, radiusKm: 6 },
-];
+// Áreas (centro e raio) vêm de data/areas.ts, a mesma fonte do site.
+const { areas } = await import(join(root, "data", "areas.ts"));
 
 const toRad = (d) => (d * Math.PI) / 180;
 function distanceKm(a, b) {
@@ -44,37 +41,37 @@ function areaFor(point) {
 
 const yes = (v) => v === "yes";
 
-// Entradas do OSM que não são serviço automotivo de passeio (ou ainda sem categoria no MVP).
+// OSM entries that are not passenger-vehicle services.
 const excluded = new Map([
-  ["node/8048031690", "oficina de aeronaves, não de veículos"],
+  ["node/8048031690", "aircraft repair shop, not a vehicle shop"],
 ]);
 
 function categoriesFor(tags) {
   const set = new Set();
-  if (tags.shop === "tyres" || yes(tags["service:vehicle:tyres"])) set.add("pneus");
-  if (yes(tags["service:vehicle:brakes"])) set.add("freios");
-  if (yes(tags["service:vehicle:air_conditioning"])) set.add("ar-condicionado");
-  if (yes(tags["service:vehicle:oil_change"])) set.add("troca-de-oleo");
+  if (tags.shop === "tyres" || yes(tags["service:vehicle:tyres"])) set.add("tires");
+  if (yes(tags["service:vehicle:brakes"])) set.add("brakes");
+  if (yes(tags["service:vehicle:air_conditioning"])) set.add("ac-repair");
+  if (yes(tags["service:vehicle:oil_change"])) set.add("oil-change");
   if (yes(tags["service:vehicle:body_repair"]) || yes(tags["service:vehicle:painting"])) {
-    set.add("funilaria-pintura");
+    set.add("body-paint");
   }
-  if (yes(tags["service:vehicle:suspension"])) set.add("suspensao");
-  if (yes(tags["service:vehicle:glass"])) set.add("vidros");
+  if (yes(tags["service:vehicle:suspension"])) set.add("suspension");
+  if (yes(tags["service:vehicle:glass"])) set.add("auto-glass");
 
-  // Dicas pelo nome, para marcas como Jiffy Lube ou Express Oil.
+  // Name hints, for brands such as Jiffy Lube or Express Oil.
   const name = (tags.name ?? "").toLowerCase();
   const hinted = new Set();
-  if (/\b(oil|lube)\b/.test(name)) hinted.add("troca-de-oleo");
-  if (/\b(tires?|tyres?)\b/.test(name)) hinted.add("pneus");
-  if (/\b(collision|body shop|paint)\b/.test(name)) hinted.add("funilaria-pintura");
-  if (/\b(brakes?)\b/.test(name)) hinted.add("freios");
-  if (/\b(towing|tow)\b/.test(name)) hinted.add("guincho");
-  if (/\b(glass|windshield)\b/.test(name)) hinted.add("vidros");
+  if (/\b(oil|lube)\b/.test(name)) hinted.add("oil-change");
+  if (/\b(tires?|tyres?)\b/.test(name)) hinted.add("tires");
+  if (/\b(collision|body shop|paint)\b/.test(name)) hinted.add("body-paint");
+  if (/\b(brakes?)\b/.test(name)) hinted.add("brakes");
+  if (/\b(towing|tow)\b/.test(name)) hinted.add("towing");
+  if (/\b(glass|windshield)\b/.test(name)) hinted.add("auto-glass");
   hinted.forEach((c) => set.add(c));
 
-  // Mecânica geral só quando não há uma especialidade clara só pelo nome.
+  // General repair only when the name does not already imply a specialty.
   const isRepair = tags.amenity === "car_repair" || tags.shop === "car_repair";
-  if (isRepair && (hinted.size === 0 || set.size > hinted.size)) set.add("manutencao-geral");
+  if (isRepair && (hinted.size === 0 || set.size > hinted.size)) set.add("general-repair");
   return [...set];
 }
 
@@ -84,7 +81,7 @@ function addressOf(tags) {
     .filter(Boolean)
     .join(" ");
   const full = [street, city].filter(Boolean).join(", ");
-  return full || "Endereço não informado no OpenStreetMap";
+  return full;
 }
 
 const slugify = (s) =>
@@ -174,12 +171,12 @@ for (const el of data.elements ?? []) {
   out.push({
     slug: `${slugify(name)}-${el.type}-${el.id}`,
     name,
-    status: "rascunho",
+    status: "draft",
     sample: false,
     categorySlugs,
     certifications: [],
     locations: [location],
-    source: `OpenStreetMap (© colaboradores do OpenStreetMap, ODbL), ${el.type}/${el.id}`,
+    source: `OpenStreetMap (© OpenStreetMap contributors, ODbL), ${el.type}/${el.id}`,
   });
 }
 
@@ -188,9 +185,9 @@ out.sort((a, b) => a.name.localeCompare(b.name));
 const header = `import type { Business } from "@/lib/types";
 
 /**
- * Gerado por scripts/import-osm.mjs. Não edite à mão: rode o script de novo.
- * Dados: © colaboradores do OpenStreetMap, licença ODbL (https://www.openstreetmap.org/copyright).
- * Tudo entra como "rascunho" até ser verificado.
+ * Generated by scripts/import-osm.mjs. Do not edit by hand: run the script again.
+ * Data: © OpenStreetMap contributors, ODbL license (https://www.openstreetmap.org/copyright).
+ * Everything is imported as "draft" until verified.
  */
 `;
 writeFileSync(

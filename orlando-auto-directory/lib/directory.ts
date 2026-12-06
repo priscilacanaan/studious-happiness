@@ -3,7 +3,7 @@ import { businesses } from "@/data/businesses";
 import { categories } from "@/data/categories";
 import type { Area, Business, Category } from "@/lib/types";
 
-/** Página categoria+bairro só é indexada com pelo menos este número de listagens reais. */
+/** A category+area page is only indexed with at least this many real listings. */
 export const MIN_LISTINGS_TO_INDEX = 5;
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -18,7 +18,7 @@ export const getArea = (slug: string) => areas.find((a) => a.slug === slug);
 
 export const getBusiness = (slug: string) => businesses.find((b) => b.slug === slug);
 
-/** Todas as listagens de uma categoria em um bairro, incluindo exemplos (para exibição). */
+/** All listings of a category in an area, samples included (for display). */
 export function listingsFor(categorySlug: string, areaSlug: string): Business[] {
   return businesses.filter(
     (b) =>
@@ -27,7 +27,7 @@ export function listingsFor(categorySlug: string, areaSlug: string): Business[] 
   );
 }
 
-/** Conta só listagens reais: exemplos nunca contam para indexação. */
+/** Counts real listings only: samples never count toward indexing. */
 export function isIndexable(categorySlug: string, areaSlug: string): boolean {
   const real = listingsFor(categorySlug, areaSlug).filter((b) => !b.sample);
   return real.length >= MIN_LISTINGS_TO_INDEX;

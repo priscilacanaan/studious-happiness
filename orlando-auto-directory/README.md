@@ -41,6 +41,13 @@ O script atribui cada estabelecimento ao bairro mais próximo (centro e raio em 
 
 Licença: dados © colaboradores do OpenStreetMap, ODbL. Mantenha a atribuição visível (já aparece em "Fonte dos dados" de cada listagem).
 
+## Idiomas, design e anúncios
+
+- **Idiomas:** inglês por padrão (`/` redireciona para `/en`), com alternância para espanhol (`/es`) e português (`/pt`). Textos em `lib/i18n.ts`; nomes de categorias e áreas em `data/`. Cada página declara as versões em outros idiomas (hreflang) e o sitemap lista as três.
+- **Design system:** tokens (cores, espaçamento, raios, sombras) e componentes em `app/globals.css`. A ilustração do hero é um SVG original em `components/RoadHero.tsx`.
+- **Busca:** `components/SearchBox.tsx` filtra por texto, serviço e área no navegador.
+- **Anúncios:** `components/AdSlot.tsx` reserva caixas nos tamanhos padrão do AdSense (970×90, 728×90, 320×100, 320×50, 300×250, 336×280, 300×600, 160×600). São **placeholders**: nenhum script de anúncio roda. Para exibir anúncios reais é preciso conta aprovada no AdSense, o ID do editor e um ID de bloco por caixa. As políticas do AdSense não permitem anúncios em páginas sem conteúdo, por isso a barra lateral só aparece quando a página tem listagens.
+
 ## Estrutura
 
 ```
