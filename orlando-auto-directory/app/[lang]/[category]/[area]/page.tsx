@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
 import CardLink from "@/components/CardLink";
 import {
-  MIN_LISTINGS_TO_INDEX,
   activeCategories,
   allAreas,
   getArea,
@@ -54,7 +53,6 @@ export default async function CategoryAreaPage({ params }: Props) {
   const d = dict[lang];
 
   const items = listingsFor(category, area);
-  const indexable = isIndexable(category, area);
 
   return (
     <main className="container">
@@ -67,8 +65,6 @@ export default async function CategoryAreaPage({ params }: Props) {
             {cat.name[lang]} {d.inWord} {ar.name[lang]}
           </h1>
           <p>{cat.intro[lang]}</p>
-
-          {!indexable && <p className="notice">{d.underConstruction(MIN_LISTINGS_TO_INDEX)}</p>}
 
           {items.length === 0 ? (
             <p className="muted">{d.noListings}</p>

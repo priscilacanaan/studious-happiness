@@ -34,7 +34,6 @@ export interface Dict {
   statusDraft: string;
   statusVerified: string;
   statusClaimed: string;
-  underConstruction: (min: number) => string;
   noListings: string;
   servicesLabel: string;
   locationsHeading: string;
@@ -81,8 +80,6 @@ export const dict: Record<Lang, Dict> = {
     statusDraft: "Unverified",
     statusVerified: "Verified",
     statusClaimed: "Claimed",
-    underConstruction: (min) =>
-      `Page under construction: there are not yet ${min} listings for this combination, so search engines are asked not to index it.`,
     noListings: "No listings yet.",
     servicesLabel: "Services",
     locationsHeading: "Locations",
@@ -127,8 +124,6 @@ export const dict: Record<Lang, Dict> = {
     statusDraft: "Sin verificar",
     statusVerified: "Verificado",
     statusClaimed: "Reclamado",
-    underConstruction: (min) =>
-      `Página en construcción: aún no hay ${min} negocios para esta combinación, por eso se pide a los buscadores no indexarla.`,
     noListings: "Aún no hay negocios.",
     servicesLabel: "Servicios",
     locationsHeading: "Ubicaciones",
@@ -174,8 +169,6 @@ export const dict: Record<Lang, Dict> = {
     statusDraft: "Não verificado",
     statusVerified: "Verificado",
     statusClaimed: "Reivindicado",
-    underConstruction: (min) =>
-      `Página em construção: ainda não há ${min} listagens para esta combinação, então pedimos aos buscadores que não a indexem.`,
     noListings: "Nenhuma listagem ainda.",
     servicesLabel: "Serviços",
     locationsHeading: "Unidades",
