@@ -259,7 +259,7 @@ export const businesses: Business[] = [
   {
     "slug": "jiffy-lube-node-8518858715",
     "name": "Jiffy Lube",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "oil-change"

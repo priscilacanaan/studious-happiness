@@ -176,7 +176,7 @@ for (const el of data.elements ?? []) {
   out.push({
     slug: `${slugify(name)}-${el.type}-${el.id}`,
     name,
-    status: "draft",
+    status: fix.status ?? "draft",
     sample: false,
     categorySlugs,
     certifications: [],
