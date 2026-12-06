@@ -130,11 +130,19 @@ export const businesses: Business[] = [
     "certifications": [],
     "locations": [
       {
-        "address": "",
-        "areaSlug": "kissimmee-us192"
+        "address": "1608 Osceola Pkwy Ste. 300, Kissimmee FL 34741",
+        "areaSlug": "kissimmee-us192",
+        "phone": "+1 407-870-0217",
+        "website": "https://discounttire.com"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/300639669"
+    "photo": {
+      "src": "/photos/discount-tire-kissimmee.webp",
+      "alt": "Discount Tire store in Kissimmee: beige building with a red Discount Tire sign, red-framed glass entrance and an open service bay with tire racks.",
+      "width": 1152,
+      "height": 664
+    },
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/300639669; details: Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   },
   {
     "slug": "express-lube-node-13290052150",
