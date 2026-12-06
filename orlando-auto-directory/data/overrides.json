@@ -9,8 +9,16 @@
     "sourceExtra": "https://www.jiffylube.com/locations/fl/kissimmee/685"
   },
   "node/5918673841": {
-    "note": "Marked verified at the owner's request, 2026-12-06.",
-    "status": "verified"
+    "note": "Express Oil Change & Tire Engineers, 1050 W Osceola Pkwy, Kissimmee. Verified at the owner's request, 2026-12-06. Phone and storefront photo from the Google Maps listing; Google phone (+1 321-333-5782) differs from OSM (+1 407-935-9001) and is used. OSM hours kept: the listing only shows 'Opens 9AM'.",
+    "status": "verified",
+    "phone": "+1 321-333-5782",
+    "photo": {
+      "src": "/photos/express-oil-kissimmee.webp",
+      "alt": "Express Oil Change & Tire Engineers building in Kissimmee: blue metal roof, open service bays labeled Diagnostics, Rotate & Balance and Tires, and the Express Oil Change and Tire Engineers signs on the gray block front.",
+      "width": 984,
+      "height": 564
+    },
+    "sourceExtra": "Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   },
   "node/8518858716": {
     "note": "AAMCO Kissimmee. Details from a Google Maps listing provided by the owner, 2026-12-06. Closing hours not shown, so none stored.",

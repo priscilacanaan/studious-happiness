@@ -167,12 +167,18 @@ export const businesses: Business[] = [
       {
         "address": "1050 West Osceola Parkway, Kissimmee FL 34741",
         "areaSlug": "kissimmee-us192",
-        "phone": "+1-407-935-9001",
+        "phone": "+1 321-333-5782",
         "website": "https://www.expressoil.com/stores/kissimmee/fl/0870/",
         "hours": "Mo-Fr 08:00-18:00;Sa 08:00-17:00"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/5918673841"
+    "photo": {
+      "src": "/photos/express-oil-kissimmee.webp",
+      "alt": "Express Oil Change & Tire Engineers building in Kissimmee: blue metal roof, open service bays labeled Diagnostics, Rotate & Balance and Tires, and the Express Oil Change and Tire Engineers signs on the gray block front.",
+      "width": 984,
+      "height": 564
+    },
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/5918673841; details: Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   },
   {
     "slug": "firestone-way-312366248",
