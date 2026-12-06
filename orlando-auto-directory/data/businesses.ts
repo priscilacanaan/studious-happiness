@@ -380,7 +380,7 @@ export const businesses: Business[] = [
   {
     "slug": "pep-boys-node-2549293837",
     "name": "Pep Boys",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "general-repair"
@@ -400,7 +400,7 @@ export const businesses: Business[] = [
   {
     "slug": "pep-boys-node-11759183579",
     "name": "Pep Boys",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "general-repair"
