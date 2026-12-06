@@ -18,6 +18,12 @@
     "address": "101 E Vine St, Kissimmee FL 34744",
     "phone": "+1 407-278-8434",
     "website": "https://aamcocentralflorida.com",
-    "sourceExtra": "Google Maps listing, 2026-12-06"
+    "sourceExtra": "Google Maps listing, 2026-12-06",
+    "photo": {
+      "src": "/photos/aamco-kissimmee.webp",
+      "alt": "AAMCO Transmissions service center on E Vine St in Kissimmee: white brick building with a blue and red roof band reading Transmissions & Total Car Care, and the AAMCO sign.",
+      "width": 1127,
+      "height": 637
+    }
   }
 }

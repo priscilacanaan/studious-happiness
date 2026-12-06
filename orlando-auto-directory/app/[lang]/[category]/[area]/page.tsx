@@ -71,7 +71,12 @@ export default async function CategoryAreaPage({ params }: Props) {
           ) : (
             <ul className="card-list">
               {items.map((b) => (
-                <li key={b.slug}>
+                <li key={b.slug} className={b.photo ? "has-photo" : undefined}>
+                  {b.photo && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="thumb" src={b.photo.src} alt={b.photo.alt} width={96} height={64} loading="lazy" />
+                  )}
+                  <div>
                   <div className="row">
                     <CardLink lang={lang} data={toCardData(b, lang, d)} labels={cardLabels(d)}>
                       <strong>{b.name}</strong>
@@ -83,6 +88,7 @@ export default async function CategoryAreaPage({ params }: Props) {
                       .filter((l) => l.areaSlug === area)
                       .map((l) => l.address || d.addressMissing)
                       .join(" · ")}
+                  </div>
                   </div>
                 </li>
               ))}

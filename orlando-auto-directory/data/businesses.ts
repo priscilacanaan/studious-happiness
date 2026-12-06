@@ -40,6 +40,12 @@ export const businesses: Business[] = [
         "website": "https://aamcocentralflorida.com"
       }
     ],
+    "photo": {
+      "src": "/photos/aamco-kissimmee.webp",
+      "alt": "AAMCO Transmissions service center on E Vine St in Kissimmee: white brick building with a blue and red roof band reading Transmissions & Total Car Care, and the AAMCO sign.",
+      "width": 1127,
+      "height": 637
+    },
     "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/8518858716; details: Google Maps listing, 2026-12-06"
   },
   {

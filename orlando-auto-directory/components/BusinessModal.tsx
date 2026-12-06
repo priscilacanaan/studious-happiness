@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import type { Lang } from "@/lib/types";
+import type { Lang, Photo } from "@/lib/types";
 
 export interface CardLocation {
   address: string;
@@ -20,6 +20,7 @@ export interface CardData {
   categoryNames: string[];
   locations: CardLocation[];
   source: string;
+  photo?: Photo;
 }
 
 export interface CardLabels {
@@ -74,6 +75,16 @@ export default function BusinessModal({
     >
       {data && (
         <div className="modal-body">
+          {data.photo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              className="modal-photo"
+              src={data.photo.src}
+              alt={data.photo.alt}
+              width={data.photo.width}
+              height={data.photo.height}
+            />
+          )}
           <div className="modal-head">
             <div>
               <h2 className="modal-title">{data.name}</h2>

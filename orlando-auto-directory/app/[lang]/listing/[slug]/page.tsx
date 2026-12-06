@@ -74,6 +74,17 @@ export default async function ListingPage({ params }: Props) {
             )}
           </p>
 
+          {business.photo && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              className="listing-photo"
+              src={business.photo.src}
+              alt={business.photo.alt}
+              width={business.photo.width}
+              height={business.photo.height}
+            />
+          )}
+
           <h1>{business.name}</h1>
           <p>
             <span className={statusClass(business.status)}>{statusLabel(business.status, d)}</span>

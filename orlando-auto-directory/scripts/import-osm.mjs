@@ -181,6 +181,7 @@ for (const el of data.elements ?? []) {
     categorySlugs,
     certifications: [],
     locations: [location],
+    ...(fix.photo ? { photo: fix.photo } : {}),
     source:
       `OpenStreetMap (© OpenStreetMap contributors, ODbL), ${el.type}/${el.id}` +
       (fix.sourceExtra ? `; details: ${fix.sourceExtra}` : ""),

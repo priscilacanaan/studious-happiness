@@ -40,6 +40,14 @@ export interface Certification {
   verifiedAt: string;
 }
 
+export interface Photo {
+  /** Path under /public, e.g. /photos/shop.webp */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface Business {
   slug: string;
   name: string;
@@ -51,4 +59,5 @@ export interface Business {
   /** One business can have several locations (one per address). */
   locations: Location[];
   source: string;
+  photo?: Photo;
 }

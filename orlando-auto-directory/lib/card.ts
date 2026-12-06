@@ -18,6 +18,7 @@ export function toCardData(b: Business, lang: Lang, d: Dict): CardData {
       website: l.website,
     })),
     source: b.source,
+    photo: b.photo,
   };
 }
 

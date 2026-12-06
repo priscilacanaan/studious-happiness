@@ -653,3 +653,33 @@ a:hover {
 .modal-source {
   margin: var(--s-4) 0;
 }
+
+/* ---------- Photos ---------- */
+.listing-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--s-4);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+.modal-photo {
+  display: block;
+  width: calc(100% + 2 * var(--s-5));
+  max-width: none;
+  height: auto;
+  margin: calc(-1 * var(--s-5)) calc(-1 * var(--s-5)) var(--s-4);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.card-list li.has-photo {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: center;
+}
+.thumb {
+  width: 96px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+}
