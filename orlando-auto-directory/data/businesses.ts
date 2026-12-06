@@ -548,7 +548,13 @@ export const businesses: Business[] = [
         "hours": "Mo-Sa 09:00-19:00"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/832702119; details: Google Maps listings provided by the owner/user, 2026-12-06"
+    "photo": {
+      "src": "/photos/royal-tires-colonial.webp",
+      "alt": "Royal Tires at 5400 W Colonial Dr in Orlando: blue-roofed building with a Full Auto Service sign, a Brakes and Shocks sign, a tire rack by the entrance and open service bays.",
+      "width": 1198,
+      "height": 559
+    },
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/832702119; details: Google Maps listings and storefront photo provided by the owner/user, 2026-12-06"
   },
   {
     "slug": "safelite-autoglass-node-5320877794",

@@ -135,7 +135,7 @@
     "status": "verified"
   },
   "way/832702119": {
-    "note": "Royal Tires (site royalonetires.com), two locations on W Colonial Dr, Orlando. Address, phone and hours from two Google Maps listings supplied 2026-12-06. The second location is listed in Google as 'Located in: USA Tire Outlet Shop' and is added as another location because it shares the same website; split it if it turns out to be a separate business. Marked verified at the owner's request, 2026-12-06. Areas of both locations derived from the Google plus codes (HG2W+QH, HH3P+22).",
+    "note": "Royal Tires (site royalonetires.com), two locations on W Colonial Dr, Orlando. Address, phone and hours from two Google Maps listings supplied 2026-12-06. The second location is listed in Google as 'Located in: USA Tire Outlet Shop' and is added as another location because it shares the same website; split it if it turns out to be a separate business. Marked verified at the owner's request, 2026-12-06. Areas of both locations derived from the Google plus codes (HG2W+QH, HH3P+22). Storefront photo of the 5400 W Colonial Dr location added 2026-12-06.",
     "address": "5400 W Colonial Dr, Orlando FL 32808",
     "phone": "+1 407-704-6911",
     "website": "https://royalonetires.com",
@@ -150,7 +150,13 @@
       }
     ],
     "sourceExtra": "Google Maps listings provided by the owner/user, 2026-12-06",
-    "status": "verified"
+    "status": "verified",
+    "photo": {
+      "src": "/photos/royal-tires-colonial.webp",
+      "alt": "Royal Tires at 5400 W Colonial Dr in Orlando: blue-roofed building with a Full Auto Service sign, a Brakes and Shocks sign, a tire rack by the entrance and open service bays.",
+      "width": 1198,
+      "height": 559
+    }
   },
   "way/832702122": {
     "note": "Stage 3 Automotive, 5240 W Colonial Dr, Orlando. Address and hours from the Google Maps listing supplied 2026-12-06; the listing phone matches the OSM phone. Marked verified at the owner's request, 2026-12-06.",
