@@ -7,23 +7,6 @@ import type { Business } from "@/lib/types";
  */
 export const businesses: Business[] = [
   {
-    "slug": "3m-window-tinting-way-424546708",
-    "name": "3M Window Tinting",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "general-repair"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/424546708"
-  },
-  {
     "slug": "aamco-node-8518858716",
     "name": "AAMCO",
     "status": "verified",
@@ -49,23 +32,6 @@ export const businesses: Business[] = [
     "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/8518858716; details: Google Maps listing, 2026-12-06"
   },
   {
-    "slug": "action-gator-node-8747853269",
-    "name": "Action Gator",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "tires"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/8747853269"
-  },
-  {
     "slug": "castilho-car-corp-node-13356592832",
     "name": "Castilho Car Corp",
     "status": "draft",
@@ -82,42 +48,6 @@ export const businesses: Business[] = [
       }
     ],
     "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/13356592832"
-  },
-  {
-    "slug": "classic-collision-node-13300343737",
-    "name": "Classic Collision",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "body-paint"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/13300343737"
-  },
-  {
-    "slug": "discount-tire-way-1474571752",
-    "name": "Discount Tire",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "tires"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "13145 South Orange Blossom Trail, Orlando FL 32837",
-        "areaSlug": "orlando-other",
-        "phone": "+1-689-219-2945",
-        "hours": "Mo-Fr 08:00-18:00; Sa 08:00-17:00"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/1474571752"
   },
   {
     "slug": "discount-tires-way-300639669",
@@ -143,23 +73,6 @@ export const businesses: Business[] = [
       "height": 664
     },
     "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/300639669; details: Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
-  },
-  {
-    "slug": "express-lube-node-13290052150",
-    "name": "Express Lube",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "oil-change"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/13290052150"
   },
   {
     "slug": "express-oil-change-tire-engineers-node-5918673841",
@@ -214,59 +127,6 @@ export const businesses: Business[] = [
     },
     "lgbtqFriendly": true,
     "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/312366248; details: Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
-  },
-  {
-    "slug": "goodyear-way-646448070",
-    "name": "Goodyear",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "general-repair"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/646448070"
-  },
-  {
-    "slug": "icu-motors-llc-way-1354783794",
-    "name": "ICU Motors LLC",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "general-repair"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "9527 Bachman Road, Orlando FL 32824",
-        "areaSlug": "orlando-other",
-        "phone": "+1-407-729-7678",
-        "hours": "Mo-Fr 09:00-17:00, Sa 09:00-13:00"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/1354783794"
-  },
-  {
-    "slug": "jc-mechanic-node-13475223401",
-    "name": "JC Mechanic",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "general-repair"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "740 Thorpe Road, 32824",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/13475223401"
   },
   {
     "slug": "jiffy-lube-way-734702713",
@@ -332,98 +192,6 @@ export const businesses: Business[] = [
       }
     ],
     "source": "Jiffy Lube store #3828 page (https://www.jiffylube.com/locations/fl/st-cloud/3828), retrieved 2026-12-06; address and phone confirmed on Google Maps"
-  },
-  {
-    "slug": "key-auto-repair-way-538061661",
-    "name": "Key Auto Repair",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "general-repair"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "102 East Wetherbee Road, Orlando FL 32824",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/538061661"
-  },
-  {
-    "slug": "lbv-oil-repair-way-146823573",
-    "name": "LBV Oil & Repair",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "oil-change"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/146823573"
-  },
-  {
-    "slug": "los-carnales-tires-node-10690640441",
-    "name": "Los Carnales Tires",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "tires"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "333 South Norton Avenue, Orlando FL 32805",
-        "areaSlug": "orlando-other",
-        "phone": "+1-407-286-3674",
-        "website": "https://loscarnalestires.com",
-        "hours": "Mo-Th 08:00-18:00, Fr, Sa 08:00-17:00, Su 09:00-17:00"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/10690640441"
-  },
-  {
-    "slug": "mavis-tires-brakes-way-1383792686",
-    "name": "Mavis Tires & Brakes",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "tires",
-      "brakes"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "13995 Landstar Boulevard, Orlando FL 32824",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/1383792686"
-  },
-  {
-    "slug": "pep-boys-node-2549293837",
-    "name": "Pep Boys",
-    "status": "verified",
-    "sample": false,
-    "categorySlugs": [
-      "general-repair"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "7750 South Orange Blossom Trail, Orlando FL 32809",
-        "areaSlug": "orlando-other",
-        "phone": "+1 407-851-2626",
-        "website": "https://www.pepboys.com/stores/fl/orlando/7750-s-orange-blossom-tra?storecode=0125",
-        "hours": "Mo-Sa 07:00-19:00; Su 08:00-17:00"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/2549293837"
   },
   {
     "slug": "pep-boys-node-11759183579",
@@ -504,23 +272,6 @@ export const businesses: Business[] = [
     "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/10023456278; details: Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   },
   {
-    "slug": "rivian-service-center-way-1020440866",
-    "name": "Rivian Service Center",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "general-repair"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "1026 Jetstream Drive, Orlando FL 32824",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/1020440866"
-  },
-  {
     "slug": "royal-tires-way-832702119",
     "name": "Royal Tires",
     "status": "verified",
@@ -539,13 +290,6 @@ export const businesses: Business[] = [
         "phone": "+1 407-704-6911",
         "website": "https://royalonetires.com",
         "hours": "Mo-Sa 08:30-18:00"
-      },
-      {
-        "address": "3136 W Colonial Dr A, Orlando FL 32808",
-        "areaSlug": "orlando-other",
-        "phone": "+1 407-292-1874",
-        "website": "https://royalonetires.com",
-        "hours": "Mo-Sa 09:00-19:00"
       }
     ],
     "photo": {
@@ -613,80 +357,6 @@ export const businesses: Business[] = [
     "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/832702122; details: Google Maps listing and photo provided by the owner/user, 2026-12-06"
   },
   {
-    "slug": "the-car-port-specialist-of-belle-isle-ll-node-10097090287",
-    "name": "The Car Port Specialist of Belle Isle ll",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "general-repair"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "5242 South Orange Avenue, Orlando FL 32809",
-        "areaSlug": "orlando-other",
-        "phone": "+1-407-927-9547",
-        "website": "https://thecarportspecialistllc.com",
-        "hours": "Mo-Fr 08:00-16:00; Sa, Su off"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/10097090287"
-  },
-  {
-    "slug": "tim-s-custom-tinting-node-5795842566",
-    "name": "Tim's Custom Tinting",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "general-repair"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "11461 South Orange Blossom Trail, Orlando FL 32837",
-        "areaSlug": "orlando-other",
-        "phone": "+1-407-438-8989",
-        "website": "http://www.timscustomtint.com",
-        "hours": "Mo-Sa 10:00-18:00"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/5795842566"
-  },
-  {
-    "slug": "tire-boss-llc-node-13321013194",
-    "name": "Tire Boss, LLC",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "tires"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/13321013194"
-  },
-  {
-    "slug": "tire-choice-way-1091127676",
-    "name": "Tire Choice",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "tires"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/1091127676"
-  },
-  {
     "slug": "tire-kingdom-way-332331396",
     "name": "Tire Kingdom",
     "status": "draft",
@@ -719,23 +389,6 @@ export const businesses: Business[] = [
       }
     ],
     "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/154252044"
-  },
-  {
-    "slug": "tires-plus-way-288302523",
-    "name": "Tires Plus",
-    "status": "draft",
-    "sample": false,
-    "categorySlugs": [
-      "tires"
-    ],
-    "certifications": [],
-    "locations": [
-      {
-        "address": "",
-        "areaSlug": "orlando-other"
-      }
-    ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/288302523"
   },
   {
     "slug": "xtreme-motor-works-node-13659653266",

@@ -135,20 +135,11 @@
     "status": "verified"
   },
   "way/832702119": {
-    "note": "Royal Tires (site royalonetires.com), two locations on W Colonial Dr, Orlando. Address, phone and hours from two Google Maps listings supplied 2026-12-06. The second location is listed in Google as 'Located in: USA Tire Outlet Shop' and is added as another location because it shares the same website; split it if it turns out to be a separate business. Marked verified at the owner's request, 2026-12-06. Areas of both locations derived from the Google plus codes (HG2W+QH, HH3P+22). Storefront photo of the 5400 W Colonial Dr location added 2026-12-06.",
+    "note": "Royal Tires (site royalonetires.com), two locations on W Colonial Dr, Orlando. Address, phone and hours from two Google Maps listings supplied 2026-12-06. A second location, 3136 W Colonial Dr A (+1 407-292-1874, Mo-Sa 09:00-19:00, 'Located in: USA Tire Outlet Shop'), was removed on 2026-12-06 together with the 'Orlando · other areas' area; to bring it back, restore it as an extraLocations entry in an area that exists. Marked verified at the owner's request, 2026-12-06. Storefront photo of the 5400 W Colonial Dr location added 2026-12-06.",
     "address": "5400 W Colonial Dr, Orlando FL 32808",
     "phone": "+1 407-704-6911",
     "website": "https://royalonetires.com",
     "hours": "Mo-Sa 08:30-18:00",
-    "extraLocations": [
-      {
-        "address": "3136 W Colonial Dr A, Orlando FL 32808",
-        "areaSlug": "orlando-other",
-        "phone": "+1 407-292-1874",
-        "website": "https://royalonetires.com",
-        "hours": "Mo-Sa 09:00-19:00"
-      }
-    ],
     "sourceExtra": "Google Maps listings provided by the owner/user, 2026-12-06",
     "status": "verified",
     "photo": {

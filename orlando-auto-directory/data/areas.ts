@@ -20,18 +20,6 @@ export const areas: Area[] = [
     radiusKm: 6,
   },
   {
-    slug: "orlando-other",
-    name: {
-      en: "Orlando · other areas",
-      es: "Orlando · otras zonas",
-      pt: "Orlando · demais bairros",
-    },
-    county: "Orange",
-    note: "Covers the rest of the queried region: Orange Blossom Trail, Conway, Kirkman and east Orlando. Split into its own areas once a neighborhood has volume.",
-    center: { lat: 28.43, lng: -81.4 },
-    radiusKm: 16,
-  },
-  {
     slug: "st-cloud",
     name: { en: "St. Cloud", es: "St. Cloud", pt: "St. Cloud" },
     county: "Osceola",
