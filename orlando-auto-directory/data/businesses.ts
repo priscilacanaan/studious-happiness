@@ -185,12 +185,13 @@ export const businesses: Business[] = [
     "certifications": [],
     "locations": [
       {
-        "address": "",
+        "address": "1479 Osceola Pkwy, Kissimmee FL 34744",
         "areaSlug": "kissimmee-us192",
-        "phone": "+1 407-624-5240"
+        "phone": "+1 321-250-6795",
+        "website": "https://firestonecompleteautocare.com"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/312366248"
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/312366248; details: Google Maps listing, 2026-12-06"
   },
   {
     "slug": "goodyear-way-646448070",

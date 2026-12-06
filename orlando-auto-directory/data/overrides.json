@@ -25,5 +25,12 @@
       "width": 1127,
       "height": 637
     }
+  },
+  "way/312366248": {
+    "note": "Firestone Complete Auto Care, Kissimmee. Details from a Google Maps listing provided by the owner, 2026-12-06. OSM phone (+1 407-624-5240) differs from Google (+1 321-250-6795); Google value used. Closing hours not shown, so none stored.",
+    "address": "1479 Osceola Pkwy, Kissimmee FL 34744",
+    "phone": "+1 321-250-6795",
+    "website": "https://firestonecompleteautocare.com",
+    "sourceExtra": "Google Maps listing, 2026-12-06"
   }
 }
