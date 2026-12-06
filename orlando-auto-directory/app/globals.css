@@ -683,3 +683,52 @@ a:hover {
   object-fit: cover;
   border-radius: var(--r-sm);
 }
+
+/* ---------- Header actions and blog ---------- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+.nav-link {
+  font-weight: 700;
+  font-size: 0.93rem;
+  color: var(--navy-900);
+  text-decoration: none;
+}
+.nav-link:hover {
+  color: var(--orange-600);
+}
+.faq-list {
+  list-style: none;
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.faq-list li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-4) var(--s-5);
+  box-shadow: var(--shadow-1);
+}
+.faq-list li:hover {
+  border-color: #ffc2ae;
+}
+.faq-list p {
+  margin: var(--s-1) 0 0;
+}
+.faq-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  color: var(--navy-900);
+}
+.short-answer {
+  padding: var(--s-4) var(--s-5);
+  border-left: 4px solid var(--orange-500);
+  background: var(--orange-50);
+  border-radius: var(--r-md);
+  color: var(--ink);
+}

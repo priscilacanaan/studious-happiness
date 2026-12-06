@@ -43,6 +43,13 @@ export interface Dict {
   addressMissing: string;
   sampleNotice: string;
   adLabel: string;
+  blogNav: string;
+  blogTitle: string;
+  blogSubtitle: string;
+  answerLabel: string;
+  relatedService: string;
+  blogDisclaimer: string;
+  backToBlog: string;
   cardClose: string;
   cardPhone: string;
   cardHours: string;
@@ -89,6 +96,13 @@ export const dict: Record<Lang, Dict> = {
     addressMissing: "Address not listed on OpenStreetMap",
     sampleNotice: "Sample data. This business does not exist and must not be published.",
     adLabel: "Advertisement",
+    blogNav: "Car Q&A",
+    blogTitle: "Car questions, answered",
+    blogSubtitle: "Common car problems explained in plain language. General information, not a diagnosis.",
+    answerLabel: "Short answer",
+    relatedService: "Related service",
+    blogDisclaimer: "General information only. It does not replace an inspection by a licensed technician.",
+    backToBlog: "All questions",
     cardClose: "Close",
     cardPhone: "Phone",
     cardHours: "Hours",
@@ -133,6 +147,13 @@ export const dict: Record<Lang, Dict> = {
     addressMissing: "Dirección no disponible en OpenStreetMap",
     sampleNotice: "Datos de ejemplo. Este negocio no existe y no debe publicarse.",
     adLabel: "Publicidad",
+    blogNav: "Preguntas",
+    blogTitle: "Preguntas sobre tu auto, respondidas",
+    blogSubtitle: "Problemas comunes del auto explicados en lenguaje sencillo. Es información general, no un diagnóstico.",
+    answerLabel: "Respuesta corta",
+    relatedService: "Servicio relacionado",
+    blogDisclaimer: "Solo información general. No reemplaza la revisión de un técnico certificado.",
+    backToBlog: "Todas las preguntas",
     cardClose: "Cerrar",
     cardPhone: "Teléfono",
     cardHours: "Horario",
@@ -178,6 +199,13 @@ export const dict: Record<Lang, Dict> = {
     addressMissing: "Endereço não informado no OpenStreetMap",
     sampleNotice: "Dados de exemplo. Este estabelecimento não existe e não deve ser publicado.",
     adLabel: "Publicidade",
+    blogNav: "Dúvidas",
+    blogTitle: "Dúvidas sobre o carro, respondidas",
+    blogSubtitle: "Problemas comuns do carro explicados com linguagem simples. É informação geral, não um diagnóstico.",
+    answerLabel: "Resposta curta",
+    relatedService: "Serviço relacionado",
+    blogDisclaimer: "Apenas informação geral. Não substitui a avaliação de um técnico habilitado.",
+    backToBlog: "Todas as dúvidas",
     cardClose: "Fechar",
     cardPhone: "Telefone",
     cardHours: "Horário",

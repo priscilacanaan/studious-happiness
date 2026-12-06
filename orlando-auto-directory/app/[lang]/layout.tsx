@@ -47,7 +47,12 @@ export default async function LocaleLayout({ children, params }: Props) {
             </span>
             {d.siteName}
           </Link>
-          <LanguageSwitcher current={lang} />
+          <div className="header-actions">
+            <Link href={`/${lang}/blog`} className="nav-link">
+              {d.blogNav}
+            </Link>
+            <LanguageSwitcher current={lang} />
+          </div>
         </header>
 
         {children}

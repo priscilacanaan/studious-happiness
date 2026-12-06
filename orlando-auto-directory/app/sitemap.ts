@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { businesses } from "@/data/businesses";
 import { activeCategories, allAreas, isIndexable, siteUrl } from "@/lib/directory";
+import { articles } from "@/data/articles";
 import { langs } from "@/lib/i18n";
 
 type Entry = MetadataRoute.Sitemap[number];
@@ -29,6 +30,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const b of businesses) {
     if (!b.sample) out.push(...entry(`/listing/${b.slug}`));
   }
+
+  // Blog index and Q&A articles.
+  out.push(...entry("/blog"));
+  for (const a of articles) out.push(...entry(`/blog/${a.slug}`));
 
   return out;
 }
