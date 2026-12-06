@@ -1,6 +1,6 @@
 # Diretório Auto Orlando
 
-Diretório online de serviços automotivos na região de Orlando (FL), com foco em Kissimmee e no corredor da South Hiawassee Road.
+Diretório online de serviços automotivos na região de Orlando (FL), com foco em Kissimmee e no corredor da Hiawassee Road.
 
 **Status:** esqueleto técnico com 17 estabelecimentos **reais** importados do OpenStreetMap (todos como `rascunho`, sem verificação). Muitos não têm endereço no OSM.
 

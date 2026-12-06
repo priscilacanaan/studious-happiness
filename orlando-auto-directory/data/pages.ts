@@ -152,7 +152,7 @@ export const mediaKit: Record<Lang, MediaKit> = {
     aboutHeading: "About the platform",
     about: [
       "An online directory of auto services in Central Florida, in English, Spanish and Portuguese. Dealerships and parts are planned next.",
-      "Today it covers Kissimmee / US-192, South Hiawassee Road, St. Cloud and Winter Park, with a blog that answers common car questions in plain language.",
+      "Today it covers Kissimmee / US-192, Hiawassee Road, St. Cloud and Winter Park, with a blog that answers common car questions in plain language.",
     ],
     audienceHeading: "Who sees your ad",
     audience: [
@@ -198,7 +198,7 @@ export const mediaKit: Record<Lang, MediaKit> = {
     aboutHeading: "Sobre la plataforma",
     about: [
       "Un directorio en línea de servicios automotrices en el centro de Florida, en inglés, español y portugués. Concesionarios y repuestos están previstos como siguiente paso.",
-      "Hoy cubre Kissimmee / US-192, South Hiawassee Road, St. Cloud y Winter Park, con un blog que responde dudas comunes del auto en lenguaje sencillo.",
+      "Hoy cubre Kissimmee / US-192, Hiawassee Road, St. Cloud y Winter Park, con un blog que responde dudas comunes del auto en lenguaje sencillo.",
     ],
     audienceHeading: "Quién ve tu anuncio",
     audience: [
@@ -244,7 +244,7 @@ export const mediaKit: Record<Lang, MediaKit> = {
     aboutHeading: "Sobre a plataforma",
     about: [
       "Um diretório online de serviços automotivos no centro da Flórida, em inglês, espanhol e português. Concessionárias e peças estão previstas como próximo passo.",
-      "Hoje cobre Kissimmee / US-192, South Hiawassee Road, St. Cloud e Winter Park, com um blog que responde dúvidas comuns sobre carros em linguagem simples.",
+      "Hoje cobre Kissimmee / US-192, Hiawassee Road, St. Cloud e Winter Park, com um blog que responde dúvidas comuns sobre carros em linguagem simples.",
     ],
     audienceHeading: "Quem vê o seu anúncio",
     audience: [

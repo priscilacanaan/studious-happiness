@@ -12,7 +12,7 @@ export const areas: Area[] = [
   },
   {
     slug: "south-hiawassee",
-    name: { en: "South Hiawassee Road", es: "South Hiawassee Road", pt: "South Hiawassee Road" },
+    name: { en: "Hiawassee Road", es: "Hiawassee Road", pt: "Hiawassee Road" },
     county: "Orange",
     note: "Corridor with Brazilian family businesses per a local realtor (commercial source). Validate shop count and county.",
     // Approximate center and radius: validate on the map before importing.
@@ -31,7 +31,7 @@ export const areas: Area[] = [
     slug: "winter-park",
     name: { en: "Winter Park", es: "Winter Park", pt: "Winter Park" },
     county: "Orange",
-    note: "North of downtown Orlando, about 14 km from South Hiawassee. Added for manually supplied listings; no OSM query covers it yet. Center taken from the first listing (Lee Rd).",
+    note: "North of downtown Orlando, about 14 km from Hiawassee Road. Added for manually supplied listings; no OSM query covers it yet. Center taken from the first listing (Lee Rd).",
     center: { lat: 28.606, lng: -81.386 },
     radiusKm: 5,
   },
