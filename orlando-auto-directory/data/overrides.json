@@ -11,5 +11,13 @@
   "node/5918673841": {
     "note": "Marked verified at the owner's request, 2026-12-06.",
     "status": "verified"
+  },
+  "node/8518858716": {
+    "note": "AAMCO Kissimmee. Details from a Google Maps listing provided by the owner, 2026-12-06. Closing hours not shown, so none stored.",
+    "status": "verified",
+    "address": "101 E Vine St, Kissimmee FL 34744",
+    "phone": "+1 407-278-8434",
+    "website": "https://aamcocentralflorida.com",
+    "sourceExtra": "Google Maps listing, 2026-12-06"
   }
 }

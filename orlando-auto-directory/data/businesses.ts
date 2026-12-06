@@ -26,7 +26,7 @@ export const businesses: Business[] = [
   {
     "slug": "aamco-node-8518858716",
     "name": "AAMCO",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "general-repair"
@@ -34,11 +34,13 @@ export const businesses: Business[] = [
     "certifications": [],
     "locations": [
       {
-        "address": "",
-        "areaSlug": "kissimmee-us192"
+        "address": "101 E Vine St, Kissimmee FL 34744",
+        "areaSlug": "kissimmee-us192",
+        "phone": "+1 407-278-8434",
+        "website": "https://aamcocentralflorida.com"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/8518858716"
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/8518858716; details: Google Maps listing, 2026-12-06"
   },
   {
     "slug": "action-gator-node-8747853269",
