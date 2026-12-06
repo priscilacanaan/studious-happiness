@@ -267,11 +267,14 @@ export const businesses: Business[] = [
     "certifications": [],
     "locations": [
       {
-        "address": "",
-        "areaSlug": "kissimmee-us192"
+        "address": "109 E Vine St, Kissimmee FL 34744",
+        "areaSlug": "kissimmee-us192",
+        "phone": "+1 407-870-0790",
+        "website": "https://www.jiffylube.com/locations/fl/kissimmee/685",
+        "hours": "Mo-Fr 08:00-18:00; Sa 08:00-17:00; Su 09:00-16:00"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/8518858715"
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/8518858715; details: https://www.jiffylube.com/locations/fl/kissimmee/685"
   },
   {
     "slug": "key-auto-repair-way-538061661",

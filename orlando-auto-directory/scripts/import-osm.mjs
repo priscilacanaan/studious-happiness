@@ -116,6 +116,9 @@ function fromGeoJson(fc) {
   };
 }
 
+// Manual corrections keyed by OSM id (data/overrides.json), kept across re-imports.
+const overrides = JSON.parse(readFileSync(join(root, "data", "overrides.json"), "utf8"));
+
 let data = JSON.parse(readFileSync(input, "utf8"));
 if (data.type === "FeatureCollection") data = fromGeoJson(data);
 if (!data.elements?.length) {
@@ -153,7 +156,8 @@ for (const el of data.elements ?? []) {
     skippedNoCategory++;
     continue;
   }
-  const address = addressOf(tags);
+  const fix = overrides[`${el.type}/${el.id}`] ?? {};
+  const address = fix.address ?? addressOf(tags);
   const key = `${name.toLowerCase()}|${address.toLowerCase()}`;
   if (seen.has(key)) {
     skippedDuplicate++;
@@ -162,11 +166,12 @@ for (const el of data.elements ?? []) {
   seen.add(key);
 
   const location = { address, areaSlug };
-  const phone = tags.phone ?? tags["contact:phone"];
-  const website = tags.website ?? tags["contact:website"];
+  const phone = fix.phone ?? tags.phone ?? tags["contact:phone"];
+  const website = fix.website ?? tags.website ?? tags["contact:website"];
+  const hours = fix.hours ?? tags.opening_hours;
   if (phone) location.phone = phone;
   if (website) location.website = website;
-  if (tags.opening_hours) location.hours = tags.opening_hours;
+  if (hours) location.hours = hours;
 
   out.push({
     slug: `${slugify(name)}-${el.type}-${el.id}`,
@@ -176,7 +181,9 @@ for (const el of data.elements ?? []) {
     categorySlugs,
     certifications: [],
     locations: [location],
-    source: `OpenStreetMap (© OpenStreetMap contributors, ODbL), ${el.type}/${el.id}`,
+    source:
+      `OpenStreetMap (© OpenStreetMap contributors, ODbL), ${el.type}/${el.id}` +
+      (fix.sourceExtra ? `; details: ${fix.sourceExtra}` : ""),
   });
 }
 
