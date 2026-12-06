@@ -135,7 +135,7 @@
     "status": "verified"
   },
   "way/832702119": {
-    "note": "Royal Tires (site royalonetires.com), two locations on W Colonial Dr, Orlando. Address, phone and hours from two Google Maps listings supplied 2026-12-06. The second location is listed in Google as 'Located in: USA Tire Outlet Shop' and is added as another location because it shares the same website; split it if it turns out to be a separate business. Kept as draft until confirmed by the owner. Areas of both locations derived from the Google plus codes (HG2W+QH, HH3P+22).",
+    "note": "Royal Tires (site royalonetires.com), two locations on W Colonial Dr, Orlando. Address, phone and hours from two Google Maps listings supplied 2026-12-06. The second location is listed in Google as 'Located in: USA Tire Outlet Shop' and is added as another location because it shares the same website; split it if it turns out to be a separate business. Marked verified at the owner's request, 2026-12-06. Areas of both locations derived from the Google plus codes (HG2W+QH, HH3P+22).",
     "address": "5400 W Colonial Dr, Orlando FL 32808",
     "phone": "+1 407-704-6911",
     "website": "https://royalonetires.com",
@@ -149,13 +149,15 @@
         "hours": "Mo-Sa 09:00-19:00"
       }
     ],
-    "sourceExtra": "Google Maps listings provided by the owner/user, 2026-12-06"
+    "sourceExtra": "Google Maps listings provided by the owner/user, 2026-12-06",
+    "status": "verified"
   },
   "way/832702122": {
-    "note": "Stage 3 Automotive, 5240 W Colonial Dr, Orlando. Address and hours from the Google Maps listing supplied 2026-12-06; the listing phone matches the OSM phone. Kept as draft until confirmed by the owner.",
+    "note": "Stage 3 Automotive, 5240 W Colonial Dr, Orlando. Address and hours from the Google Maps listing supplied 2026-12-06; the listing phone matches the OSM phone. Marked verified at the owner's request, 2026-12-06.",
     "address": "5240 W Colonial Dr, Orlando FL 32808",
     "phone": "+1 407-291-2552",
     "hours": "Mo-Sa 08:00-17:00",
-    "sourceExtra": "Google Maps listing provided by the owner/user, 2026-12-06"
+    "sourceExtra": "Google Maps listing provided by the owner/user, 2026-12-06",
+    "status": "verified"
   }
 }

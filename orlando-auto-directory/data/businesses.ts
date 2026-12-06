@@ -523,7 +523,7 @@ export const businesses: Business[] = [
   {
     "slug": "royal-tires-way-832702119",
     "name": "Royal Tires",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "brakes",
@@ -580,7 +580,7 @@ export const businesses: Business[] = [
   {
     "slug": "stage-3-automotive-way-832702122",
     "name": "Stage 3 Automotive",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "tires",
