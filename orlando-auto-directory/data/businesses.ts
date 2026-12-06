@@ -177,7 +177,7 @@ export const businesses: Business[] = [
   {
     "slug": "firestone-way-312366248",
     "name": "Firestone",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "general-repair"
