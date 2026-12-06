@@ -376,7 +376,7 @@ export const businesses: Business[] = [
   {
     "slug": "tires-plus-way-154252044",
     "name": "Tires Plus",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "tires"
@@ -384,11 +384,20 @@ export const businesses: Business[] = [
     "certifications": [],
     "locations": [
       {
-        "address": "4801 Kirkman Road, Orlando FL 32811",
-        "areaSlug": "south-hiawassee"
+        "address": "4801 S Kirkman Rd, Orlando FL 32811",
+        "areaSlug": "south-hiawassee",
+        "phone": "+1 407-917-3957",
+        "website": "https://tiresplus.com"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/154252044"
+    "photo": {
+      "src": "/photos/tires-plus-kirkman.webp",
+      "alt": "Tires Plus Total Car Care at 4801 S Kirkman Rd in Orlando: brick building with a red metal roof, a yellow Tires Plus sign and a Lube Oil service bay.",
+      "width": 674,
+      "height": 611
+    },
+    "lgbtqFriendly": true,
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/154252044; details: Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   },
   {
     "slug": "xtreme-motor-works-node-13659653266",
