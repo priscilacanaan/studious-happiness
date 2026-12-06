@@ -8,6 +8,8 @@ export const MIN_LISTINGS_TO_INDEX = 5;
 
 // Where "Claim this listing" requests go. Placeholder until the real address is set.
 export const claimEmail = "claims@example.com";
+// Where advertising inquiries go. Placeholder until the real address is set.
+export const adsEmail = "ads@example.com";
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 

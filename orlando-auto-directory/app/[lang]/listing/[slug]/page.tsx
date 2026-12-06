@@ -109,7 +109,8 @@ export default async function ListingPage({ params }: Props) {
               href={`mailto:${claimEmail}?subject=${encodeURIComponent(`Claim listing: ${business.name} (${slug})`)}`}
             >
               {d.claimButton}
-            </a>
+            </a>{" "}
+            <Link href={`/${lang}/claim`}>{d.navClaim} →</Link>
           </section>
 
           <h2>{d.locationsHeading}</h2>

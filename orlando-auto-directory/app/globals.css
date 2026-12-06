@@ -772,3 +772,36 @@ a:hover {
 .card-list li.ad-item:hover {
   border: 0;
 }
+
+/* Claim page, media kit and footer links */
+.footer-links a {
+  text-decoration: underline;
+}
+.kit-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--s-4) 0;
+}
+.kit-table th,
+.kit-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+.kit-table th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.info-page h2 {
+  margin-top: var(--s-6);
+}
+.info-page ul,
+.info-page ol {
+  padding-left: 1.25rem;
+}
+.info-page li {
+  margin: 0.35rem 0;
+}

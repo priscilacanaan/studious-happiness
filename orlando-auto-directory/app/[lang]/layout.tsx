@@ -62,6 +62,11 @@ export default async function LocaleLayout({ children, params }: Props) {
         <AdSlot format="mobile-banner" show="mobile" label={d.adLabel} />
 
         <footer className="site-footer">
+          <p className="footer-links">
+            <Link href={`/${lang}/claim`}>{d.navClaim}</Link>
+            {" · "}
+            <Link href={`/${lang}/advertise`}>{d.navAdvertise}</Link>
+          </p>
           <p>{d.footer}</p>
           <p>{d.attribution}</p>
         </footer>

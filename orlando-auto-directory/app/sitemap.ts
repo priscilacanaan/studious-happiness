@@ -31,6 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (!b.sample) out.push(...entry(`/listing/${b.slug}`));
   }
 
+  // Claim page and advertising media kit.
+  out.push(...entry("/claim"), ...entry("/advertise"));
+
   // Blog index and Q&A articles.
   out.push(...entry("/blog"));
   for (const a of articles) out.push(...entry(`/blog/${a.slug}`));
