@@ -150,5 +150,12 @@
       }
     ],
     "sourceExtra": "Google Maps listings provided by the owner/user, 2026-12-06"
+  },
+  "way/832702122": {
+    "note": "Stage 3 Automotive, 5240 W Colonial Dr, Orlando. Address and hours from the Google Maps listing supplied 2026-12-06; the listing phone matches the OSM phone. Kept as draft until confirmed by the owner.",
+    "address": "5240 W Colonial Dr, Orlando FL 32808",
+    "phone": "+1 407-291-2552",
+    "hours": "Mo-Sa 08:00-17:00",
+    "sourceExtra": "Google Maps listing provided by the owner/user, 2026-12-06"
   }
 }

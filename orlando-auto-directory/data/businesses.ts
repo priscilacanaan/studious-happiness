@@ -592,12 +592,13 @@ export const businesses: Business[] = [
     "certifications": [],
     "locations": [
       {
-        "address": "",
+        "address": "5240 W Colonial Dr, Orlando FL 32808",
         "areaSlug": "south-hiawassee",
-        "phone": "+1-407-291-2552"
+        "phone": "+1 407-291-2552",
+        "hours": "Mo-Sa 08:00-17:00"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/832702122"
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), way/832702122; details: Google Maps listing provided by the owner/user, 2026-12-06"
   },
   {
     "slug": "the-car-port-specialist-of-belle-isle-ll-node-10097090287",
