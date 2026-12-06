@@ -2,7 +2,7 @@
 
 Diretório online de serviços automotivos na região de Orlando (FL), com foco em Kissimmee e no corredor da South Hiawassee Road.
 
-**Status:** esqueleto técnico com **dados de exemplo fictícios**. Não há estabelecimentos reais cadastrados ainda.
+**Status:** esqueleto técnico com 17 estabelecimentos **reais** importados do OpenStreetMap (todos como `rascunho`, sem verificação). Muitos não têm endereço no OSM.
 
 ## Escopo do MVP
 
@@ -28,7 +28,7 @@ npm run build
 
 ## Importar dados reais (OpenStreetMap)
 
-Os dados atuais em `data/businesses.ts` são de exemplo. Para trocar por estabelecimentos reais:
+`data/businesses.ts` é gerado pelo importador. Para atualizar com uma nova exportação:
 
 1. Rode a consulta de `scripts/overpass-query.ql` em https://overpass-turbo.eu/ e exporte o resultado em JSON (dados brutos), salvando como `osm.json`.
 2. Importe:
@@ -52,7 +52,7 @@ app/
 data/
   categories.ts                 categorias e fase
   areas.ts                      bairros de lançamento e observações de validação
-  businesses.ts                 DADOS DE EXEMPLO (gerado por scripts/import-osm.mjs quando houver dados reais)
+  businesses.ts                 gerado por scripts/import-osm.mjs (OpenStreetMap)
 scripts/
   overpass-query.ql             consulta Overpass para oficinas e pneus
   import-osm.mjs                converte JSON da Overpass em data/businesses.ts

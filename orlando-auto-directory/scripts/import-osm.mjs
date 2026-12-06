@@ -44,10 +44,15 @@ function areaFor(point) {
 
 const yes = (v) => v === "yes";
 
+// Entradas do OSM que não são serviço automotivo de passeio (ou ainda sem categoria no MVP).
+const excluded = new Map([
+  ["node/8048031690", "oficina de aeronaves, não de veículos"],
+  ["node/5320877794", "vidro automotivo: categoria ainda não existe no MVP"],
+]);
+
 function categoriesFor(tags) {
   const set = new Set();
   if (tags.shop === "tyres" || yes(tags["service:vehicle:tyres"])) set.add("pneus");
-  if (tags.amenity === "car_repair" || tags.shop === "car_repair") set.add("manutencao-geral");
   if (yes(tags["service:vehicle:brakes"])) set.add("freios");
   if (yes(tags["service:vehicle:air_conditioning"])) set.add("ar-condicionado");
   if (yes(tags["service:vehicle:oil_change"])) set.add("troca-de-oleo");
@@ -55,6 +60,20 @@ function categoriesFor(tags) {
     set.add("funilaria-pintura");
   }
   if (yes(tags["service:vehicle:suspension"])) set.add("suspensao");
+
+  // Dicas pelo nome, para marcas como Jiffy Lube ou Express Oil.
+  const name = (tags.name ?? "").toLowerCase();
+  const hinted = new Set();
+  if (/\b(oil|lube)\b/.test(name)) hinted.add("troca-de-oleo");
+  if (/\b(tires?|tyres?)\b/.test(name)) hinted.add("pneus");
+  if (/\b(collision|body shop|paint)\b/.test(name)) hinted.add("funilaria-pintura");
+  if (/\b(brakes?)\b/.test(name)) hinted.add("freios");
+  if (/\b(towing|tow)\b/.test(name)) hinted.add("guincho");
+  hinted.forEach((c) => set.add(c));
+
+  // Mecânica geral só quando não há uma especialidade clara só pelo nome.
+  const isRepair = tags.amenity === "car_repair" || tags.shop === "car_repair";
+  if (isRepair && (hinted.size === 0 || set.size > hinted.size)) set.add("manutencao-geral");
   return [...set];
 }
 
@@ -111,10 +130,15 @@ let skippedNoName = 0;
 let skippedOutside = 0;
 let skippedNoCategory = 0;
 let skippedDuplicate = 0;
+let skippedExcluded = 0;
 
 for (const el of data.elements ?? []) {
   const tags = el.tags ?? {};
   const name = tags.name?.trim();
+  if (excluded.has(`${el.type}/${el.id}`)) {
+    skippedExcluded++;
+    continue;
+  }
   if (!name) {
     skippedNoName++;
     continue;
@@ -175,5 +199,5 @@ writeFileSync(
 
 console.log(`Importadas: ${out.length}`);
 console.log(
-  `Ignoradas: sem nome ${skippedNoName}, fora das áreas ${skippedOutside}, sem categoria ${skippedNoCategory}, duplicadas ${skippedDuplicate}`,
+  `Ignoradas: sem nome ${skippedNoName}, fora das áreas ${skippedOutside}, sem categoria ${skippedNoCategory}, duplicadas ${skippedDuplicate}, excluídas à mão ${skippedExcluded}`,
 );
