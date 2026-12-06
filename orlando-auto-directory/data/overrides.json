@@ -65,5 +65,19 @@
       "height": 900
     },
     "sourceExtra": "https://autorepair-tech.net/schedule (owner-provided), storefront photo supplied 2026-12-06"
+  },
+  "node/5320877794": {
+    "note": "Safelite AutoGlass, 604 Osceola Pkwy, Kissimmee. Verified at the owner's request, 2026-12-06 from the Google Maps listing (address, phone +1 321-337-0561, website) and the storefront photo. Hours are the OSM values: the Google listing only shows the Monday opening time (08:00).",
+    "status": "verified",
+    "address": "604 Osceola Pkwy, Kissimmee FL 34744",
+    "phone": "+1 321-337-0561",
+    "website": "https://safelite.com",
+    "photo": {
+      "src": "/photos/safelite-kissimmee.webp",
+      "alt": "Safelite AutoGlass service bays at a brick-and-block building with a lit Safelite AutoGlass sign and roll-up garage doors.",
+      "width": 1334,
+      "height": 569
+    },
+    "sourceExtra": "Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
   }
 }

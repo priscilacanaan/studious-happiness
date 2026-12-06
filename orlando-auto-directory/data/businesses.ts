@@ -508,7 +508,7 @@ export const businesses: Business[] = [
   {
     "slug": "safelite-autoglass-node-5320877794",
     "name": "Safelite AutoGlass",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "auto-glass",
@@ -517,13 +517,19 @@ export const businesses: Business[] = [
     "certifications": [],
     "locations": [
       {
-        "address": "",
+        "address": "604 Osceola Pkwy, Kissimmee FL 34744",
         "areaSlug": "kissimmee-us192",
-        "phone": "+1-800-800-2727",
-        "website": "safelite.com",
+        "phone": "+1 321-337-0561",
+        "website": "https://safelite.com",
         "hours": "Mo-Fr 08:00-17:00; Sa 08:00-17:00"
       }
     ],
+    "photo": {
+      "src": "/photos/safelite-kissimmee.webp",
+      "alt": "Safelite AutoGlass service bays at a brick-and-block building with a lit Safelite AutoGlass sign and roll-up garage doors.",
+      "width": 1334,
+      "height": 569
+    },
     "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/5320877794"
   },
   {
