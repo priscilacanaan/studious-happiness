@@ -1,0 +1,60 @@
+# Diretório Auto Orlando
+
+Diretório online de serviços automotivos na região de Orlando (FL), com foco em Kissimmee e no corredor da South Hiawassee Road.
+
+**Status:** esqueleto técnico com **dados de exemplo fictícios**. Não há estabelecimentos reais cadastrados ainda.
+
+## Escopo do MVP
+
+- **Fase 1 (serviços):** ar-condicionado, troca de óleo, mecânica geral, freios, suspensão e direção, pneus, guincho, funilaria e pintura.
+- **Fase 2 (vendas e peças):** concessionárias por marca, desmanche e peças usadas. Já estão no modelo de dados, mas sem páginas geradas.
+
+Decisões ainda em aberto:
+
+- A categoria de inspeção veicular foi removida: as fontes consultadas indicam que a Flórida não exige teste de emissões para registro. Confirmar no DHSMV.
+- Não há download público conhecido da base de revendedores licenciados do DHSMV. A verificação de licença é manual no lançamento.
+
+## Como rodar
+
+Requer Node.js 18.18 ou superior (testado com Node 22).
+
+```bash
+cd orlando-auto-directory
+npm install
+npm run dev        # http://localhost:3000
+npm run typecheck
+npm run build
+```
+
+## Estrutura
+
+```
+app/
+  page.tsx                      início: combinações serviço × bairro
+  [categoria]/[bairro]/page.tsx página de categoria por bairro (só indexa com 5+ listagens reais)
+  listagem/[slug]/page.tsx      página da oficina, com JSON-LD AutomotiveBusiness por unidade
+  sitemap.ts                    inclui só páginas indexáveis e listagens reais
+data/
+  categories.ts                 categorias e fase
+  areas.ts                      bairros de lançamento e observações de validação
+  businesses.ts                 DADOS DE EXEMPLO (substituir)
+lib/
+  types.ts                      modelo: categoria, bairro, empresa, unidade, certificação
+  directory.ts                  consultas e regra de indexação
+```
+
+## Regras que o código já aplica
+
+1. **Dados de exemplo nunca são indexados.** Eles têm `sample: true`, saem do sitemap e recebem `noindex`.
+2. **Páginas finas não são indexadas.** Categoria + bairro só fica indexável com pelo menos `MIN_LISTINGS_TO_INDEX` (5) listagens reais.
+3. **Uma empresa pode ter várias unidades.** Cada endereço é uma `Location`, e a página lista todas.
+4. **Combinações desconhecidas retornam 404.** `dynamicParams = false` evita páginas geradas por URL arbitrária.
+
+## Próximos passos
+
+1. Validar os dois bairros (contagem de oficinas e dados do Censo por setor censitário).
+2. Coletar listagens de fontes permitidas. Não fazer raspagem do Google Maps ou do Yelp, pelos termos de uso.
+3. Verificar licenças e certificações (ASE) antes de marcar qualquer listagem como `verificado`.
+4. Revisar o texto das categorias com conteúdo editorial próprio, já que a página indexada precisa de conteúdo original.
+5. Adicionar formulário de orçamento e moderação antes do lançamento público.
+6. Revisão jurídica: termos de uso, política de privacidade, regras de repasse de leads e contato por telefone ou SMS (TCPA).
