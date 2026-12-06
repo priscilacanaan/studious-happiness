@@ -34,30 +34,14 @@ Tempo: cerca de 30 minutos. Custo: zero (plano gratuito). Você só precisa de u
 
 **Conferir:** no menu da esquerda, clique em **Table Editor** e depois em **businesses**. Devem aparecer **19 linhas**. Em **articles**, 13.
 
-## Passo 5. Criar o seu usuário de administrador
-1. Menu da esquerda: **Authentication** → **Users** → **Add user** → **Create new user**.
-2. Coloque seu e-mail e uma senha. Marque **Auto Confirm User**. Clique em **Create user**.
-3. Na lista, clique no seu usuário e copie o **User UID** (um código longo, tipo `3f1c…`).
-4. Vá ao **SQL Editor** → **New query**, cole a linha abaixo trocando `COLE-AQUI` pelo código copiado (mantenha as aspas simples):
-   ```sql
-   insert into public.admin_users (user_id, role) values ('COLE-AQUI', 'admin');
-   ```
-5. Clique em **Run**. Isso dá a você permissão para ver reivindicações e contatos de anunciantes.
-
-## Passo 6. Enviar as fotos
+## Passo 5. Enviar as fotos
 1. Baixe as fotos: abra
    https://github.com/priscilacanaan/studious-happiness/tree/claude/upbeat-knuth-5mjz92
    clique no botão verde **Code** → **Download ZIP**. Descompacte. As fotos estão em `orlando-auto-directory/public/photos/`.
-2. No Supabase: menu da esquerda → **Storage** → clique no bucket **business-photos** (ele já foi criado no passo 3).
+2. No Supabase: menu da esquerda → **Storage** → clique no bucket **business-photos** (ele já foi criado no passo 3). As fotos já entram liberadas para o público.
 3. Clique em **Upload files** e selecione as 14 fotos `.webp`. **Não mude os nomes dos arquivos.**
 
-## Passo 7. Liberar as fotos que você tem direito de usar
-As fotos entram escondidas do público até você confirmar que pode usá-las.
-1. **Table Editor** → **business_photos**.
-2. Na foto que você pode usar, dê dois cliques na coluna **rights_confirmed**, mude para **TRUE** e clique em **Save**.
-3. Na dúvida (fotos de divulgação de marcas, como AAMCO, Safelite e Tire Kingdom), deixe **FALSE**.
-
-## Passo 8. Pegar as chaves para ligar o site
+## Passo 6. Pegar as chaves para ligar o site
 1. Menu da esquerda: **Project Settings** (engrenagem) → **API Keys** (ou **Data API**).
 2. Copie:
    - **Project URL** (ex.: `https://abcd.supabase.co`)
@@ -71,10 +55,13 @@ As fotos entram escondidas do público até você confirmar que pode usá-las.
 - **Mudar telefone, horário ou site:** Table Editor → **locations**.
 - **Esconder um negócio sem apagar:** em **businesses**, mude **published** para FALSE.
 - **Ver reivindicações e anunciantes** (depois que os formulários forem ligados): tabelas **claims** e **ad_inquiries**.
+- **Esconder uma foto:** Table Editor → **business_photos** → mude **rights_confirmed** para FALSE.
+
+Você **não precisa criar usuário nem fazer login no site**: o painel do Supabase (Table Editor) já deixa você, que é responsável pelo projeto, ver e editar tudo. O público lê o diretório sem login.
 - **Histórico de quem mudou o quê:** tabela **audit_log**.
 
 ## Se algo der errado
 - **"relation already exists" ou "already exists":** você rodou de novo; não tem problema, os arquivos podem ser rodados mais de uma vez.
+- **Já rodou o seed antigo e as fotos estão escondidas:** rode no SQL Editor `update public.business_photos set rights_confirmed = true;`
 - **Erro no seed dizendo que uma tabela não existe:** o passo 3 não rodou até o fim. Rode o `schema.sql` de novo e depois o `seed.sql`.
-- **Erro ao inserir em admin_users:** o código do usuário foi colado errado (faltou parte, ou sem aspas simples).
 - Qualquer outro erro: copie a mensagem vermelha e me mande.

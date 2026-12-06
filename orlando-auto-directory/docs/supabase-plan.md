@@ -120,7 +120,7 @@ Detalhe de uso: ao enviar um formulário, **não** encadeie `.select()` depois d
 ## 6. Ordem de migração
 
 1. **Projeto de teste.** Crie um projeto Supabase só para desenvolvimento e rode `supabase/schema.sql` no SQL Editor. Crie seu usuário (Auth) e insira o `id` dele em `admin_users`.
-2. **Carga inicial.** Rode `supabase/seed.sql` no SQL Editor, depois do `schema.sql`. Ele traz 4 áreas, 11 categorias, 19 negócios (15 verificados) com unidades, 14 fotos e 13 artigos nos 3 idiomas. Para gerar de novo após mudar `data/*.ts`: `node scripts/make-seed.mjs`. Envie os arquivos de `public/photos/` ao bucket `business-photos` com o mesmo nome. As fotos entram com `rights_confirmed = false` e só aparecem depois que você marcar como confirmadas.
+2. **Carga inicial.** Rode `supabase/seed.sql` no SQL Editor, depois do `schema.sql`. Ele traz 4 áreas, 11 categorias, 19 negócios (15 verificados) com unidades, 14 fotos e 13 artigos nos 3 idiomas. Para gerar de novo após mudar `data/*.ts`: `node scripts/make-seed.mjs`. Envie os arquivos de `public/photos/` ao bucket `business-photos` com o mesmo nome. As fotos entram liberadas (`rights_confirmed = true`), por sua decisão; para esconder uma, mude para false.
 3. **Site lendo o banco.** Trocar os imports de `data/*.ts` por consultas ao Supabase no build; manter os arquivos antigos como cópia de segurança por um tempo.
 4. **Formulários.** Ligar `/claim` e `/advertise` ao banco, com captcha (Turnstile ou hCaptcha) e aviso por e-mail ao receber um registro (Edge Function ou webhook do banco).
 5. **Coordenadas, mapa e "mais perto de mim".** Preencher `lat`/`lng`, depois criar o mapa e o botão.
@@ -132,7 +132,7 @@ Detalhe de uso: ao enviar um formulário, **não** encadeie `.select()` depois d
 
 1. **Hospedagem do site.** Define como disparar rebuild e onde ficam as chaves. Com o site estático (por exemplo GitHub Pages), os formulários podem falar direto com o Supabase pelo navegador.
 2. **E-mails reais** de reivindicação e de anunciantes (hoje são `claims@example.com` e `ads@example.com`).
-3. **Quem pode editar:** só você, ou também outras pessoas (papel `editor`)?
+3. **Quem pode editar:** por enquanto só você, pelo painel do Supabase, sem login no site. `admin_users` fica vazio até existir uma tela `/admin` ou outros editores.
 4. **Dono edita o próprio negócio?** Isso pede uma tabela `business_owners` e regras para o dono editar só o que é dele. Fica para uma segunda fase.
 5. **Direito das fotos:** quais fotos você pode usar? Só essas ficarão públicas.
 6. **Captcha e limite de envios** nos formulários (recomendado desde o início).

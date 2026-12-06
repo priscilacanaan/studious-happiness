@@ -1,7 +1,7 @@
 -- Gerado por scripts/make-seed.mjs a partir de data/*.ts. Rode DEPOIS de supabase/schema.sql.
 -- Idempotente: pode rodar de novo (atualiza areas, categorias e artigos; nao duplica negocios).
 -- Coordenadas (lat/lng) NAO estao aqui: ainda nao existem no projeto.
--- Fotos entram com rights_confirmed = false (ficam escondidas do publico ate voce confirmar).
+-- Fotos entram liberadas (rights_confirmed = true), por decisao do responsavel pelo projeto.
 begin;
 
 insert into public.areas (slug,name_en,name_es,name_pt,county,note,center_lat,center_lng,radius_km,sort_order) values ('kissimmee-us192','Kissimmee / US-192','Kissimmee / US-192','Kissimmee / US-192','Osceola','Concentration of the Brazilian community per Florida Realtors (via KSL). Validate with Census tract data.',28.3,-81.45,9,0)
@@ -42,7 +42,7 @@ on conflict (slug) do nothing;
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='aamco-node-8518858716'),'general-repair') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='aamco-node-8518858716'),'101 E Vine St, Kissimmee FL 34744','kissimmee-us192','+1 407-278-8434','https://aamcocentralflorida.com',null,0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='aamco-node-8518858716') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='aamco-node-8518858716'),'aamco-kissimmee.webp','AAMCO Transmissions service center on E Vine St in Kissimmee: white brick building with a blue and red roof band reading Transmissions & Total Car Care, and the AAMCO sign.',1127,637,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='aamco-node-8518858716'),'aamco-kissimmee.webp','AAMCO Transmissions service center on E Vine St in Kissimmee: white brick building with a blue and red roof band reading Transmissions & Total Car Care, and the AAMCO sign.',1127,637,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='aamco-node-8518858716') and is_cover);
 
 -- Castilho Car Corp
@@ -58,7 +58,7 @@ on conflict (slug) do nothing;
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='discount-tires-way-300639669'),'tires') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='discount-tires-way-300639669'),'1608 Osceola Pkwy Ste. 300, Kissimmee FL 34741','kissimmee-us192','+1 407-870-0217','https://discounttire.com',null,0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='discount-tires-way-300639669') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='discount-tires-way-300639669'),'discount-tire-kissimmee.webp','Discount Tire store in Kissimmee: beige building with a red Discount Tire sign, red-framed glass entrance and an open service bay with tire racks.',1152,664,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='discount-tires-way-300639669'),'discount-tire-kissimmee.webp','Discount Tire store in Kissimmee: beige building with a red Discount Tire sign, red-framed glass entrance and an open service bay with tire racks.',1152,664,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='discount-tires-way-300639669') and is_cover);
 
 -- Express Oil Change & Tire Engineers
@@ -68,7 +68,7 @@ insert into public.business_categories (business_id,category_slug) values ((sele
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='express-oil-change-tire-engineers-node-5918673841'),'oil-change') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='express-oil-change-tire-engineers-node-5918673841'),'1050 West Osceola Parkway, Kissimmee FL 34741','kissimmee-us192','+1 321-333-5782','https://www.expressoil.com/stores/kissimmee/fl/0870/','Mo-Fr 08:00-18:00;Sa 08:00-17:00',0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='express-oil-change-tire-engineers-node-5918673841') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='express-oil-change-tire-engineers-node-5918673841'),'express-oil-kissimmee.webp','Express Oil Change & Tire Engineers building in Kissimmee: blue metal roof, open service bays labeled Diagnostics, Rotate & Balance and Tires, and the Express Oil Change and Tire Engineers signs on the gray block front.',984,564,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='express-oil-change-tire-engineers-node-5918673841'),'express-oil-kissimmee.webp','Express Oil Change & Tire Engineers building in Kissimmee: blue metal roof, open service bays labeled Diagnostics, Rotate & Balance and Tires, and the Express Oil Change and Tire Engineers signs on the gray block front.',984,564,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='express-oil-change-tire-engineers-node-5918673841') and is_cover);
 
 -- Firestone
@@ -77,7 +77,7 @@ on conflict (slug) do nothing;
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='firestone-way-312366248'),'general-repair') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='firestone-way-312366248'),'1479 Osceola Pkwy, Kissimmee FL 34744','kissimmee-us192','+1 321-250-6795','https://firestonecompleteautocare.com','Mo-Fr 07:00-19:00; Sa 07:00-18:00; Su 08:00-17:00',0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='firestone-way-312366248') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='firestone-way-312366248'),'firestone-kissimmee.webp','Firestone Complete Auto Care store at 1479 Osceola Pkwy in Kissimmee: tan and orange block building with a red Firestone Complete Auto Care sign, a metal awning and a glass entrance.',1210,609,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='firestone-way-312366248'),'firestone-kissimmee.webp','Firestone Complete Auto Care store at 1479 Osceola Pkwy in Kissimmee: tan and orange block building with a red Firestone Complete Auto Care sign, a metal awning and a glass entrance.',1210,609,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='firestone-way-312366248') and is_cover);
 
 -- Jiffy Lube
@@ -93,7 +93,7 @@ on conflict (slug) do nothing;
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='jiffy-lube-node-8518858715'),'oil-change') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='jiffy-lube-node-8518858715'),'109 E Vine St, Kissimmee FL 34744','kissimmee-us192','+1 407-870-0790','https://www.jiffylube.com/locations/fl/kissimmee/685','Mo-Fr 08:00-18:00; Sa 08:00-17:00; Su 09:00-16:00',0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='jiffy-lube-node-8518858715') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='jiffy-lube-node-8518858715'),'jiffy-lube-kissimmee.webp','Jiffy Lube Multicare on East Vine Street in Kissimmee: beige building with a red Jiffy Lube sign and three service bays, an American flag by the entrance.',1245,597,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='jiffy-lube-node-8518858715'),'jiffy-lube-kissimmee.webp','Jiffy Lube Multicare on East Vine Street in Kissimmee: beige building with a red Jiffy Lube sign and three service bays, an American flag by the entrance.',1245,597,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='jiffy-lube-node-8518858715') and is_cover);
 
 -- Jiffy Lube
@@ -109,7 +109,7 @@ on conflict (slug) do nothing;
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='pep-boys-node-11759183579'),'general-repair') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='pep-boys-node-11759183579'),'302 W Vine St, Kissimmee FL 34741','kissimmee-us192','+1 689-621-9364','https://www.pepboys.com/stores/FL/Kissimmee/302-W-Vine-St?storeCode=0310','Mo-We 08:00-18:00; Th 08:00-20:30; Fr 08:00-18:00; Sa 08:00-17:00; Su 09:00-17:00',0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='pep-boys-node-11759183579') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='pep-boys-node-11759183579'),'pepboys-kissimmee.webp','Pep Boys Auto storefront on West Vine Street in Kissimmee: red and blue Pep Boys Auto sign over the entrance, grey block wall and parked cars out front.',1275,537,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='pep-boys-node-11759183579'),'pepboys-kissimmee.webp','Pep Boys Auto storefront on West Vine Street in Kissimmee: red and blue Pep Boys Auto sign over the entrance, grey block wall and parked cars out front.',1275,537,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='pep-boys-node-11759183579') and is_cover);
 
 -- RepairTech Automotive and DIY
@@ -118,7 +118,7 @@ on conflict (slug) do nothing;
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='repairtech-automotive-and-diy-node-14113932888'),'general-repair') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='repairtech-automotive-and-diy-node-14113932888'),'2968 Michigan Avenue, Kissimmee FL 34744-1213','kissimmee-us192','+1-407-348-3400','https://autorepair-tech.net','Mo-Fr 08:30-17:30',0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='repairtech-automotive-and-diy-node-14113932888') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='repairtech-automotive-and-diy-node-14113932888'),'repairtech-kissimmee.webp','Storefront with a NAPA AutoCare Center sign, a window tinting shop next door and a RepairTech Advanced Auto Repair door sign with phone 407-348-3400; a blue Ford Mustang is parked out front.',1200,900,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='repairtech-automotive-and-diy-node-14113932888'),'repairtech-kissimmee.webp','Storefront with a NAPA AutoCare Center sign, a window tinting shop next door and a RepairTech Advanced Auto Repair door sign with phone 407-348-3400; a blue Ford Mustang is parked out front.',1200,900,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='repairtech-automotive-and-diy-node-14113932888') and is_cover);
 
 -- Reynoso Auto Repair
@@ -127,7 +127,7 @@ on conflict (slug) do nothing;
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='reynoso-auto-repair-node-10023456278'),'general-repair') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='reynoso-auto-repair-node-10023456278'),'200 W Carroll St, Kissimmee FL 34741','kissimmee-us192','+1 407-933-1203','https://reynosoautorepair.com','Mo-Fr 08:00-17:00',0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='reynoso-auto-repair-node-10023456278') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='reynoso-auto-repair-node-10023456278'),'reynoso-kissimmee.webp','Reynoso Auto Repair shop front at 200 W Carroll St, Kissimmee: cream and grey building with a blue Reynoso Auto Repair sign and open service bays.',1192,627,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='reynoso-auto-repair-node-10023456278'),'reynoso-kissimmee.webp','Reynoso Auto Repair shop front at 200 W Carroll St, Kissimmee: cream and grey building with a blue Reynoso Auto Repair sign and open service bays.',1192,627,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='reynoso-auto-repair-node-10023456278') and is_cover);
 
 -- Royal Tires
@@ -139,7 +139,7 @@ insert into public.business_categories (business_id,category_slug) values ((sele
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='royal-tires-way-832702119'),'general-repair') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='royal-tires-way-832702119'),'5400 W Colonial Dr, Orlando FL 32808','south-hiawassee','+1 407-704-6911','https://royalonetires.com','Mo-Sa 08:30-18:00',0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='royal-tires-way-832702119') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='royal-tires-way-832702119'),'royal-tires-colonial.webp','Royal Tires at 5400 W Colonial Dr in Orlando: blue-roofed building with a Full Auto Service sign, a Brakes and Shocks sign, a tire rack by the entrance and open service bays.',1198,559,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='royal-tires-way-832702119'),'royal-tires-colonial.webp','Royal Tires at 5400 W Colonial Dr in Orlando: blue-roofed building with a Full Auto Service sign, a Brakes and Shocks sign, a tire rack by the entrance and open service bays.',1198,559,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='royal-tires-way-832702119') and is_cover);
 
 -- Safelite AutoGlass
@@ -149,7 +149,7 @@ insert into public.business_categories (business_id,category_slug) values ((sele
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='safelite-autoglass-node-5320877794'),'general-repair') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='safelite-autoglass-node-5320877794'),'604 Osceola Pkwy, Kissimmee FL 34744','kissimmee-us192','+1 321-337-0561','https://safelite.com','Mo-Fr 08:00-17:00; Sa 08:00-17:00',0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='safelite-autoglass-node-5320877794') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='safelite-autoglass-node-5320877794'),'safelite-kissimmee.webp','Safelite AutoGlass service bays at a brick-and-block building with a lit Safelite AutoGlass sign and roll-up garage doors.',1334,569,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='safelite-autoglass-node-5320877794'),'safelite-kissimmee.webp','Safelite AutoGlass service bays at a brick-and-block building with a lit Safelite AutoGlass sign and roll-up garage doors.',1334,569,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='safelite-autoglass-node-5320877794') and is_cover);
 
 -- Stage 3 Automotive
@@ -162,7 +162,7 @@ insert into public.business_categories (business_id,category_slug) values ((sele
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='stage-3-automotive-way-832702122'),'general-repair') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='stage-3-automotive-way-832702122'),'5240 W Colonial Dr, Orlando FL 32808','south-hiawassee','+1 407-291-2552',null,'Mo-Sa 08:00-17:00',0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='stage-3-automotive-way-832702122') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='stage-3-automotive-way-832702122'),'stage-3-automotive.webp','Inside Stage 3 Automotive at 5240 W Colonial Dr in Orlando: customer counter and service department, walls with tire brand logos and display tires.',1195,536,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='stage-3-automotive-way-832702122'),'stage-3-automotive.webp','Inside Stage 3 Automotive at 5240 W Colonial Dr in Orlando: customer counter and service department, walls with tire brand logos and display tires.',1195,536,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='stage-3-automotive-way-832702122') and is_cover);
 
 -- Tire Kingdom
@@ -178,7 +178,7 @@ on conflict (slug) do nothing;
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='tires-plus-way-154252044'),'tires') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='tires-plus-way-154252044'),'4801 S Kirkman Rd, Orlando FL 32811','south-hiawassee','+1 407-917-3957','https://tiresplus.com',null,0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='tires-plus-way-154252044') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='tires-plus-way-154252044'),'tires-plus-kirkman.webp','Tires Plus Total Car Care at 4801 S Kirkman Rd in Orlando: brick building with a red metal roof, a yellow Tires Plus sign and a Lube Oil service bay.',674,611,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='tires-plus-way-154252044'),'tires-plus-kirkman.webp','Tires Plus Total Car Care at 4801 S Kirkman Rd in Orlando: brick building with a red metal roof, a yellow Tires Plus sign and a Lube Oil service bay.',674,611,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='tires-plus-way-154252044') and is_cover);
 
 -- Xtreme Motor Works
@@ -194,7 +194,7 @@ on conflict (slug) do nothing;
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='tire-kingdom-winter-park-2701-lee-rd'),'tires') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='tire-kingdom-winter-park-2701-lee-rd'),'2701 Lee Rd, Winter Park FL 32789','winter-park','+1 407-917-4962','https://mavis.com',null,0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='tire-kingdom-winter-park-2701-lee-rd') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='tire-kingdom-winter-park-2701-lee-rd'),'tire-kingdom-winter-park.webp','Tire Kingdom store in Winter Park at dusk: tan stone building with two lit red Tire Kingdom crown signs and a row of open service bays.',1294,570,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='tire-kingdom-winter-park-2701-lee-rd'),'tire-kingdom-winter-park.webp','Tire Kingdom store in Winter Park at dusk: tan stone building with two lit red Tire Kingdom crown signs and a row of open service bays.',1294,570,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='tire-kingdom-winter-park-2701-lee-rd') and is_cover);
 
 -- Muscle Tire
@@ -203,7 +203,7 @@ on conflict (slug) do nothing;
 insert into public.business_categories (business_id,category_slug) values ((select id from public.businesses where slug='muscle-tire-hiawassee-2620'),'tires') on conflict do nothing;
 insert into public.locations (business_id,address,area_slug,phone,website,hours,sort_order) select (select id from public.businesses where slug='muscle-tire-hiawassee-2620'),'2620 N Hiawassee Rd, Orlando FL 32818','south-hiawassee','+1 407-592-0807','https://muscletire1.com','Mo-Fr 08:00-20:00; Sa 08:00-19:00',0
 where not exists (select 1 from public.locations where business_id=(select id from public.businesses where slug='muscle-tire-hiawassee-2620') and sort_order=0);
-insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='muscle-tire-hiawassee-2620'),'muscle-tire-hiawassee.webp','A Tesla Cybertruck parked in front of the Muscle Tire shop on North Hiawassee Road in Orlando, with a yellow building and other cars in the background.',1198,535,true,false
+insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select (select id from public.businesses where slug='muscle-tire-hiawassee-2620'),'muscle-tire-hiawassee.webp','A Tesla Cybertruck parked in front of the Muscle Tire shop on North Hiawassee Road in Orlando, with a yellow building and other cars in the background.',1198,535,true,true
 where not exists (select 1 from public.business_photos where business_id=(select id from public.businesses where slug='muscle-tire-hiawassee-2620') and is_cover);
 
 insert into public.articles (slug,category_slug,published,published_at) values ('check-engine-light','general-repair',true,now()) on conflict (slug) do update set category_slug=excluded.category_slug;

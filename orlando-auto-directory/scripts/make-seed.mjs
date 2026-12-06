@@ -18,7 +18,7 @@ const w = (s) => out.push(s);
 w(`-- Gerado por scripts/make-seed.mjs a partir de data/*.ts. Rode DEPOIS de supabase/schema.sql.
 -- Idempotente: pode rodar de novo (atualiza areas, categorias e artigos; nao duplica negocios).
 -- Coordenadas (lat/lng) NAO estao aqui: ainda nao existem no projeto.
--- Fotos entram com rights_confirmed = false (ficam escondidas do publico ate voce confirmar).
+-- Fotos entram liberadas (rights_confirmed = true), por decisao do responsavel pelo projeto.
 begin;
 `);
 
@@ -49,7 +49,7 @@ on conflict (slug) do nothing;`);
 where not exists (select 1 from public.locations where business_id=${id} and sort_order=${i});`),
   );
   if (b.photo)
-    w(`insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select ${id},${qs(b.photo.src.replace("/photos/", ""))},${qs(b.photo.alt)},${b.photo.width},${b.photo.height},true,false
+    w(`insert into public.business_photos (business_id,storage_path,alt_en,width,height,is_cover,rights_confirmed) select ${id},${qs(b.photo.src.replace("/photos/", ""))},${qs(b.photo.alt)},${b.photo.width},${b.photo.height},true,true
 where not exists (select 1 from public.business_photos where business_id=${id} and is_cover);`);
   w("");
 }
