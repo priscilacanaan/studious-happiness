@@ -39,5 +39,29 @@
       "height": 570
     },
     "source": "Google Maps listing and photo provided by the owner/user, 2026-12-06. Hours not stored: the listing shows only 'Opens 9AM'. Kept as draft until confirmed by the owner."
+  },
+  {
+    "slug": "muscle-tire-hiawassee-2620",
+    "name": "Muscle Tire",
+    "status": "verified",
+    "categorySlugs": [
+      "tires"
+    ],
+    "locations": [
+      {
+        "address": "2620 N Hiawassee Rd, Orlando FL 32818",
+        "areaSlug": "south-hiawassee",
+        "phone": "+1 407-592-0807",
+        "website": "https://muscletire1.com",
+        "hours": "Mo-Fr 08:00-20:00; Sa 08:00-19:00"
+      }
+    ],
+    "photo": {
+      "src": "/photos/muscle-tire-hiawassee.webp",
+      "alt": "A Tesla Cybertruck parked in front of the Muscle Tire shop on North Hiawassee Road in Orlando, with a yellow building and other cars in the background.",
+      "width": 1198,
+      "height": 535
+    },
+    "source": "Google Maps listing (Floor 1, Park Promenade) and photo provided by the owner/user, 2026-12-06. Marked verified at the owner's request. Placed in the South Hiawassee area at the owner's request, although it is about 9 km from that area's center."
   }
 ]
