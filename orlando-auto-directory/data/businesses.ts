@@ -418,7 +418,7 @@ export const businesses: Business[] = [
   {
     "slug": "repairtech-automotive-and-diy-node-14113932888",
     "name": "RepairTech Automotive and DIY",
-    "status": "draft",
+    "status": "verified",
     "sample": false,
     "categorySlugs": [
       "general-repair"
@@ -433,7 +433,13 @@ export const businesses: Business[] = [
         "hours": "Mo-Fr 08:30-17:30"
       }
     ],
-    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/14113932888"
+    "photo": {
+      "src": "/photos/repairtech-kissimmee.webp",
+      "alt": "Storefront with a NAPA AutoCare Center sign, a window tinting shop next door and a RepairTech Advanced Auto Repair door sign with phone 407-348-3400; a blue Ford Mustang is parked out front.",
+      "width": 1200,
+      "height": 900
+    },
+    "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/14113932888; details: https://autorepair-tech.net/schedule (owner-provided), storefront photo supplied 2026-12-06"
   },
   {
     "slug": "reynoso-auto-repair-node-10023456278",

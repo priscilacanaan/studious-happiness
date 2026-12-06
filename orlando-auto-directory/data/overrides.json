@@ -54,5 +54,16 @@
       "height": 627
     },
     "sourceExtra": "Google Maps listing and storefront photo provided by the owner/user, 2026-12-06"
+  },
+  "node/14113932888": {
+    "note": "RepairTech, Kissimmee. Verified at the owner's request, 2026-12-06. Storefront photo and phone (407-348-3400) match the shop sign; the sign reads 'RepairTech Advanced Auto Repair', while OSM uses 'RepairTech Automotive and DIY', so the OSM name is kept. Address and hours are the OSM values; the photo does not show them.",
+    "status": "verified",
+    "photo": {
+      "src": "/photos/repairtech-kissimmee.webp",
+      "alt": "Storefront with a NAPA AutoCare Center sign, a window tinting shop next door and a RepairTech Advanced Auto Repair door sign with phone 407-348-3400; a blue Ford Mustang is parked out front.",
+      "width": 1200,
+      "height": 900
+    },
+    "sourceExtra": "https://autorepair-tech.net/schedule (owner-provided), storefront photo supplied 2026-12-06"
   }
 }

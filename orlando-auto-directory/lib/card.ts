@@ -32,4 +32,5 @@ export const cardLabels = (d: Dict): CardLabels => ({
   addressMissing: d.addressMissing,
   sourceLabel: d.sourceLabel,
   locationsHeading: d.locationsHeading,
+  adLabel: d.adLabel,
 });

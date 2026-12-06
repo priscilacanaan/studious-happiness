@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import AdSlot from "@/components/AdSlot";
 import type { Lang, Photo } from "@/lib/types";
 
 export interface CardLocation {
@@ -33,6 +34,7 @@ export interface CardLabels {
   addressMissing: string;
   sourceLabel: string;
   locationsHeading: string;
+  adLabel: string;
 }
 
 const withScheme = (url: string) => (/^https?:\/\//.test(url) ? url : `https://${url}`);
@@ -148,6 +150,10 @@ export default function BusinessModal({
           <p className="muted modal-source">
             {labels.sourceLabel}: {data.source}
           </p>
+          <div className="modal-ad">
+            <AdSlot format="mobile-banner" label={labels.adLabel} />
+          </div>
+
           <Link className="btn btn-primary" href={`/${lang}/listing/${data.slug}`}>
             {labels.openPage} →
           </Link>
