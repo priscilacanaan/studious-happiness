@@ -759,3 +759,16 @@ a:hover {
   border: 1px solid var(--line);
   color: var(--ink);
 }
+
+/* Ad between listings */
+.card-list li.ad-item {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+.card-list li.ad-item:hover {
+  border: 0;
+}

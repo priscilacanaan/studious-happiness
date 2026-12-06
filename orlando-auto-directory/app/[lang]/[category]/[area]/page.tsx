@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import AdSlot from "@/components/AdSlot";
 import CardLink from "@/components/CardLink";
 import {
@@ -70,8 +71,9 @@ export default async function CategoryAreaPage({ params }: Props) {
             <p className="muted">{d.noListings}</p>
           ) : (
             <ul className="card-list">
-              {items.map((b) => (
-                <li key={b.slug} className={b.photo ? "has-photo" : undefined}>
+              {items.map((b, i) => (
+                <Fragment key={b.slug}>
+                <li className={b.photo ? "has-photo" : undefined}>
                   {b.photo && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img className="thumb" src={b.photo.src} alt={b.photo.alt} width={96} height={64} loading="lazy" />
@@ -92,6 +94,13 @@ export default async function CategoryAreaPage({ params }: Props) {
                   </div>
                   </div>
                 </li>
+                {/* One 320x50 ad after every 2 listings (not after the last one). */}
+                {(i + 1) % 2 === 0 && i < items.length - 1 && (
+                  <li className="ad-item">
+                    <AdSlot format="mobile-banner" label={d.adLabel} />
+                  </li>
+                )}
+                </Fragment>
               ))}
             </ul>
           )}
