@@ -230,6 +230,27 @@ export const businesses: Business[] = [
     "source": "OpenStreetMap (© colaboradores do OpenStreetMap, ODbL), way/832702119"
   },
   {
+    "slug": "safelite-autoglass-node-5320877794",
+    "name": "Safelite AutoGlass",
+    "status": "rascunho",
+    "sample": false,
+    "categorySlugs": [
+      "vidros",
+      "manutencao-geral"
+    ],
+    "certifications": [],
+    "locations": [
+      {
+        "address": "Endereço não informado no OpenStreetMap",
+        "areaSlug": "kissimmee-us192",
+        "phone": "+1-800-800-2727",
+        "website": "safelite.com",
+        "hours": "Mo-Fr 08:00-17:00; Sa 08:00-17:00"
+      }
+    ],
+    "source": "OpenStreetMap (© colaboradores do OpenStreetMap, ODbL), node/5320877794"
+  },
+  {
     "slug": "stage-3-automotive-way-832702122",
     "name": "Stage 3 Automotive",
     "status": "rascunho",

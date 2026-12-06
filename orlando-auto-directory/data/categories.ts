@@ -58,6 +58,13 @@ export const categories: Category[] = [
     phase: 1,
     intro: "Reparo de carroceria, funilaria e pintura automotiva.",
   },
+  {
+    slug: "vidros",
+    name: "Vidros automotivos",
+    vertical: "servicos",
+    phase: 1,
+    intro: "Troca e reparo de para-brisas e vidros do veículo.",
+  },
   // Fase 2: vendas e peças (ainda sem páginas geradas)
   {
     slug: "concessionarias",

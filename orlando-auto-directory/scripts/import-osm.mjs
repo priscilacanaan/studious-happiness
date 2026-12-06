@@ -47,7 +47,6 @@ const yes = (v) => v === "yes";
 // Entradas do OSM que não são serviço automotivo de passeio (ou ainda sem categoria no MVP).
 const excluded = new Map([
   ["node/8048031690", "oficina de aeronaves, não de veículos"],
-  ["node/5320877794", "vidro automotivo: categoria ainda não existe no MVP"],
 ]);
 
 function categoriesFor(tags) {
@@ -60,6 +59,7 @@ function categoriesFor(tags) {
     set.add("funilaria-pintura");
   }
   if (yes(tags["service:vehicle:suspension"])) set.add("suspensao");
+  if (yes(tags["service:vehicle:glass"])) set.add("vidros");
 
   // Dicas pelo nome, para marcas como Jiffy Lube ou Express Oil.
   const name = (tags.name ?? "").toLowerCase();
@@ -69,6 +69,7 @@ function categoriesFor(tags) {
   if (/\b(collision|body shop|paint)\b/.test(name)) hinted.add("funilaria-pintura");
   if (/\b(brakes?)\b/.test(name)) hinted.add("freios");
   if (/\b(towing|tow)\b/.test(name)) hinted.add("guincho");
+  if (/\b(glass|windshield)\b/.test(name)) hinted.add("vidros");
   hinted.forEach((c) => set.add(c));
 
   // Mecânica geral só quando não há uma especialidade clara só pelo nome.
