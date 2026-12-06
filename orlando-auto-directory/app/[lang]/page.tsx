@@ -5,6 +5,7 @@ import AdSlot from "@/components/AdSlot";
 import RoadHero from "@/components/RoadHero";
 import SearchBox, { type SearchItem } from "@/components/SearchBox";
 import { businesses } from "@/data/businesses";
+import { cardLabels, toCardData } from "@/lib/card";
 import { activeCategories, allAreas, getArea, getCategory, listingsFor } from "@/lib/directory";
 import { dict, isLang, langs, statusLabel } from "@/lib/i18n";
 
@@ -49,6 +50,7 @@ export default async function HomePage({ params }: Props) {
         areaNames: areaSlugs.map((s) => getArea(s)?.name[lang] ?? s),
         address: b.locations.map((l) => l.address).join(" "),
         statusLabel: statusLabel(b.status, d),
+        card: toCardData(b, lang, d),
       };
     });
 
@@ -73,6 +75,7 @@ export default async function HomePage({ params }: Props) {
               noResults: d.noResults,
               viewAll: d.viewAll,
             }}
+            cardLabels={cardLabels(d)}
             countLabels={[
               d.resultsCount(1).replace(/^1\s*/, ""),
               d.resultsCount(2).replace(/^2\s*/, ""),

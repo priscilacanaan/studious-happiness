@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import BusinessModal, { type CardData, type CardLabels } from "@/components/BusinessModal";
 import type { Lang } from "@/lib/types";
 
 export interface SearchItem {
@@ -13,6 +14,7 @@ export interface SearchItem {
   areaNames: string[];
   address: string;
   statusLabel: string;
+  card: CardData;
 }
 
 interface Option {
@@ -40,6 +42,7 @@ export default function SearchBox({
   areas,
   labels,
   countLabels,
+  cardLabels,
 }: {
   lang: Lang;
   items: SearchItem[];
@@ -48,10 +51,12 @@ export default function SearchBox({
   labels: Omit<Labels, "resultsCount">;
   /** [singular, plural] words, e.g. ["result", "results"] */
   countLabels: [string, string];
+  cardLabels: CardLabels;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [area, setArea] = useState("");
+  const [selected, setSelected] = useState<CardData | null>(null);
 
   const active = query.trim() !== "" || category !== "" || area !== "";
 
@@ -120,7 +125,15 @@ export default function SearchBox({
             <ul>
               {shown.map((it) => (
                 <li key={it.slug}>
-                  <Link href={`/${lang}/listing/${it.slug}`} className="result">
+                  <Link
+                    href={`/${lang}/listing/${it.slug}`}
+                    className="result"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                      e.preventDefault();
+                      setSelected(it.card);
+                    }}
+                  >
                     <span className="result-name">{it.name}</span>
                     <span className="result-sub">
                       {it.categoryNames.slice(0, 3).join(" · ")} · {it.areaNames.join(", ")}
@@ -138,6 +151,7 @@ export default function SearchBox({
           )}
         </div>
       )}
+      <BusinessModal lang={lang} data={selected} labels={cardLabels} onClose={() => setSelected(null)} />
     </div>
   );
 }

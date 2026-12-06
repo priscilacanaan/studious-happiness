@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
+import CardLink from "@/components/CardLink";
 import {
   MIN_LISTINGS_TO_INDEX,
   activeCategories,
@@ -11,6 +12,7 @@ import {
   isIndexable,
   listingsFor,
 } from "@/lib/directory";
+import { cardLabels, toCardData } from "@/lib/card";
 import { dict, isLang, langs, statusClass, statusLabel } from "@/lib/i18n";
 
 // Only known combinations are generated; any other URL is a 404.
@@ -75,9 +77,9 @@ export default async function CategoryAreaPage({ params }: Props) {
               {items.map((b) => (
                 <li key={b.slug}>
                   <div className="row">
-                    <Link href={`/${lang}/listing/${b.slug}`}>
+                    <CardLink lang={lang} data={toCardData(b, lang, d)} labels={cardLabels(d)}>
                       <strong>{b.name}</strong>
-                    </Link>
+                    </CardLink>
                     <span className={statusClass(b.status)}>{statusLabel(b.status, d)}</span>
                   </div>
                   <div className="muted">

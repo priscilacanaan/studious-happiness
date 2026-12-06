@@ -44,6 +44,12 @@ export interface Dict {
   addressMissing: string;
   sampleNotice: string;
   adLabel: string;
+  cardClose: string;
+  cardPhone: string;
+  cardHours: string;
+  cardWebsite: string;
+  cardDirections: string;
+  cardOpenPage: string;
   footer: string;
   attribution: string;
   metaDescription: (category: string, area: string) => string;
@@ -86,6 +92,12 @@ export const dict: Record<Lang, Dict> = {
     addressMissing: "Address not listed on OpenStreetMap",
     sampleNotice: "Sample data. This business does not exist and must not be published.",
     adLabel: "Advertisement",
+    cardClose: "Close",
+    cardPhone: "Phone",
+    cardHours: "Hours",
+    cardWebsite: "Website",
+    cardDirections: "Get directions",
+    cardOpenPage: "Open full page",
     attribution: "Business data © OpenStreetMap contributors (ODbL).",
     footer: "Information may be out of date. Confirm hours and prices directly with the business.",
     metaDescription: (c, a) => `${c} in ${a}, Florida: shops and listings in the Orlando area.`,
@@ -126,6 +138,12 @@ export const dict: Record<Lang, Dict> = {
     addressMissing: "Dirección no disponible en OpenStreetMap",
     sampleNotice: "Datos de ejemplo. Este negocio no existe y no debe publicarse.",
     adLabel: "Publicidad",
+    cardClose: "Cerrar",
+    cardPhone: "Teléfono",
+    cardHours: "Horario",
+    cardWebsite: "Sitio web",
+    cardDirections: "Cómo llegar",
+    cardOpenPage: "Abrir página completa",
     attribution: "Datos de negocios © colaboradores de OpenStreetMap (ODbL).",
     footer:
       "La información puede estar desactualizada. Confirma horarios y precios directamente con el negocio.",
@@ -167,6 +185,12 @@ export const dict: Record<Lang, Dict> = {
     addressMissing: "Endereço não informado no OpenStreetMap",
     sampleNotice: "Dados de exemplo. Este estabelecimento não existe e não deve ser publicado.",
     adLabel: "Publicidade",
+    cardClose: "Fechar",
+    cardPhone: "Telefone",
+    cardHours: "Horário",
+    cardWebsite: "Site",
+    cardDirections: "Como chegar",
+    cardOpenPage: "Abrir página completa",
     attribution: "Dados dos estabelecimentos © colaboradores do OpenStreetMap (ODbL).",
     footer:
       "As informações podem estar desatualizadas. Confirme horários e preços diretamente com o estabelecimento.",

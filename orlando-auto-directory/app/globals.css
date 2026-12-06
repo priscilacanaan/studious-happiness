@@ -541,3 +541,115 @@ a:hover {
 .site-footer a {
   color: var(--sun-300);
 }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 10px 18px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.93rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--orange-500);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--orange-600);
+  color: #fff;
+}
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--navy-900);
+}
+.btn-ghost:hover {
+  border-color: var(--orange-500);
+  color: var(--orange-600);
+}
+.icon-btn {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+.icon-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink-2);
+}
+
+/* ---------- Details card (dialog) ---------- */
+.modal {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+}
+.modal::backdrop {
+  background: rgba(8, 20, 56, 0.55);
+  backdrop-filter: blur(3px);
+}
+.modal-body {
+  padding: var(--s-5);
+}
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+.modal-title {
+  margin: 0 0 var(--s-2);
+  font-size: 1.45rem;
+}
+.modal-sub {
+  margin: var(--s-5) 0 var(--s-2);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.modal-loc {
+  padding: var(--s-4);
+  margin-bottom: var(--s-3);
+  background: var(--bg);
+  border-radius: var(--r-md);
+}
+.modal-address {
+  margin: 0;
+  font-weight: 700;
+}
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s-1) var(--s-4);
+  margin: var(--s-3) 0;
+  font-size: 0.93rem;
+}
+.details dt {
+  color: var(--muted);
+}
+.details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.modal-source {
+  margin: var(--s-4) 0;
+}
