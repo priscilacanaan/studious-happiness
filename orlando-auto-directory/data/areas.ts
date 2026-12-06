@@ -31,4 +31,12 @@ export const areas: Area[] = [
     center: { lat: 28.43, lng: -81.4 },
     radiusKm: 16,
   },
+  {
+    slug: "st-cloud",
+    name: { en: "St. Cloud", es: "St. Cloud", pt: "St. Cloud" },
+    county: "Osceola",
+    note: "East end of US-192, about 20 km from Kissimmee. Added for manually verified listings; no OSM query covers it yet.",
+    center: { lat: 28.2461, lng: -81.2602 },
+    radiusKm: 7,
+  },
 ];

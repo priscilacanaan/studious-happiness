@@ -187,6 +187,10 @@ for (const el of data.elements ?? []) {
   });
 }
 
+// Listings that are not in OpenStreetMap, added by hand in data/manual.json.
+const manual = JSON.parse(readFileSync(join(root, "data", "manual.json"), "utf8"));
+for (const m of manual) out.push({ certifications: [], sample: false, status: "draft", ...m });
+
 out.sort((a, b) => a.name.localeCompare(b.name));
 
 const header = `import type { Business } from "@/lib/types";

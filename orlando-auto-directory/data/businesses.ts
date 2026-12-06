@@ -277,6 +277,26 @@ export const businesses: Business[] = [
     "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL), node/8518858715; details: https://www.jiffylube.com/locations/fl/kissimmee/685"
   },
   {
+    "certifications": [],
+    "sample": false,
+    "status": "verified",
+    "slug": "jiffy-lube-st-cloud-3828",
+    "name": "Jiffy Lube",
+    "categorySlugs": [
+      "oil-change"
+    ],
+    "locations": [
+      {
+        "address": "860 E Irlo Bronson Memorial Hwy, St. Cloud FL 34769",
+        "areaSlug": "st-cloud",
+        "phone": "+1 407-593-0366",
+        "website": "https://www.jiffylube.com/locations/fl/st-cloud/3828",
+        "hours": "Mo-Fr 08:00-18:00; Sa 08:00-17:00; Su 09:00-16:00"
+      }
+    ],
+    "source": "Jiffy Lube store #3828 page (https://www.jiffylube.com/locations/fl/st-cloud/3828), retrieved 2026-12-06; address and phone confirmed on Google Maps"
+  },
+  {
     "slug": "key-auto-repair-way-538061661",
     "name": "Key Auto Repair",
     "status": "draft",
