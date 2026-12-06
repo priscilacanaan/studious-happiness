@@ -120,7 +120,7 @@ Detalhe de uso: ao enviar um formulário, **não** encadeie `.select()` depois d
 ## 6. Ordem de migração
 
 1. **Projeto de teste.** Crie um projeto Supabase só para desenvolvimento e rode `supabase/schema.sql` no SQL Editor. Crie seu usuário (Auth) e insira o `id` dele em `admin_users`.
-2. **Carga inicial.** Gerar `seed.sql` a partir de `data/*.ts` (áreas, categorias, 17 negócios com unidades, fotos, artigos) e enviar as fotos ao Storage. Fotos sem direito confirmado entram com `rights_confirmed = false`.
+2. **Carga inicial.** Rode `supabase/seed.sql` no SQL Editor, depois do `schema.sql`. Ele traz 4 áreas, 11 categorias, 19 negócios (15 verificados) com unidades, 14 fotos e 13 artigos nos 3 idiomas. Para gerar de novo após mudar `data/*.ts`: `node scripts/make-seed.mjs`. Envie os arquivos de `public/photos/` ao bucket `business-photos` com o mesmo nome. As fotos entram com `rights_confirmed = false` e só aparecem depois que você marcar como confirmadas.
 3. **Site lendo o banco.** Trocar os imports de `data/*.ts` por consultas ao Supabase no build; manter os arquivos antigos como cópia de segurança por um tempo.
 4. **Formulários.** Ligar `/claim` e `/advertise` ao banco, com captcha (Turnstile ou hCaptcha) e aviso por e-mail ao receber um registro (Edge Function ou webhook do banco).
 5. **Coordenadas, mapa e "mais perto de mim".** Preencher `lat`/`lng`, depois criar o mapa e o botão.
