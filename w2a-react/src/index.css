@@ -56,16 +56,11 @@ body { @apply bg-ink text-white antialiased; font-family: ui-sans-serif, system-
   mask: linear-gradient(90deg, transparent 25%, #000 50%, transparent 75%);
 }
 
-.rocket { position: absolute; left: 62%; bottom: 0; width: 60px; height: 140px; margin-left: -30px; z-index: 5;
+.rocket { position: absolute; left: 0; top: 0; width: 60px; height: 140px; margin: -70px 0 0 -30px; z-index: 5;
   transform-origin: 50% 50%; will-change: transform; filter: drop-shadow(0 0 12px #ff7a18aa); }
 .flame { transform-origin: 30px 100px; animation: flicker .12s infinite alternate; }
 @keyframes flicker { to { transform: scaleY(1.35); } }
 
-.laptop { position: absolute; left: 62%; bottom: 4vh; z-index: 4; width: min(46vw, 420px);
-  margin-left: calc(min(46vw, 420px) / -2); will-change: transform, opacity; }
-.laptop-screen { aspect-ratio: 16/10; display: grid; place-items: center; color: #38bdf8; font-family: monospace;
-  background: linear-gradient(135deg, #0b1220, #1e293b); border: 8px solid #333; border-bottom: 0;
-  border-radius: 12px 12px 0 0; box-shadow: 0 0 30px #38bdf855 inset; }
-.laptop-base { height: 14px; margin: 0 -6%; background: #555; border-radius: 0 0 18px 18px; }
+.laptop { position: absolute; right: 2vw; bottom: 2vh; z-index: 4; width: min(52vw, 700px); height: auto; will-change: transform, opacity; }
 
 @media (prefers-reduced-motion: reduce) { .flame { animation: none; } }

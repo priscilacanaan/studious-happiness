@@ -25,11 +25,13 @@ export default function useLaunch(section, r) {
       const earth = r.earth.current
       earth.style.width = earth.style.height = 2 * R0 + 'px'
       earth.style.marginLeft = -R0 + 'px'
+      earth.style.opacity = clamp(up * 2.5)
       earth.style.transform = `translateY(${cy - R0}px) scale(${R / R0})`
 
       r.laptop.current.style.transform = `translateY(${up * 80}px)`
       r.laptop.current.style.opacity = 1 - clamp(up * 1.6)
       r.stars.current.style.opacity = clamp(up * 1.5)
+      r.bg.current.style.opacity = 1 - clamp(up * 1.8)
       const g = ease(clamp((p - 0.55) / 0.3)) * 0.95
       r.galaxy.current.style.opacity = g
       r.galaxyStars.current.style.opacity = g
@@ -44,8 +46,10 @@ export default function useLaunch(section, r) {
       orbit.style.transform = `translateY(${cy - ry}px) rotate(${TILT}rad)`
       orbit.style.opacity = ease(clamp((p - 0.6) / 0.2)) * 0.9
 
-      const bx = W * 0.62, by = H - 70
-      let x, y, rot, sc = 1, op = 1, behind = false
+      const img = r.laptop.current
+      const iw = Math.min(W * 0.52, 700), ih = iw * ((img.naturalHeight || 1) / (img.naturalWidth || 1))
+      const bx = W - W * 0.02 - iw * 0.69, by = H - H * 0.02 - ih * 0.6
+      let x, y, rot, sc = 1, op = clamp((p - 0.06) / 0.05), behind = false
       if (p < 0.5) {
         const sh = p > 0.02 && p < 0.1 ? Math.sin(p * 900) * 2 : 0
         x = bx + sh; y = lerp(by, -140, up); rot = 0
@@ -65,7 +69,7 @@ export default function useLaunch(section, r) {
       const rk = r.rocket.current
       rk.style.zIndex = behind ? 2 : 5
       rk.style.opacity = op
-      rk.style.transform = `translate(${x - bx}px,${y - by}px) rotate(${rot}deg) scale(${sc})`
+      rk.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg) scale(${sc})`
       r.flame.current.style.opacity = p > 0.02 && p < 0.97 ? 1 : 0
       r.msg.current.style.opacity = clamp((p - 0.88) / 0.1)
     }

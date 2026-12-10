@@ -1,10 +1,11 @@
 import { useRef } from 'react'
 import useLaunch from './useLaunch'
+import { IMG } from '../data'
 
 export default function LaunchScene() {
   const section = useRef(null)
   const r = {
-    earth: useRef(null), laptop: useRef(null), stars: useRef(null), galaxy: useRef(null),
+    earth: useRef(null), bg: useRef(null), laptop: useRef(null), stars: useRef(null), galaxy: useRef(null),
     galaxyStars: useRef(null), copy: useRef(null), orbit: useRef(null), rocket: useRef(null),
     flame: useRef(null), msg: useRef(null),
   }
@@ -13,22 +14,26 @@ export default function LaunchScene() {
   return (
     <section ref={section} className="relative h-[420vh]" aria-label="Foguete saindo do notebook rumo à órbita">
       <div className="stage sticky top-0 h-screen overflow-hidden">
+        <div ref={r.bg} className="absolute inset-0 bg-black bg-cover bg-center" style={{ backgroundImage: `url(${IMG('hero.webp')})` }} />
         <div ref={r.stars} className="stars absolute inset-0" />
         <div ref={r.galaxy} className="galaxy" />
         <div ref={r.galaxyStars} className="galaxy-stars" />
         <div ref={r.earth} className="earth" />
         <div ref={r.orbit} className="orbit" />
 
-        <div ref={r.copy} className="absolute left-[5vw] top-[18vh] max-w-[min(520px,90vw)] will-change-[opacity,transform]">
-          <p className="text-xs uppercase tracking-widest text-red-300">Resultados digitais para negócios reais</p>
-          <h1 className="my-2 text-[clamp(2rem,5vw,3.4rem)] font-bold leading-[1.1]">
-            Quer <em className="not-italic text-brand-red">VENDER</em> mais seus serviços ou produtos?
+        <div ref={r.copy} className="absolute left-[5vw] top-[6vh] z-10 max-w-[min(480px,90vw)] will-change-[opacity,transform]">
+          <div className="flex items-start gap-6">
+            <img src={IMG('logo-large.webp')} alt="W2A Company" className="h-20 w-auto" />
+            <p className="pt-2 text-lg text-slate-400">Resultados digitais para negócios reais</p>
+          </div>
+          <h1 className="mt-16 text-[clamp(1.8rem,3.4vw,2.6rem)] font-bold leading-tight">
+            Quer <em className="not-italic text-red-600">VENDER</em> mais seus serviços ou produtos?
           </h1>
-          <p>A W2A Company é especialista em atrair clientes para o seu negócio.</p>
-          <a href="#contato" className="mt-5 mb-2 inline-block rounded-xl bg-brand-green px-6 py-3.5 font-bold">
+          <p className="mt-2">A W2A Company é especialista em atrair clientes para o seu negócio.</p>
+          <a href="#contato" className="mt-5 inline-block rounded-md bg-green-600 px-6 py-3 text-sm font-medium hover:bg-green-700">
             Quero Mais Clientes Agora!
           </a>
-          <p className="text-sm opacity-60">↓ role para decolar</p>
+          <p className="mt-6 text-sm opacity-60">↓ role para decolar</p>
         </div>
 
         <div ref={r.msg} className="absolute bottom-[7vh] left-1/2 z-[6] -translate-x-1/2 text-center text-[clamp(1.4rem,4vw,2.6rem)] font-extrabold opacity-0 [text-shadow:0_2px_12px_#000]">
@@ -43,10 +48,7 @@ export default function LaunchScene() {
           <path d="M14 70 L0 110 L14 100Z M46 70 L60 110 L46 100Z" fill="#dc2626" />
         </svg>
 
-        <div ref={r.laptop} className="laptop" aria-hidden="true">
-          <div className="laptop-screen"><span>w2acompany.com</span></div>
-          <div className="laptop-base" />
-        </div>
+        <img ref={r.laptop} src={IMG('notebook.webp')} alt="" className="laptop" />
       </div>
     </section>
   )
