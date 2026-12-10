@@ -1,32 +1,62 @@
-// Animação guiada pelo scroll: foguete decola do notebook e chega à órbita da Terra.
+// Scroll: (1) foguete decola do notebook e sai voando; (2) a câmera recua, a Terra aparece
+// inteira com a Via Láctea ao fundo e o foguete entra em órbita.
 (() => {
   const $ = s => document.querySelector(s);
   const sec = $('#launch'), rocket = $('#rocket'), laptop = $('.laptop'),
         earth = $('.earth'), stars = $('.stars'), orbit = $('.orbit'),
-        msg = $('.orbit-msg'), copy = $('.copy');
+        galaxy = $('.galaxy'), msg = $('.orbit-msg'), copy = $('.copy'), flame = $('#flame');
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = t => t * t * (3 - 2 * t);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const TILT = -12 * Math.PI / 180;
   function frame() {
-    const max = sec.offsetHeight - innerHeight;
-    const p = clamp(-sec.getBoundingClientRect().top / max);
-    const H = innerHeight;
-    // 0–.12 tremor/ignição; .12–.75 subida; .75–1 órbita
-    const lift = ease(clamp((p - .12) / .63));
-    const orb = ease(clamp((p - .75) / .25));
-    const shake = p > .02 && p < .12 ? Math.sin(p * 900) * 2 : 0;
-    const y = -lift * (H * .72) - orb * 0;
-    const tilt = orb * 70 - 0;           // vira para seguir a órbita
-    const x = orb * innerWidth * -.18;
-    rocket.style.transform = `translate(${x + shake}px,${y}px) rotate(${tilt}deg) scale(${1 - orb * .35})`;
-    laptop.style.transform = `translateY(${lift * 60}px)`;
-    laptop.style.opacity = 1 - clamp(lift * 1.4);
-    earth.style.transform = `translateY(${-lift * H * .55 - orb * H * .1}px)`;
-    stars.style.opacity = clamp(lift * 1.5);
-    orbit.style.opacity = orb * .9;
-    msg.style.opacity = clamp((p - .85) / .12);
-    copy.style.opacity = 1 - clamp(p / .25);
+    const W = innerWidth, H = innerHeight, m = Math.min(W, H);
+    const p = clamp(-sec.getBoundingClientRect().top / (sec.offsetHeight - H));
+    const up = ease(clamp((p - .1) / .4));       // .10–.50 subida
+    const zoom = ease(clamp((p - .45) / .4));    // .45–.85 câmera recua
+    const orb = clamp((p - .5) / .5);            // .50–1 volta em órbita
+    // Terra: grande no chão -> esfera inteira no centro
+    const R0 = W * .8, Rf = m * .27;
+    const cy = lerp(H + R0 * .78, H * .5, zoom), R = lerp(R0, Rf, zoom);
+    earth.style.width = earth.style.height = 2 * R0 + 'px';
+    earth.style.marginLeft = -R0 + 'px';
+    earth.style.transform = `translateY(${cy - R0}px) scale(${R / R0})`;
+    // Notebook e céu
+    laptop.style.transform = `translateY(${up * 80}px)`;
+    laptop.style.opacity = 1 - clamp(up * 1.6);
+    stars.style.opacity = clamp(up * 1.5);
+    galaxy.style.opacity = ease(clamp((p - .55) / .3)) * .95;
+    copy.style.opacity = 1 - clamp(p / .22);
     copy.style.transform = `translateY(${-p * 120}px)`;
-    rocket.querySelector('#flame').style.opacity = p > .02 && p < .93 ? 1 : 0;
+    // Elipse da órbita
+    const rx = R * 1.55, ry = R * .42;
+    orbit.style.width = 2 * rx + 'px'; orbit.style.height = 2 * ry + 'px';
+    orbit.style.marginLeft = -rx + 'px';
+    orbit.style.transform = `translateY(${cy - ry}px) rotate(${TILT}rad)`;
+    orbit.style.opacity = ease(clamp((p - .6) / .2)) * .9;
+    // Foguete: posição-base = centro do foguete parado no notebook
+    const bx = W * .62, by = H - 70;
+    let x, y, rot, sc = 1, op = 1, behind = false;
+    if (p < .5) {
+      const sh = p > .02 && p < .1 ? Math.sin(p * 900) * 2 : 0;
+      x = bx + sh; y = lerp(by, -140, up); rot = 0;
+    } else {
+      const th = lerp(-2.7, 2.2, orb);            // ângulo na elipse
+      const ex = rx * Math.cos(th), ey = ry * Math.sin(th);
+      x = W / 2 + ex * Math.cos(TILT) - ey * Math.sin(TILT);
+      y = cy + ex * Math.sin(TILT) + ey * Math.cos(TILT);
+      const dx = -rx * Math.sin(th), dy = ry * Math.cos(th);
+      const tx = dx * Math.cos(TILT) - dy * Math.sin(TILT), ty = dx * Math.sin(TILT) + dy * Math.cos(TILT);
+      rot = Math.atan2(ty, tx) * 180 / Math.PI + 90;
+      behind = Math.sin(th) < 0;
+      sc = (behind ? .3 : .42) * m / 400 + .1;
+      op = clamp((p - .5) / .06);
+    }
+    rocket.style.zIndex = behind ? 2 : 5;
+    rocket.style.opacity = op;
+    rocket.style.transform = `translate(${x - bx}px,${y - by}px) rotate(${rot}deg) scale(${sc})`;
+    flame.style.opacity = p > .02 && p < .97 ? 1 : 0;
+    msg.style.opacity = clamp((p - .88) / .1);
   }
   addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
   addEventListener('resize', frame);
