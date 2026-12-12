@@ -47,12 +47,20 @@ p{margin:0}
 /* header */
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
-.logo img{height:52px;width:auto}
-nav{display:flex;align-items:center;gap:28px}
+.logo{flex:none}
+.logo img{height:52px;width:auto;max-width:none}
+@media (max-width:520px){.logo img{height:40px}.lang button{padding:.3rem .5rem}nav{gap:10px}nav .btn{padding:.55rem .95rem}}
+nav{display:flex;align-items:center;gap:24px}
 nav a{text-decoration:none;font-size:.95rem;color:var(--muted)}
 nav a:hover{color:var(--ink)}
 nav .btn{padding:.6rem 1.25rem;font-size:.92rem;color:#fff}
 nav .btn:hover{color:#fff}
+
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px}
+.lang button{font:inherit;font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:.35rem .7rem;cursor:pointer}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.facts li span{display:block}
 
 /* hero */
 .hero{padding:64px 0 88px}
@@ -136,12 +144,17 @@ footer p{max-width:42em}
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="BioAesthetics Wellness, home"><img src="img/logo.png" alt="BioAesthetics Wellness"></a>
-    <nav aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#approach">Approach</a>
-      <a href="#physician">Your physician</a>
-      <a class="btn" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services">Book now</a>
+    <a class="logo" href="#top" data-i18n-aria="logo_aria" aria-label="BioAesthetics Wellness, home"><img src="img/logo.png" alt="BioAesthetics Wellness"></a>
+    <nav aria-label="Main" data-i18n-aria="nav_aria">
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#approach" data-i18n="nav_approach">Approach</a>
+      <a href="#physician" data-i18n="nav_physician">Your physician</a>
+      <div class="lang" role="group" data-i18n-aria="lang_aria" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <a class="btn" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-i18n="nav_book">Book now</a>
     </nav>
   </div>
 </header>
@@ -150,22 +163,22 @@ footer p{max-width:42em}
   <div class="hero">
     <div class="wrap">
       <div>
-        <p class="kicker">Physician-led aesthetics &amp; wellness</p>
-        <h1>Medicine that shows up as <em>how you look and feel.</em></h1>
-        <p class="lede">At BioAesthetics Wellness, every plan starts with a medical consultation and ends with results that still look like you.</p>
+        <p class="kicker" data-i18n="hero_kicker">Physician-led aesthetics &amp; wellness</p>
+        <h1 data-i18n-html="hero_h1">Medicine that shows up as <em>how you look and feel.</em></h1>
+        <p class="lede" data-i18n="hero_lede">At BioAesthetics Wellness, every plan starts with a medical consultation and ends with results that still look like you.</p>
         <div class="actions">
-          <a class="btn" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services">Book an appointment</a>
-          <a class="btn ghost" href="#services">See services</a>
+          <a class="btn" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-i18n="hero_cta">Book an appointment</a>
+          <a class="btn ghost" href="#services" data-i18n="hero_see">See services</a>
         </div>
         <ul class="facts">
-          <li><b>Medical consult first</b>Assessment before any treatment</li>
-          <li><b>Plans built for you</b>No one-size-fits-all packages</li>
-          <li><b>Book online</b>Pick a service and a time in minutes</li>
+          <li><b data-i18n="f1t">Medical consult first</b><span data-i18n="f1d">Assessment before any treatment</span></li>
+          <li><b data-i18n="f2t">Plans built for you</b><span data-i18n="f2d">No one-size-fits-all packages</span></li>
+          <li><b data-i18n="f3t">Book online</b><span data-i18n="f3d">Pick a service and a time in minutes</span></li>
         </ul>
       </div>
       <div class="portrait">
-        <div class="arch"><img src="img/doctor.png" alt="Your physician at BioAesthetics Wellness, smiling with a stethoscope around the neck" width="559" height="670"></div>
-        <div class="tag"><b>Seen by a physician</b>Every treatment plan, every visit</div>
+        <div class="arch"><img src="img/doctor.png" data-i18n-alt="alt_doc" alt="Your physician at BioAesthetics Wellness, smiling with a stethoscope around the neck" width="559" height="670"></div>
+        <div class="tag"><b data-i18n="tag_t">Seen by a physician</b><span data-i18n="tag_d">Every treatment plan, every visit</span></div>
       </div>
     </div>
   </div>
@@ -174,42 +187,18 @@ footer p{max-width:42em}
     <div class="wrap">
       <div class="head">
         <div>
-          <p class="kicker">Services</p>
-          <h2 style="margin-top:14px">Care for skin, body and <em>long-term health.</em></h2>
+          <p class="kicker" data-i18n="s_kicker">Services</p>
+          <h2 style="margin-top:14px" data-i18n-html="s_h2">Care for skin, body and <em>long-term health.</em></h2>
         </div>
-        <p>Choose a service to see availability and book. Not sure where to start? Book a consultation and we will build the plan together.</p>
+        <p data-i18n="s_intro">Choose a service to see availability and book. Not sure where to start? Book a consultation and we will build the plan together.</p>
       </div>
       <div class="services">
-        <article class="svc">
-          <span class="n">i.</span>
-          <h3>Consultation</h3>
-          <p>A one-to-one visit to review your history, your goals and what is realistic. The starting point for every plan.</p>
-        </article>
-        <article class="svc">
-          <span class="n">ii.</span>
-          <h3>Facial aesthetics</h3>
-          <p>Refined, natural-looking treatments that soften, lift and restore, planned around your anatomy.</p>
-        </article>
-        <article class="svc">
-          <span class="n">iii.</span>
-          <h3>Skin health &amp; rejuvenation</h3>
-          <p>Treatments that improve tone, texture and clarity, with a home routine that keeps the results.</p>
-        </article>
-        <article class="svc">
-          <span class="n">iv.</span>
-          <h3>Body contouring</h3>
-          <p>Targeted options for shape and firmness, matched to your body and your timeline.</p>
-        </article>
-        <article class="svc">
-          <span class="n">v.</span>
-          <h3>Wellness &amp; vitality</h3>
-          <p>Medically guided support for energy, recovery and everyday performance.</p>
-        </article>
-        <article class="svc">
-          <span class="n">vi.</span>
-          <h3>Follow-up &amp; maintenance</h3>
-          <p>Scheduled check-ins to review progress, adjust the plan and keep results consistent.</p>
-        </article>
+        <article class="svc"><span class="n">i.</span><h3 data-i18n="svc1t">Consultation</h3><p data-i18n="svc1d">A one-to-one visit to review your history, your goals and what is realistic. The starting point for every plan.</p></article>
+        <article class="svc"><span class="n">ii.</span><h3 data-i18n="svc2t">Facial aesthetics</h3><p data-i18n="svc2d">Refined, natural-looking treatments that soften, lift and restore, planned around your anatomy.</p></article>
+        <article class="svc"><span class="n">iii.</span><h3 data-i18n="svc3t">Skin health &amp; rejuvenation</h3><p data-i18n="svc3d">Treatments that improve tone, texture and clarity, with a home routine that keeps the results.</p></article>
+        <article class="svc"><span class="n">iv.</span><h3 data-i18n="svc4t">Body contouring</h3><p data-i18n="svc4d">Targeted options for shape and firmness, matched to your body and your timeline.</p></article>
+        <article class="svc"><span class="n">v.</span><h3 data-i18n="svc5t">Wellness &amp; vitality</h3><p data-i18n="svc5d">Medically guided support for energy, recovery and everyday performance.</p></article>
+        <article class="svc"><span class="n">vi.</span><h3 data-i18n="svc6t">Follow-up &amp; maintenance</h3><p data-i18n="svc6d">Scheduled check-ins to review progress, adjust the plan and keep results consistent.</p></article>
       </div>
     </div>
   </section>
@@ -218,30 +207,30 @@ footer p{max-width:42em}
     <div class="wrap">
       <div class="head">
         <div>
-          <p class="kicker">Approach</p>
-          <h2 style="margin-top:14px">Biology first. <em>Aesthetics follow.</em></h2>
+          <p class="kicker" data-i18n="a_kicker">Approach</p>
+          <h2 style="margin-top:14px" data-i18n-html="a_h2">Biology first. <em>Aesthetics follow.</em></h2>
         </div>
-        <p>The name says it: we treat the person, then the surface. Three steps keep every visit clear and unhurried.</p>
+        <p data-i18n="a_intro">The name says it: we treat the person, then the surface. Three steps keep every visit clear and unhurried.</p>
       </div>
       <div class="steps">
-        <div class="step"><h3>Assess</h3><p>We listen, review your health history and examine what matters for your goals.</p></div>
-        <div class="step"><h3>Plan</h3><p>You get a clear plan with options, expected results and what each step involves.</p></div>
-        <div class="step"><h3>Treat &amp; follow up</h3><p>Treatment is performed under physician oversight, then reviewed so the plan keeps working for you.</p></div>
+        <div class="step"><h3 data-i18n="st1t">Assess</h3><p data-i18n="st1d">We listen, review your health history and examine what matters for your goals.</p></div>
+        <div class="step"><h3 data-i18n="st2t">Plan</h3><p data-i18n="st2d">You get a clear plan with options, expected results and what each step involves.</p></div>
+        <div class="step"><h3 data-i18n="st3t">Treat &amp; follow up</h3><p data-i18n="st3d">Treatment is performed under physician oversight, then reviewed so the plan keeps working for you.</p></div>
       </div>
     </div>
   </section>
 
   <section id="physician" class="alt">
     <div class="wrap about">
-      <div class="arch2"><img src="img/consult.png" alt="The physician listening to a patient's heart with a stethoscope during a consultation" width="477" height="725" loading="lazy"></div>
+      <div class="arch2"><img src="img/consult.png" data-i18n-alt="alt_consult" alt="The physician listening to a patient's heart with a stethoscope during a consultation" width="477" height="725" loading="lazy"></div>
       <div>
-        <p class="kicker">Your physician</p>
-        <h2>A doctor who explains, <em>then treats.</em></h2>
-        <p>You see the same physician from first consultation to follow-up. Questions are welcome, decisions are yours, and nothing is recommended that you do not need.</p>
+        <p class="kicker" data-i18n="p_kicker">Your physician</p>
+        <h2 data-i18n-html="p_h2">A doctor who explains, <em>then treats.</em></h2>
+        <p data-i18n="p_p">You see the same physician from first consultation to follow-up. Questions are welcome, decisions are yours, and nothing is recommended that you do not need.</p>
         <ul>
-          <li>Treatment decisions made by a physician</li>
-          <li>Honest advice about what will and will not work</li>
-          <li>Subtle results that keep your own expression</li>
+          <li data-i18n="p_l1">Treatment decisions made by a physician</li>
+          <li data-i18n="p_l2">Honest advice about what will and will not work</li>
+          <li data-i18n="p_l3">Subtle results that keep your own expression</li>
         </ul>
       </div>
     </div>
@@ -255,12 +244,12 @@ footer p{max-width:42em}
           <path d="M100 0C100 60 20 60 20 120S100 180 100 240 20 300 20 300"/>
         </svg>
         <div>
-          <h2>Ready when <em>you are.</em></h2>
-          <p>Choose your service, pick a time that suits you and confirm in a few clicks.</p>
+          <h2 data-i18n-html="b_h2">Ready when <em>you are.</em></h2>
+          <p data-i18n="b_p">Choose your service, pick a time that suits you and confirm in a few clicks.</p>
         </div>
         <div>
-          <a class="btn" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services">Book on our online calendar</a>
-          <small>Booking opens in a secure scheduling page.</small>
+          <a class="btn" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-i18n="b_btn">Book on our online calendar</a>
+          <small data-i18n="b_small">Booking opens in a secure scheduling page.</small>
         </div>
       </div>
     </div>
@@ -270,10 +259,115 @@ footer p{max-width:42em}
 <footer>
   <div class="wrap">
     <img src="img/logo.png" alt="BioAesthetics Wellness">
-    <p>Information on this site is general and does not replace a medical consultation. Results vary from person to person.</p>
+    <p data-i18n="foot_note">Information on this site is general and does not replace a medical consultation. Results vary from person to person.</p>
     <p>&copy; <span id="y">2026</span> BioAesthetics Wellness</p>
   </div>
 </footer>
-<script>document.getElementById("y").textContent=new Date().getFullYear();</script>
+
+<script>
+var T={
+pt:{
+doc_title:"BioAesthetics Wellness",
+logo_aria:"BioAesthetics Wellness, início",nav_aria:"Principal",lang_aria:"Idioma",
+nav_services:"Serviços",nav_approach:"Abordagem",nav_physician:"Seu médico",nav_book:"Agendar",
+hero_kicker:"Estética e bem-estar com liderança médica",
+hero_h1:"Medicina que aparece em <em>como você se vê e se sente.</em>",
+hero_lede:"Na BioAesthetics Wellness, todo plano começa com uma consulta médica e termina em resultados que ainda parecem com você.",
+hero_cta:"Agendar consulta",hero_see:"Ver serviços",
+f1t:"Primeiro, a consulta médica",f1d:"Avaliação antes de qualquer tratamento",
+f2t:"Planos feitos para você",f2d:"Sem pacotes iguais para todos",
+f3t:"Agende online",f3d:"Escolha o serviço e o horário em minutos",
+alt_doc:"Seu médico na BioAesthetics Wellness, sorrindo, com um estetoscópio no pescoço",
+tag_t:"Atendido por um médico",tag_d:"Cada plano, cada visita",
+s_kicker:"Serviços",s_h2:"Cuidado para pele, corpo e <em>saúde a longo prazo.</em>",
+s_intro:"Escolha um serviço para ver a disponibilidade e agendar. Não sabe por onde começar? Marque uma consulta e montamos o plano juntos.",
+svc1t:"Consulta",svc1d:"Uma visita individual para revisar seu histórico, seus objetivos e o que é realista. O ponto de partida de todo plano.",
+svc2t:"Estética facial",svc2d:"Tratamentos refinados e naturais que suavizam, levantam e restauram, planejados de acordo com a sua anatomia.",
+svc3t:"Saúde e rejuvenescimento da pele",svc3d:"Tratamentos que melhoram tom, textura e luminosidade, com uma rotina em casa que mantém os resultados.",
+svc4t:"Contorno corporal",svc4d:"Opções direcionadas para forma e firmeza, de acordo com o seu corpo e o seu prazo.",
+svc5t:"Bem-estar e vitalidade",svc5d:"Apoio com orientação médica para energia, recuperação e desempenho no dia a dia.",
+svc6t:"Acompanhamento e manutenção",svc6d:"Retornos agendados para avaliar o progresso, ajustar o plano e manter os resultados.",
+a_kicker:"Abordagem",a_h2:"Primeiro a biologia. <em>A estética vem depois.</em>",
+a_intro:"O nome diz tudo: tratamos a pessoa e depois a superfície. Três etapas deixam cada visita clara e sem pressa.",
+st1t:"Avaliar",st1d:"Ouvimos você, revisamos seu histórico de saúde e examinamos o que importa para os seus objetivos.",
+st2t:"Planejar",st2d:"Você recebe um plano claro, com opções, resultados esperados e o que cada etapa envolve.",
+st3t:"Tratar e acompanhar",st3d:"O tratamento é feito sob supervisão médica e depois revisado para que o plano continue funcionando para você.",
+p_kicker:"Seu médico",p_h2:"Um médico que explica, <em>depois trata.</em>",
+p_p:"Você é atendido pelo mesmo médico da primeira consulta ao acompanhamento. Perguntas são bem-vindas, as decisões são suas e nada é recomendado além do que você precisa.",
+p_l1:"Decisões de tratamento tomadas por um médico",p_l2:"Conselhos honestos sobre o que funciona e o que não funciona",p_l3:"Resultados sutis que preservam a sua expressão",
+alt_consult:"O médico auscultando o coração de uma paciente com estetoscópio durante a consulta",
+b_h2:"Pronto quando <em>você estiver.</em>",b_p:"Escolha o serviço, selecione o horário que combina com você e confirme em poucos cliques.",
+b_btn:"Agendar no calendário online",b_small:"O agendamento abre em uma página segura.",
+foot_note:"As informações deste site são gerais e não substituem uma consulta médica. Os resultados variam de pessoa para pessoa."
+},
+es:{
+doc_title:"BioAesthetics Wellness",
+logo_aria:"BioAesthetics Wellness, inicio",nav_aria:"Principal",lang_aria:"Idioma",
+nav_services:"Servicios",nav_approach:"Enfoque",nav_physician:"Su médico",nav_book:"Reservar",
+hero_kicker:"Estética y bienestar con dirección médica",
+hero_h1:"Medicina que se nota en <em>cómo te ves y cómo te sientes.</em>",
+hero_lede:"En BioAesthetics Wellness, cada plan empieza con una consulta médica y termina con resultados que siguen pareciéndose a ti.",
+hero_cta:"Reservar cita",hero_see:"Ver servicios",
+f1t:"Primero, la consulta médica",f1d:"Evaluación antes de cualquier tratamiento",
+f2t:"Planes hechos para ti",f2d:"Sin paquetes iguales para todos",
+f3t:"Reserva en línea",f3d:"Elige el servicio y la hora en minutos",
+alt_doc:"Su médico en BioAesthetics Wellness, sonriendo, con un estetoscopio al cuello",
+tag_t:"Atendido por un médico",tag_d:"Cada plan, cada visita",
+s_kicker:"Servicios",s_h2:"Cuidado para la piel, el cuerpo y <em>la salud a largo plazo.</em>",
+s_intro:"Elige un servicio para ver la disponibilidad y reservar. ¿No sabes por dónde empezar? Reserva una consulta y armamos el plan juntos.",
+svc1t:"Consulta",svc1d:"Una visita individual para revisar tu historial, tus objetivos y lo que es realista. El punto de partida de todo plan.",
+svc2t:"Estética facial",svc2d:"Tratamientos refinados y naturales que suavizan, elevan y restauran, planificados según tu anatomía.",
+svc3t:"Salud y rejuvenecimiento de la piel",svc3d:"Tratamientos que mejoran el tono, la textura y la luminosidad, con una rutina en casa que mantiene los resultados.",
+svc4t:"Contorno corporal",svc4d:"Opciones específicas para la forma y la firmeza, ajustadas a tu cuerpo y a tus plazos.",
+svc5t:"Bienestar y vitalidad",svc5d:"Apoyo con guía médica para la energía, la recuperación y el rendimiento diario.",
+svc6t:"Seguimiento y mantenimiento",svc6d:"Controles programados para revisar el progreso, ajustar el plan y mantener los resultados.",
+a_kicker:"Enfoque",a_h2:"Primero la biología. <em>La estética viene después.</em>",
+a_intro:"El nombre lo dice: tratamos a la persona y luego la superficie. Tres pasos hacen que cada visita sea clara y sin prisas.",
+st1t:"Evaluar",st1d:"Te escuchamos, revisamos tu historial de salud y examinamos lo que importa para tus objetivos.",
+st2t:"Planificar",st2d:"Recibes un plan claro, con opciones, resultados esperados y lo que implica cada paso.",
+st3t:"Tratar y dar seguimiento",st3d:"El tratamiento se realiza bajo supervisión médica y luego se revisa para que el plan siga funcionando para ti.",
+p_kicker:"Su médico",p_h2:"Un médico que explica, <em>y luego trata.</em>",
+p_p:"Te atiende el mismo médico desde la primera consulta hasta el seguimiento. Las preguntas son bienvenidas, las decisiones son tuyas y no se recomienda nada que no necesites.",
+p_l1:"Decisiones de tratamiento tomadas por un médico",p_l2:"Consejos honestos sobre lo que funciona y lo que no",p_l3:"Resultados sutiles que conservan tu expresión",
+alt_consult:"El médico auscultando el corazón de una paciente con un estetoscopio durante la consulta",
+b_h2:"Listos cuando <em>tú lo estés.</em>",b_p:"Elige tu servicio, selecciona la hora que mejor te convenga y confirma en pocos clics.",
+b_btn:"Reservar en el calendario en línea",b_small:"La reserva se abre en una página segura.",
+foot_note:"La información de este sitio es general y no sustituye una consulta médica. Los resultados varían de una persona a otra."
+}};
+(function(){
+  var els=[].slice.call(document.querySelectorAll("[data-i18n],[data-i18n-html],[data-i18n-alt],[data-i18n-aria]"));
+  var en={doc_title:document.title};
+  els.forEach(function(e){
+    var k;
+    if(k=e.getAttribute("data-i18n"))en[k]=e.textContent;
+    if(k=e.getAttribute("data-i18n-html"))en[k]=e.innerHTML;
+    if(k=e.getAttribute("data-i18n-alt"))en[k]=e.getAttribute("alt");
+    if(k=e.getAttribute("data-i18n-aria"))en[k]=e.getAttribute("aria-label");
+  });
+  T.en=en;
+  var btns=[].slice.call(document.querySelectorAll(".lang button"));
+  function apply(l){
+    var d=T[l]||en;
+    function g(k){return d[k]!==undefined?d[k]:en[k]}
+    els.forEach(function(e){
+      var k;
+      if(k=e.getAttribute("data-i18n"))e.textContent=g(k);
+      if(k=e.getAttribute("data-i18n-html"))e.innerHTML=g(k);
+      if(k=e.getAttribute("data-i18n-alt"))e.setAttribute("alt",g(k));
+      if(k=e.getAttribute("data-i18n-aria"))e.setAttribute("aria-label",g(k));
+    });
+    document.documentElement.lang=l;
+    document.title=g("doc_title");
+    btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-lang")===l))});
+    try{localStorage.setItem("lang",l)}catch(x){}
+  }
+  btns.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-lang"))})});
+  var l=null;
+  try{l=localStorage.getItem("lang")}catch(x){}
+  if(!l){var n=(navigator.language||"en").slice(0,2).toLowerCase();l=T[n]?n:"en"}
+  if(l!=="en")apply(l);
+  document.getElementById("y").textContent=new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
