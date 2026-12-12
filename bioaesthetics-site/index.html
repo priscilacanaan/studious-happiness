@@ -85,12 +85,16 @@ section{padding:88px 0}
 .alt{background:var(--mist)}
 
 /* services */
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
-.svc{padding:36px 32px 40px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
-.svc:not(:nth-child(3n)){border-right:1px solid var(--line);padding-right:32px}
-.svc:not(:nth-child(3n+1)){padding-left:32px}
+.services{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.svc{padding:36px 40px 36px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.svc:nth-child(odd){border-right:1px solid var(--line)}
+.svc:nth-child(even){padding-left:40px;padding-right:0}
 .svc .n{font-family:var(--font-serif);font-style:italic;color:var(--blue);font-size:1.1rem}
-.svc p{color:var(--muted);font-size:.98rem}
+.svc p{color:var(--muted);font-size:.98rem;flex:1}
+.svc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 16px;margin-top:6px;padding-top:14px;border-top:1px dashed var(--line)}
+.svc .meta{font-weight:600;font-size:.95rem;font-variant-numeric:tabular-nums}
+.svc .link{color:var(--blue);font-weight:500;font-size:.95rem;text-decoration:none;border-bottom:1.5px solid currentColor}
+.svc .link:hover{color:var(--ink)}
 
 /* approach */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
@@ -130,7 +134,7 @@ footer p{max-width:42em}
   .portrait{max-width:380px}
   .tag{left:8px}
   .services,.steps{grid-template-columns:1fr}
-  .svc,.svc:not(:nth-child(3n)),.svc:not(:nth-child(3n+1)){border-right:0;padding:28px 0}
+  .svc,.svc:nth-child(odd),.svc:nth-child(even){border-right:0;padding:28px 0}
   .head{gap:16px;margin-bottom:36px}
   section{padding:64px 0}
   .book{padding:48px 28px;border-radius:24px}
@@ -188,17 +192,35 @@ footer p{max-width:42em}
       <div class="head">
         <div>
           <p class="kicker" data-i18n="s_kicker">Services</p>
-          <h2 style="margin-top:14px" data-i18n-html="s_h2">Care for skin, body and <em>long-term health.</em></h2>
+          <h2 style="margin-top:14px" data-i18n-html="s_h2">Skin treatments, <em>done with medical care.</em></h2>
         </div>
-        <p data-i18n="s_intro">Choose a service to see availability and book. Not sure where to start? Book a consultation and we will build the plan together.</p>
+        <p data-i18n="s_intro">Pick a treatment to see times and book online. Not sure which one fits? Ask us before you book.</p>
       </div>
       <div class="services">
-        <article class="svc"><span class="n">i.</span><h3 data-i18n="svc1t">Consultation</h3><p data-i18n="svc1d">A one-to-one visit to review your history, your goals and what is realistic. The starting point for every plan.</p></article>
-        <article class="svc"><span class="n">ii.</span><h3 data-i18n="svc2t">Facial aesthetics</h3><p data-i18n="svc2d">Refined, natural-looking treatments that soften, lift and restore, planned around your anatomy.</p></article>
-        <article class="svc"><span class="n">iii.</span><h3 data-i18n="svc3t">Skin health &amp; rejuvenation</h3><p data-i18n="svc3d">Treatments that improve tone, texture and clarity, with a home routine that keeps the results.</p></article>
-        <article class="svc"><span class="n">iv.</span><h3 data-i18n="svc4t">Body contouring</h3><p data-i18n="svc4d">Targeted options for shape and firmness, matched to your body and your timeline.</p></article>
-        <article class="svc"><span class="n">v.</span><h3 data-i18n="svc5t">Wellness &amp; vitality</h3><p data-i18n="svc5d">Medically guided support for energy, recovery and everyday performance.</p></article>
-        <article class="svc"><span class="n">vi.</span><h3 data-i18n="svc6t">Follow-up &amp; maintenance</h3><p data-i18n="svc6d">Scheduled check-ins to review progress, adjust the plan and keep results consistent.</p></article>
+        <article class="svc">
+          <span class="n">i.</span>
+          <h3>Rejuvenating Deep Facial Cleansing</h3>
+          <p data-i18n="svc1d">A revitalizing facial that deeply purifies and rejuvenates your skin.</p>
+          <div class="svc-foot"><span class="meta" data-i18n="svc1m">US$ 200 · 1 hr 30 min</span><a class="link" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-i18n="svc_book">Book</a></div>
+        </article>
+        <article class="svc">
+          <span class="n">ii.</span>
+          <h3>BioAesthetics Signature Deep Facial</h3>
+          <p data-i18n="svc2d">A luxurious facial to rejuvenate and restore your skin, including gentle extractions and JetClear cleansing.</p>
+          <div class="svc-foot"><span class="meta" data-i18n="svc2m">US$ 185 · 1 hr</span><a class="link" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-i18n="svc_book">Book</a></div>
+        </article>
+        <article class="svc">
+          <span class="n">iii.</span>
+          <h3>Cosmetic Skin Tag Removal</h3>
+          <p data-i18n="svc3d">A quick, minimally invasive procedure that safely removes small benign skin growths with precision techniques, for smoother skin.</p>
+          <div class="svc-foot"><span class="meta" data-i18n="svc3m">Skin evaluation needed · 45 min</span><a class="link" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-i18n="svc_book">Book</a></div>
+        </article>
+        <article class="svc">
+          <span class="n">iv.</span>
+          <h3>Chemical Peel (AHA/BHA)</h3>
+          <p data-i18n="svc4d">Performed by a medical professional with AHA and BHA exfoliating formulas to treat uneven skin texture and dullness.</p>
+          <div class="svc-foot"><span class="meta" data-i18n="svc4m">US$ 200 · 1 hr</span><a class="link" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-i18n="svc_book">Book</a></div>
+        </article>
       </div>
     </div>
   </section>
@@ -279,14 +301,13 @@ f2t:"Planos feitos para você",f2d:"Sem pacotes iguais para todos",
 f3t:"Agende online",f3d:"Escolha o serviço e o horário em minutos",
 alt_doc:"Seu médico na BioAesthetics Wellness, sorrindo, com um estetoscópio no pescoço",
 tag_t:"Atendido por um médico",tag_d:"Cada plano, cada visita",
-s_kicker:"Serviços",s_h2:"Cuidado para pele, corpo e <em>saúde a longo prazo.</em>",
-s_intro:"Escolha um serviço para ver a disponibilidade e agendar. Não sabe por onde começar? Marque uma consulta e montamos o plano juntos.",
-svc1t:"Consulta",svc1d:"Uma visita individual para revisar seu histórico, seus objetivos e o que é realista. O ponto de partida de todo plano.",
-svc2t:"Estética facial",svc2d:"Tratamentos refinados e naturais que suavizam, levantam e restauram, planejados de acordo com a sua anatomia.",
-svc3t:"Saúde e rejuvenescimento da pele",svc3d:"Tratamentos que melhoram tom, textura e luminosidade, com uma rotina em casa que mantém os resultados.",
-svc4t:"Contorno corporal",svc4d:"Opções direcionadas para forma e firmeza, de acordo com o seu corpo e o seu prazo.",
-svc5t:"Bem-estar e vitalidade",svc5d:"Apoio com orientação médica para energia, recuperação e desempenho no dia a dia.",
-svc6t:"Acompanhamento e manutenção",svc6d:"Retornos agendados para avaliar o progresso, ajustar o plano e manter os resultados.",
+s_kicker:"Serviços",s_h2:"Tratamentos de pele, <em>com cuidado médico.</em>",
+s_intro:"Escolha um tratamento para ver os horários e agendar online. Não sabe qual combina com você? Fale com a gente antes de agendar.",
+svc_book:"Agendar",
+svc1d:"Uma limpeza facial revitalizante que purifica profundamente e rejuvenesce a pele.",svc1m:"US$ 200 · 1 h 30 min",
+svc2d:"Um facial de luxo para rejuvenescer e restaurar a pele, com extrações suaves, limpeza JetClear e mais.",svc2m:"US$ 185 · 1 h",
+svc3d:"Um procedimento rápido e minimamente invasivo que remove com segurança pequenos crescimentos benignos da pele, com técnicas de precisão, para uma pele mais lisa.",svc3m:"Requer avaliação da pele · 45 min",
+svc4d:"Realizado por um profissional médico, com fórmulas esfoliantes de AHA e BHA para tratar a textura irregular e a falta de luminosidade da pele.",svc4m:"US$ 200 · 1 h",
 a_kicker:"Abordagem",a_h2:"Primeiro a biologia. <em>A estética vem depois.</em>",
 a_intro:"O nome diz tudo: tratamos a pessoa e depois a superfície. Três etapas deixam cada visita clara e sem pressa.",
 st1t:"Avaliar",st1d:"Ouvimos você, revisamos seu histórico de saúde e examinamos o que importa para os seus objetivos.",
@@ -313,14 +334,13 @@ f2t:"Planes hechos para ti",f2d:"Sin paquetes iguales para todos",
 f3t:"Reserva en línea",f3d:"Elige el servicio y la hora en minutos",
 alt_doc:"Su médico en BioAesthetics Wellness, sonriendo, con un estetoscopio al cuello",
 tag_t:"Atendido por un médico",tag_d:"Cada plan, cada visita",
-s_kicker:"Servicios",s_h2:"Cuidado para la piel, el cuerpo y <em>la salud a largo plazo.</em>",
-s_intro:"Elige un servicio para ver la disponibilidad y reservar. ¿No sabes por dónde empezar? Reserva una consulta y armamos el plan juntos.",
-svc1t:"Consulta",svc1d:"Una visita individual para revisar tu historial, tus objetivos y lo que es realista. El punto de partida de todo plan.",
-svc2t:"Estética facial",svc2d:"Tratamientos refinados y naturales que suavizan, elevan y restauran, planificados según tu anatomía.",
-svc3t:"Salud y rejuvenecimiento de la piel",svc3d:"Tratamientos que mejoran el tono, la textura y la luminosidad, con una rutina en casa que mantiene los resultados.",
-svc4t:"Contorno corporal",svc4d:"Opciones específicas para la forma y la firmeza, ajustadas a tu cuerpo y a tus plazos.",
-svc5t:"Bienestar y vitalidad",svc5d:"Apoyo con guía médica para la energía, la recuperación y el rendimiento diario.",
-svc6t:"Seguimiento y mantenimiento",svc6d:"Controles programados para revisar el progreso, ajustar el plan y mantener los resultados.",
+s_kicker:"Servicios",s_h2:"Tratamientos para la piel, <em>con cuidado médico.</em>",
+s_intro:"Elige un tratamiento para ver los horarios y reservar en línea. ¿No sabes cuál te conviene? Consúltanos antes de reservar.",
+svc_book:"Reservar",
+svc1d:"Una limpieza facial revitalizante que purifica en profundidad y rejuvenece la piel.",svc1m:"US$ 200 · 1 h 30 min",
+svc2d:"Un facial de lujo para rejuvenecer y restaurar la piel, con extracciones suaves, limpieza JetClear y más.",svc2m:"US$ 185 · 1 h",
+svc3d:"Un procedimiento rápido y mínimamente invasivo que elimina con seguridad pequeños crecimientos benignos de la piel, con técnicas de precisión, para una piel más lisa.",svc3m:"Requiere evaluación de la piel · 45 min",
+svc4d:"Realizado por un profesional médico, con fórmulas exfoliantes de AHA y BHA para tratar la textura irregular y la falta de luminosidad de la piel.",svc4m:"US$ 200 · 1 h",
 a_kicker:"Enfoque",a_h2:"Primero la biología. <em>La estética viene después.</em>",
 a_intro:"El nombre lo dice: tratamos a la persona y luego la superficie. Tres pasos hacen que cada visita sea clara y sin prisas.",
 st1t:"Evaluar",st1d:"Te escuchamos, revisamos tu historial de salud y examinamos lo que importa para tus objetivos.",
