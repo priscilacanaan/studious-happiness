@@ -299,3 +299,4 @@ footer .logo{justify-content:center;margin-bottom:20px}
 .scroll{left:auto;right:40px;transform:none}
 @media(max-width:899px){.scroll{display:none}}
 .scroll{display:none}
+.feature .pic .ph img{object-position:50% 18%}
