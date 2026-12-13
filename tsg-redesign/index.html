@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutoring Solutions Group · SAT, ACT & K-12 Tutoring in New Jersey</title>
+  <meta name="description" content="Personal SAT, ACT and K-12 tutoring in Englewood Cliffs, NJ. Custom plans that turn gaps into points, and test day into your victory lap." />
+  <meta property="og:title" content="Tutoring Solutions Group · Make test day your victory lap" />
+  <meta property="og:description" content="Custom SAT, ACT and K-12 tutoring in New Jersey." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0f2c" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #0a0f2c;
+      --ink-2: #161d45;
+      --paper: #fff7ec;
+      --sun: #ffd23f;
+      --hot: #ff3d7f;
+      --electric: #3d5afe;
+      --mint: #19d39a;
+      --white: #ffffff;
+      --radius: 24px;
+      --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+      --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; line-height: 1.02; }
+    a { color: inherit; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: min(1180px, 92vw); margin-inline: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------- NAV ---------- */
+    .nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      padding: 18px 0;
+      transition: background .3s, padding .3s, box-shadow .3s;
+    }
+    .nav.scrolled {
+      background: rgba(10, 15, 44, .92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 10px 0;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+    .logo-mark {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: var(--sun); color: var(--ink);
+      display: grid; place-items: center;
+      font-family: var(--display); font-weight: 900; font-size: 1.05rem;
+      transform: rotate(-6deg);
+      transition: transform .3s;
+    }
+    .logo:hover .logo-mark { transform: rotate(6deg) scale(1.06); }
+    .logo strong { display: block; font-family: var(--display); font-weight: 800; font-size: 1.05rem; line-height: 1.1; }
+    .logo small { display: block; font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+    .links { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .links a { color: #fff; text-decoration: none; font-weight: 600; font-size: .95rem; opacity: .85; transition: color .2s, opacity .2s; }
+    .links a:hover { opacity: 1; color: var(--sun); }
+    .nav-call {
+      background: var(--sun); color: var(--ink) !important; opacity: 1 !important;
+      padding: 10px 18px; border-radius: 999px; font-weight: 800 !important;
+      border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--hot);
+    }
+    .nav-call:hover { color: var(--ink) !important; transform: translate(-1px, -1px); }
+    .menu-btn {
+      display: none; background: none; border: 2px solid #fff; color: #fff;
+      border-radius: 12px; padding: 8px 12px; cursor: pointer; font-weight: 700;
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 17px 28px; border-radius: 999px;
+      font-weight: 800; font-size: 1rem; text-decoration: none;
+      border: 3px solid var(--ink);
+      transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+      cursor: pointer; will-change: transform;
+    }
+    .btn-sun { background: var(--sun); color: var(--ink); box-shadow: 6px 6px 0 var(--hot); }
+    .btn-sun:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--hot); }
+    .btn-sun:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--hot); }
+    .btn-ghost { background: transparent; color: #fff; border-color: #fff; }
+    .btn-ghost:hover { background: #fff; color: var(--ink); }
+    .btn-ink { background: var(--ink); color: #fff; box-shadow: 6px 6px 0 var(--sun); }
+    .btn-ink:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--sun); }
+    .arrow { display: inline-block; transition: transform .25s; }
+    .btn:hover .arrow { transform: translateX(5px); }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative; min-height: 100vh;
+      background: var(--ink); color: #fff;
+      padding: 150px 0 150px; display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: -25%;
+      background:
+        radial-gradient(40% 40% at 12% 18%, rgba(255, 61, 127, .5), transparent 62%),
+        radial-gradient(45% 45% at 88% 82%, rgba(61, 90, 254, .55), transparent 62%),
+        radial-gradient(30% 30% at 62% 8%, rgba(255, 210, 63, .25), transparent 70%);
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; opacity: .08; pointer-events: none;
+      background-image: radial-gradient(#fff 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    @keyframes drift { to { transform: translate3d(3%, -2%, 0) scale(1.06); } }
+    .hero-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border: 2px solid rgba(255, 255, 255, .25); border-radius: 999px;
+      font-weight: 700; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--mint);
+      animation: ping 1.8s infinite;
+    }
+    @keyframes ping {
+      0% { box-shadow: 0 0 0 0 rgba(25, 211, 154, .7); }
+      100% { box-shadow: 0 0 0 14px rgba(25, 211, 154, 0); }
+    }
+    .hero h1 {
+      font-size: clamp(3.3rem, 8.2vw, 7.4rem);
+      font-weight: 900; margin: 24px 0 24px; line-height: .92;
+    }
+    .hl {
+      background: linear-gradient(90deg, var(--sun) 0%, var(--hot) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      white-space: nowrap;
+    }
+    .lead { font-size: clamp(1.05rem, 1.5vw, 1.24rem); max-width: 34em; opacity: .86; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px; }
+    .perks {
+      display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 36px;
+      font-weight: 600; font-size: .94rem; opacity: .92; list-style: none;
+    }
+    .perks li::before { content: "✓ "; color: var(--mint); font-weight: 900; }
+
+    /* bubble sheet */
+    .sheet-wrap { position: relative; animation: float 6s ease-in-out infinite; max-width: 480px; margin-inline: auto; }
+    @keyframes float {
+      0%, 100% { transform: rotate(3deg) translateY(0); }
+      50% { transform: rotate(1deg) translateY(-14px); }
+    }
+    .sheet {
+      background: #fff; color: var(--ink);
+      border-radius: 28px; padding: 30px;
+      border: 3px solid var(--ink);
+      box-shadow: 16px 16px 0 var(--sun), 0 40px 80px rgba(0, 0, 0, .45);
+    }
+    .sheet-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      font-weight: 800; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+      color: #5a6087; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px dashed #d6d9ea;
+    }
+    .sheet-head b { color: var(--electric); }
+    .sheet-grid {
+      display: grid; grid-template-columns: 30px repeat(5, 1fr);
+      gap: 10px; align-items: center;
+    }
+    .qn { font-weight: 800; font-size: .72rem; color: #8a8fb0; text-align: center; }
+    .bub {
+      aspect-ratio: 1; border-radius: 50%;
+      border: 2px solid var(--electric); color: var(--electric);
+      display: grid; place-items: center;
+      font-size: .62rem; font-weight: 800;
+      transition: background .25s, color .25s, transform .25s, border-color .25s;
+    }
+    .bub.on { background: var(--electric); color: #fff; transform: scale(1.1); }
+    .bub.on.hot { background: var(--hot); border-color: var(--hot); }
+    .win {
+      position: absolute; right: -20px; bottom: -26px;
+      background: var(--mint); color: var(--ink);
+      font-family: var(--display); font-weight: 900; font-size: 1.5rem;
+      padding: 12px 22px; border-radius: 18px; border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      transform: rotate(-8deg) scale(0);
+      transition: transform .55s cubic-bezier(.3, 1.7, .5, 1);
+    }
+    .win.show { transform: rotate(-8deg) scale(1); }
+
+    /* ticker */
+    .ticker {
+      position: relative; z-index: 2;
+      background: var(--hot); color: var(--ink);
+      border-block: 3px solid var(--ink);
+      transform: rotate(-1.6deg); margin: 0 -6%;
+    }
+    .ticker-wrap { overflow: hidden; margin-top: -40px; position: relative; z-index: 2; padding-block: 20px; }
+    .ticker-track { display: flex; width: max-content; animation: tick 30s linear infinite; }
+    .ticker-group { display: flex; flex-shrink: 0; }
+    .ticker span {
+      font-family: var(--display); font-weight: 900; font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+      padding: 16px 0; white-space: nowrap; text-transform: uppercase;
+      padding-right: 48px; padding-left: 48px;
+    }
+    .ticker span::after { content: "✦"; margin-left: 96px; color: var(--ink); }
+    @keyframes tick { to { transform: translateX(-50%); } }
+
+    /* ---------- SECTIONS ---------- */
+    section { padding: 130px 0; position: relative; }
+    .kicker {
+      font-weight: 800; text-transform: uppercase; letter-spacing: .16em;
+      font-size: .8rem; color: var(--hot);
+    }
+    .h2 { font-size: clamp(2.6rem, 5.6vw, 4.8rem); font-weight: 900; margin: 14px 0 18px; line-height: .98; }
+    .sub { font-size: 1.1rem; max-width: 36em; opacity: .8; }
+
+    /* programs */
+    .cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 60px;
+    }
+    .card {
+      --c: var(--hot); --tc: #fff;
+      position: relative; overflow: hidden;
+      background: #fff; border: 3px solid var(--ink); border-radius: var(--radius);
+      padding: 36px; box-shadow: 10px 10px 0 var(--ink);
+      transition: transform .25s ease, box-shadow .25s ease;
+      transform-style: preserve-3d; will-change: transform;
+      display: flex; flex-direction: column;
+    }
+    .card:hover { box-shadow: 16px 16px 0 var(--ink); }
+    .card::after {
+      content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+      background: var(--c); opacity: .18; right: -80px; top: -80px; pointer-events: none;
+    }
+    .card.act { --c: var(--electric); --tc: #fff; }
+    .card.k12 { --c: var(--mint); --tc: var(--ink); }
+    .tag {
+      align-self: flex-start;
+      background: var(--c); color: var(--tc);
+      padding: 7px 14px; border-radius: 999px; border: 2px solid var(--ink);
+      font-weight: 800; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .card h3 { font-size: clamp(2.4rem, 3.6vw, 3rem); font-weight: 900; margin: 20px 0 10px; }
+    .card > p { opacity: .8; }
+    .card ul { list-style: none; margin: 22px 0 30px; display: grid; gap: 12px; flex: 1; }
+    .card li { padding-left: 28px; position: relative; font-weight: 500; }
+    .card li::before {
+      content: ""; position: absolute; left: 0; top: .55em;
+      width: 12px; height: 12px; border-radius: 3px; background: var(--c); border: 2px solid var(--ink);
+      transform: rotate(45deg);
+    }
+    .more {
+      font-weight: 800; text-decoration: none; align-self: flex-start;
+      border-bottom: 3px solid var(--c); padding-bottom: 2px;
+    }
+    .more:hover { color: var(--c); }
+
+    /* process */
+    .process { background: #fff; border-block: 3px solid var(--ink); }
+    .steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 64px; }
+    .track-line {
+      position: absolute; top: 43px; left: 9%; right: 9%; height: 8px;
+      background: rgba(10, 15, 44, .08); border-radius: 8px; overflow: hidden;
+    }
+    .track-line i {
+      display: block; height: 100%; width: 100%;
+      background: linear-gradient(90deg, var(--hot), var(--sun), var(--electric));
+      transform-origin: left center; transform: scaleX(var(--p, 0));
+    }
+    .step { position: relative; }
+    .num {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: var(--ink); color: var(--sun);
+      display: grid; place-items: center;
+      font-family: var(--display); font-weight: 900; font-size: 1.9rem;
+      border: 4px solid #fff; box-shadow: 0 0 0 3px var(--ink);
+    }
+    .step h3 { font-size: 2.1rem; font-weight: 900; margin: 26px 0 10px; }
+    .step p { opacity: .8; max-width: 22em; }
+
+    /* why / stats */
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .tile {
+      background: var(--ink); color: #fff; border-radius: var(--radius);
+      padding: 30px 26px; border: 3px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--sun);
+      transition: transform .25s;
+    }
+    .tile:nth-child(2) { box-shadow: 8px 8px 0 var(--hot); }
+    .tile:nth-child(3) { box-shadow: 8px 8px 0 var(--mint); }
+    .tile:nth-child(4) { box-shadow: 8px 8px 0 var(--electric); }
+    .tile:hover { transform: translateY(-6px) rotate(-1deg); }
+    .big {
+      font-family: var(--display); font-weight: 900; font-size: clamp(3rem, 6vw, 4.6rem);
+      line-height: 1; color: var(--sun);
+    }
+    .tile:nth-child(2) .big { color: var(--hot); }
+    .tile:nth-child(3) .big { color: var(--mint); }
+    .tile:nth-child(4) .big { color: #8ea2ff; }
+    .tile p { margin-top: 12px; opacity: .85; font-weight: 500; font-size: .98rem; }
+    .why-points { display: grid; gap: 22px; margin-top: 34px; }
+    .why-points div { display: grid; grid-template-columns: 52px 1fr; gap: 18px; align-items: start; }
+    .ico {
+      width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+      background: var(--sun); border: 3px solid var(--ink); font-size: 1.4rem;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .why-points h4 { font-family: var(--display); font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
+    .why-points p { opacity: .78; }
+
+    .founder {
+      margin-top: 40px; display: flex; gap: 20px; align-items: center;
+      background: #fff; border: 3px solid var(--ink); border-radius: var(--radius); padding: 22px 24px;
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+    .avatar {
+      flex: 0 0 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--hot), var(--electric));
+      color: #fff; display: grid; place-items: center;
+      font-family: var(--display); font-weight: 900; font-size: 1.4rem;
+      border: 3px solid var(--ink);
+    }
+    .founder strong { display: block; font-family: var(--display); font-size: 1.15rem; }
+    .founder span { font-size: .92rem; opacity: .75; }
+
+    /* testimonials */
+    .stories { background: var(--ink); color: #fff; }
+    .stories .kicker { color: var(--sun); }
+    .stories .sub { opacity: .75; }
+    .reel {
+      display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 20px 4px 36px; margin: 0 -4px; scrollbar-width: thin; scrollbar-color: var(--sun) transparent;
+    }
+    .quote {
+      flex: 0 0 min(440px, 84vw); scroll-snap-align: start;
+      background: #fff; color: var(--ink);
+      border: 3px solid #fff; border-radius: var(--radius); padding: 34px;
+      box-shadow: 10px 10px 0 var(--sun);
+      display: flex; flex-direction: column; gap: 20px;
+    }
+    .quote:nth-child(3n+2) { box-shadow: 10px 10px 0 var(--hot); }
+    .quote:nth-child(3n) { box-shadow: 10px 10px 0 var(--mint); }
+    .qmark { font-family: var(--display); font-size: 5rem; line-height: .6; color: var(--hot); font-weight: 900; }
+    .quote p { font-size: 1.06rem; font-weight: 500; }
+    .quote footer { font-weight: 800; font-size: .92rem; }
+    .quote footer span { font-weight: 500; opacity: .65; }
+    .featured {
+      margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center;
+      font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; opacity: .7;
+    }
+    .featured b { font-family: var(--display); font-size: 1.2rem; letter-spacing: 0; text-transform: none; color: #fff; opacity: 1; }
+
+    /* big CTA */
+    .band {
+      background: var(--electric); color: #fff; overflow: hidden; text-align: center;
+      padding: 130px 0;
+    }
+    .band::before, .band::after {
+      content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .08); pointer-events: none;
+    }
+    .band::before { width: 520px; height: 520px; left: -160px; top: -200px; }
+    .band::after { width: 380px; height: 380px; right: -120px; bottom: -160px; background: rgba(255, 210, 63, .18); }
+    .band h2 { font-size: clamp(2.8rem, 7vw, 6.2rem); font-weight: 900; line-height: .95; position: relative; }
+    .band h2 em { font-style: normal; color: var(--sun); }
+    .band p { font-size: 1.15rem; opacity: .9; margin: 22px auto 0; max-width: 32em; position: relative; }
+    .band .cta-row { justify-content: center; position: relative; }
+
+    /* visit */
+    .visit { background: var(--paper); }
+    .visit-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; margin-top: 56px; align-items: stretch; }
+    .info {
+      background: #fff; border: 3px solid var(--ink); border-radius: var(--radius);
+      padding: 40px; box-shadow: 10px 10px 0 var(--ink); display: grid; gap: 28px;
+    }
+    .info h4 { font-family: var(--display); font-size: 1.05rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: var(--hot); margin-bottom: 6px; }
+    .info p, .info a { font-size: 1.25rem; font-weight: 600; text-decoration: none; }
+    .info a:hover { color: var(--electric); text-decoration: underline; }
+    .info small { display: block; opacity: .7; font-weight: 500; font-size: .95rem; margin-top: 4px; }
+    .map-card {
+      background: var(--sun); border: 3px solid var(--ink); border-radius: var(--radius);
+      padding: 40px; box-shadow: 10px 10px 0 var(--hot);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 30px;
+    }
+    .map-card h3 { font-size: 2.8rem; font-weight: 900; }
+    .map-card p { font-weight: 600; font-size: 1.05rem; }
+
+    /* footer */
+    footer.site { background: var(--ink); color: #fff; padding: 56px 0 40px; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; align-items: center; }
+    .foot nav ul { display: flex; flex-wrap: wrap; gap: 22px; list-style: none; }
+    .foot nav a { text-decoration: none; font-weight: 600; opacity: .8; }
+    .foot nav a:hover { opacity: 1; color: var(--sun); }
+    .legal { margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .15); font-size: .8rem; opacity: .6; line-height: 1.6; }
+
+    /* confetti */
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; }
+
+    /* reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal.d1 { transition-delay: .1s; }
+    .reveal.d2 { transition-delay: .2s; }
+    .reveal.d3 { transition-delay: .3s; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1020px) {
+      .hero-grid, .why-grid, .visit-grid { grid-template-columns: 1fr; }
+      .sheet-wrap { max-width: 420px; margin-top: 30px; }
+      .cards { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; gap: 50px; }
+      .track-line { display: none; }
+      .links { display: none; }
+      .menu-btn { display: inline-block; }
+      .nav.open .links {
+        display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--ink); padding: 24px 6vw 30px; gap: 20px;
+      }
+    }
+    @media (max-width: 600px) {
+      section { padding: 90px 0; }
+      .hero { padding-top: 130px; }
+      .tiles { grid-template-columns: 1fr; }
+      .info, .map-card { padding: 28px; }
+      .win { right: 0; }
+      .hl { white-space: normal; }
+    }
+
+    /* ---------- REDUCED MOTION ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Tutoring Solutions Group home">
+        <span class="logo-mark">TSG</span>
+        <span>
+          <strong>Tutoring Solutions Group</strong>
+          <small>SAT · ACT · K-12</small>
+        </span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+      <ul class="links" id="links">
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#why">Why us</a></li>
+        <li><a href="#stories">Stories</a></li>
+        <li><a href="#visit">Visit</a></li>
+        <li><a class="nav-call" href="tel:+12018160248">Call 201.816.0248</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Now enrolling · Englewood Cliffs, NJ</span>
+        <h1>Make test day your <span class="hl">victory lap.</span></h1>
+        <p class="lead">
+          Personal SAT, ACT and K-12 tutoring built around one student at a time.
+          We find the points hiding in your gaps and turn them into the score you came for.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-sun" href="tel:+12018160248" data-confetti>Call 201.816.0248 <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="mailto:tutoringsolutionsg@gmail.com">Email us</a>
+        </div>
+        <ul class="perks">
+          <li>Customized syllabus</li>
+          <li>Sundays through Fridays</li>
+          <li>Satisfaction guaranteed</li>
+        </ul>
+      </div>
+
+      <div class="sheet-wrap" aria-hidden="true">
+        <div class="sheet">
+          <div class="sheet-head">
+            <span>Practice</span>
+            <b>Answer sheet</b>
+          </div>
+          <div class="sheet-grid" id="sheetGrid"></div>
+        </div>
+        <div class="win" id="win">VICTORY!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <div class="ticker-track">
+      <div class="ticker-group">
+        <span>SAT Prep</span><span>ACT Prep</span><span>K-12 Support</span><span>Custom Syllabus</span><span>Essay Coaching</span><span>Confidence Built In</span>
+      </div>
+      <div class="ticker-group">
+        <span>SAT Prep</span><span>ACT Prep</span><span>K-12 Support</span><span>Custom Syllabus</span><span>Essay Coaching</span><span>Confidence Built In</span>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- PROGRAMS -->
+  <section id="programs">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">Our programs</p>
+        <h2 class="h2">Pick your<br />arena.</h2>
+        <p class="sub">Three paths, one goal: you walk out of the test room knowing you gave it everything.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card sat reveal d1" data-tilt>
+          <span class="tag">SAT</span>
+          <h3>SAT</h3>
+          <p>Customized preparation for the digital SAT, from first diagnostic to test day.</p>
+          <ul>
+            <li>Reading, Writing and Math built around your gaps</li>
+            <li>Data analysis skills for SAT Math, from slope to regression</li>
+            <li>A custom syllabus designed for your student</li>
+          </ul>
+          <a class="more" href="https://tutoringsolutionsgroup.com/sat/">Explore SAT →</a>
+        </article>
+
+        <article class="card act reveal d2" data-tilt>
+          <span class="tag">ACT</span>
+          <h3>ACT</h3>
+          <p>Unparalleled coaching for all four sections, plus the essay.</p>
+          <ul>
+            <li>English, Math, Reading and Science strategies</li>
+            <li>Drills on the Science “two scientists” passages</li>
+            <li>Pacing so no question gets left behind</li>
+          </ul>
+          <a class="more" href="https://tutoringsolutionsgroup.com/act/">Explore ACT →</a>
+        </article>
+
+        <article class="card k12 reveal d3" data-tilt>
+          <span class="tag">K–12</span>
+          <h3>K–12</h3>
+          <p>Homework help and enrichment, with tutors who make patience the norm.</p>
+          <ul>
+            <li>K–5: spelling, grammar, fractions and decimals</li>
+            <li>6–8: paragraph writing and word problems</li>
+            <li>9–12: essays, Algebra 2 to Calculus, and sciences</li>
+            <li>ISEE and SSAT prep</li>
+          </ul>
+          <a class="more" href="https://tutoringsolutionsgroup.com/k12/">Explore K–12 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">The victory path</p>
+        <h2 class="h2">Three moves.<br />One win.</h2>
+        <p class="sub">A clear route from where your student is today to the score they are aiming for.</p>
+      </div>
+
+      <div class="steps" id="steps">
+        <div class="track-line" aria-hidden="true"><i id="trackFill"></i></div>
+
+        <div class="step reveal d1">
+          <div class="num">01</div>
+          <h3>Diagnose</h3>
+          <p>We start with a real conversation and a baseline. Every point you can win starts with knowing where you are.</p>
+        </div>
+        <div class="step reveal d2">
+          <div class="num">02</div>
+          <h3>Build</h3>
+          <p>A customized syllabus fills in the missing gaps, with practice aimed at the exact skills your student needs.</p>
+        </div>
+        <div class="step reveal d3">
+          <div class="num">03</div>
+          <h3>Win</h3>
+          <p>Timed practice, strategy and calm confidence. You walk in ready, and you walk out feeling like a champion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap why-grid">
+      <div class="reveal">
+        <p class="kicker">Why families choose us</p>
+        <h2 class="h2">Built around<br />one student.</h2>
+        <p class="sub">Group classes and individual tutoring, with the attention a single student deserves.</p>
+
+        <div class="why-points">
+          <div>
+            <span class="ico">🎯</span>
+            <div>
+              <h4>Individualized attention</h4>
+              <p>A tailored approach and a specialized curriculum for each student we work with.</p>
+            </div>
+          </div>
+          <div>
+            <span class="ico">🛡️</span>
+            <div>
+              <h4>Satisfaction guaranteed</h4>
+              <p>We guarantee the satisfaction of every family we assist.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="founder">
+          <div class="avatar" aria-hidden="true">SW</div>
+          <div>
+            <strong>Sarah Weltman-Yehuda</strong>
+            <span>Founder &amp; President · test prep across the SAT, ACT, GRE, GMAT, LSAT and MCAT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tiles reveal d2">
+        <div class="tile">
+          <div class="big">100+</div>
+          <p>points improvement per SAT section, according to TSG students.</p>
+        </div>
+        <div class="tile">
+          <div class="big">4+</div>
+          <p>points improvement on the ACT, according to TSG students.</p>
+        </div>
+        <div class="tile">
+          <div class="big">K–12</div>
+          <p>grade levels supported, from homework help to enrichment.</p>
+        </div>
+        <div class="tile">
+          <div class="big">Sun–Fri</div>
+          <p>tutoring available, so your schedule can fit ours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORIES -->
+  <section class="stories" id="stories">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">Victory stories</p>
+        <h2 class="h2">Families who<br />felt the win.</h2>
+        <p class="sub">In their own words.</p>
+      </div>
+
+      <div class="reel reveal d1" id="reel" tabindex="0" aria-label="Testimonials, scroll horizontally">
+        <figure class="quote">
+          <div class="qmark" aria-hidden="true">“</div>
+          <p>I want to thank you for all your help getting my SAT scores high and working on my essays! It all paid off! I got into Princeton!!!</p>
+          <footer>TSG Student</footer>
+        </figure>
+        <figure class="quote">
+          <div class="qmark" aria-hidden="true">“</div>
+          <p>Much thanks to Sarah and her team on the instruction, guidance and motivation that they provided to my two older sons in preparation for their SATs. I credit her customized approach and focused manner for their success in surpassing their goal scores.</p>
+          <footer>Chavie <span>· Teaneck</span></footer>
+        </figure>
+        <figure class="quote">
+          <div class="qmark" aria-hidden="true">“</div>
+          <p>Sarah guided her with SAT work and then made the wise recommendation for her to take a try at the ACT. What a smart move! Sarah motivated her to reach beyond her comfort zone and our daughter achieved great success.</p>
+          <footer>Batya <span>· Teaneck</span></footer>
+        </figure>
+        <figure class="quote">
+          <div class="qmark" aria-hidden="true">“</div>
+          <p>My son studied with her for both the SATs and the SAT Subject Math test. He took each of those tests only once because Sarah prepared him so well he didn’t have to take it twice.</p>
+          <footer>New Jersey Family</footer>
+        </figure>
+        <figure class="quote">
+          <div class="qmark" aria-hidden="true">“</div>
+          <p>Sarah and her group were patient, upbeat and thorough throughout the entire college testing and application process. I would highly recommend the Tutoring Solutions Group.</p>
+          <footer>Miriam</footer>
+        </figure>
+      </div>
+
+      <div class="featured reveal">
+        <span>As featured in</span>
+        <b>Bergen Mama</b>
+        <b>Jewish Standard</b>
+        <b>Gilt City</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND CTA -->
+  <section class="band">
+    <div class="wrap reveal">
+      <h2>Your next score<br />starts with <em>one call.</em></h2>
+      <p>Tell us where your student is headed. We will map the route to test day together.</p>
+      <div class="cta-row">
+        <a class="btn btn-ink" href="tel:+12018160248" data-confetti>Call 201.816.0248 <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="mailto:tutoringsolutionsg@gmail.com" data-confetti>Email us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="kicker">Come learn with us</p>
+        <h2 class="h2">Find your<br />learning center.</h2>
+        <p class="sub">Our tutoring is available Sundays through Fridays.</p>
+      </div>
+
+      <div class="visit-grid">
+        <div class="info reveal d1">
+          <div>
+            <h4>Call</h4>
+            <a href="tel:+12018160248">201.816.0248</a>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:tutoringsolutionsg@gmail.com">tutoringsolutionsg@gmail.com</a>
+          </div>
+          <div>
+            <h4>Learning center</h4>
+            <p>Tutoring Solutions Group<br />661 East Palisade Avenue, Suite A8<br />Englewood Cliffs, NJ 07632</p>
+          </div>
+          <div>
+            <h4>Hours</h4>
+            <p>Sundays through Fridays<small>Call ahead to book your first meeting.</small></p>
+          </div>
+        </div>
+
+        <div class="map-card reveal d2">
+          <h3>Let’s go get that win.</h3>
+          <p>Stop by, or start with a call. Your first meeting is where the plan begins.</p>
+          <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&amp;query=661+East+Palisade+Avenue+Suite+A8+Englewood+Cliffs+NJ+07632" target="_blank" rel="noopener">Get directions <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot">
+        <a class="logo" href="#top">
+          <span class="logo-mark">TSG</span>
+          <span><strong>Tutoring Solutions Group</strong><small>SAT · ACT · K-12</small></span>
+        </a>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#process">How it works</a></li>
+            <li><a href="#why">Why us</a></li>
+            <li><a href="#stories">Stories</a></li>
+            <li><a href="#visit">Visit</a></li>
+            <li><a href="https://tutoringsolutionsgroup.com/blog/">TSG Blog</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="legal">
+        Copyright 2026, Tutoring Solutions Group. SAT is a registered trademark of the College Board, which was not involved in the production of and does not endorse this product. PSAT/NMSQT is a registered trademark of the College Board and the National Merit Scholarship Corporation. ACT is a registered trademark of ACT, Inc.
+      </p>
+    </div>
+  </footer>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script>
+    (() => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- NAV ---------- */
+      const nav = document.getElementById('nav');
+      const menuBtn = document.getElementById('menuBtn');
+      const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      menuBtn.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      document.querySelectorAll('#links a').forEach(a => a.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }));
+
+      /* ---------- REVEAL ON SCROLL ---------- */
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      /* ---------- PROCESS PROGRESS LINE ---------- */
+      const steps = document.getElementById('steps');
+      const fill = document.getElementById('trackFill');
+      const updateTrack = () => {
+        const r = steps.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.3)));
+        fill.parentElement.style.setProperty('--p', p.toFixed(3));
+        fill.style.transform = `scaleX(${p.toFixed(3)})`;
+      };
+      window.addEventListener('scroll', updateTrack, { passive: true });
+      window.addEventListener('resize', updateTrack);
+      updateTrack();
+
+      /* ---------- BUBBLE SHEET ANIMATION ---------- */
+      const sheet = document.getElementById('sheetGrid');
+      const win = document.getElementById('win');
+      const ROWS = 10;
+      const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+      const rows = [];
+      for (let r = 1; r <= ROWS; r++) {
+        const q = document.createElement('div');
+        q.className = 'qn';
+        q.textContent = r;
+        sheet.appendChild(q);
+        const bubbles = LETTERS.map(letter => {
+          const b = document.createElement('div');
+          b.className = 'bub';
+          b.textContent = letter;
+          sheet.appendChild(b);
+          return b;
+        });
+        rows.push(bubbles);
+      }
+
+      const resetSheet = () => {
+        rows.forEach(row => row.forEach(b => b.classList.remove('on', 'hot')));
+        win.classList.remove('show');
+      };
+
+      const runSheet = () => {
+        resetSheet();
+        if (reduce) {
+          rows.forEach(row => row[2].classList.add('on'));
+          win.classList.add('show');
+          return;
+        }
+        let r = 0;
+        const fillNext = () => {
+          if (r >= ROWS) {
+            win.classList.add('show');
+            const rect = win.getBoundingClientRect();
+            burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 140);
+            setTimeout(runSheet, 3800);
+            return;
+          }
+          const pick = Math.floor(Math.random() * LETTERS.length);
+          const bubble = rows[r][pick];
+          bubble.classList.add('on');
+          if (r >= ROWS - 3) bubble.classList.add('hot');
+          r++;
+          setTimeout(fillNext, 230);
+        };
+        fillNext();
+      };
+      runSheet();
+
+      /* ---------- CONFETTI ---------- */
+      const cv = document.getElementById('confetti');
+      const ctx = cv.getContext('2d');
+      const COLORS = ['#ffd23f', '#ff3d7f', '#3d5afe', '#19d39a', '#ffffff'];
+      let parts = [];
+      let raf = null;
+      const resize = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); };
+      resize();
+      window.addEventListener('resize', resize);
+
+      function burst(x, y, n = 110) {
+        if (reduce) return;
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const s = 4 + Math.random() * 9;
+          parts.push({
+            x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4,
+            w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+            rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+            c: COLORS[(Math.random() * COLORS.length) | 0], life: 1
+          });
+        }
+        if (!raf) raf = requestAnimationFrame(tick);
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        parts.forEach(p => {
+          p.vy += 0.28; p.vx *= 0.985; p.vy *= 0.99;
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.009;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 40);
+        raf = parts.length ? requestAnimationFrame(tick) : null;
+        if (!raf) ctx.clearRect(0, 0, innerWidth, innerHeight);
+      }
+
+      document.querySelectorAll('[data-confetti]').forEach(el => {
+        el.addEventListener('click', e => burst(e.clientX, e.clientY, 90));
+      });
+
+      /* ---------- 3D TILT ON PROGRAM CARDS ---------- */
+      if (!reduce && window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('[data-tilt]').forEach(card => {
+          card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
