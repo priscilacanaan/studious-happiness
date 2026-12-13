@@ -212,3 +212,12 @@
 .faq-item[open] summary::after { content: "−"; }
 .faq-item p { padding: 0 24px 22px; font-weight: 500; opacity: .85; }
 @media (max-width: 1020px) { .nav .lang { display: inline-block; } }
+
+/* Spanish home hero: the headline is longer, so let the text column shrink and wrap
+   instead of pushing the answer sheet past the right edge of the screen. */
+@media (min-width: 1021px) {
+  html[lang="es"] .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  html[lang="es"] .hero-grid > * { min-width: 0; }
+  html[lang="es"] .hero h1 { font-size: clamp(3rem, 6.4vw, 6rem); }
+  html[lang="es"] .hero .hl { white-space: normal; }
+}
