@@ -4,15 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Luxury Yacht Charters in Miami | Platinum Yacht Charters</title>
-<meta name="description" content="Charter a crewed luxury yacht in Miami. Hand-selected fleet from 55 to 150 ft, private chef, mixologist, DJ and massage on board. Get prices and availability.">
 <meta name="claude:search" content="Luxury yacht charter website with a dark navy and gold design. Browse a hand-selected fleet of eight yachts with size filters, see on-board experiences like private chef, mixologist, DJ and massage, read answers in an FAQ and blog guides, and send a booking request that opens WhatsApp. Animated sea and sunset hero. Similar to a premium yacht rental landing page.">
+<meta name="description" content="Charter a crewed luxury yacht in Miami. Hand-selected fleet from 55 to 150 ft, private chef, mixologist, DJ and massage on board. Get prices and availability.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://platinumyachtrentals.com/">
+<link rel="alternate" hreflang="en" href="https://platinumyachtrentals.com/">
+<link rel="alternate" hreflang="es" href="https://platinumyachtrentals.com/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://platinumyachtrentals.com/pt/">
+<link rel="alternate" hreflang="fr" href="https://platinumyachtrentals.com/fr/">
+<link rel="alternate" hreflang="zh-Hans" href="https://platinumyachtrentals.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://platinumyachtrentals.com/">
 <meta name="theme-color" content="#05080f">
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Platinum Yacht Charters">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="Luxury Yacht Charters in Miami | Platinum Yacht Charters">
 <meta property="og:description" content="Charter a crewed luxury yacht in Miami. Hand-selected fleet from 55 to 150 ft, private chef, mixologist, DJ and massage on board. Get prices and availability.">
 <meta property="og:url" content="https://platinumyachtrentals.com/">
@@ -66,8 +76,8 @@
     "@type": "Person",
     "name": "Vladimir Naskovski",
     "jobTitle": "Founder",
-   "image": "https://platinumyachtrentals.com/img/about.webp"
-  },
+    "image": "https://platinumyachtrentals.com/img/about.webp"
+   },
    "knowsAbout": [
     "Yacht charters",
     "Luxury yacht rentals",
@@ -153,7 +163,8 @@
     "@type": "ImageObject",
     "url": "https://platinumyachtrentals.com/img/7.webp"
    },
-   "dateModified": "2026-12-13"
+   "dateModified": "2026-12-13",
+   "inLanguage": "en"
   },
   {
    "@type": "ItemList",
@@ -358,7 +369,8 @@
       "text": "Platinum Yacht Charters was founded by former airline pilot Vladimir Naskovski, a Miami local for 12 years and a curator for top South Florida yacht charter companies. The company has six years of expertise creating curated yachting experiences in Miami."
      }
     }
-   ]
+   ],
+   "inLanguage": "en"
   }
  ]
 }
@@ -399,6 +411,7 @@
       <a href="#about">About</a>
       <a href="#experiences">Experiences</a>
       <a href="#faq">FAQ</a>
+      <details class="lang"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>EN</summary><ul><li><a href="index.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="es/index.html" hreflang="es" lang="es">Español</a></li><li><a href="pt/index.html" hreflang="pt-BR" lang="pt-BR">Português</a></li><li><a href="fr/index.html" hreflang="fr" lang="fr">Français</a></li><li><a href="zh/index.html" hreflang="zh-Hans" lang="zh-CN">中文</a></li></ul></details>
       <a href="#contact" class="btn">Book Now</a>
     </div>
   </div>
@@ -558,6 +571,7 @@
   </div>
 </section>
 
+
 <section class="blogsec" id="blog">
   <div class="wrap">
     <div class="rv" style="margin-bottom:46px"><div class="eyebrow">Journal</div><h2>Miami yacht <em>guides</em></h2><p class="lead">Planning tips, experience ideas and honest advice for your charter.</p></div>
@@ -570,6 +584,7 @@
     <div class="center"><a class="btn" href="blog/index.html">All articles</a></div>
   </div>
 </section>
+
 
 <section class="contact" id="contact">
   <div class="wrap">
@@ -655,7 +670,7 @@ document.getElementById('form').addEventListener('submit',e=>{
   const v=id=>document.getElementById(id).value;
   const x=[...document.querySelectorAll('input[name=x]:checked')].map(i=>i.value).join(', ')||'none';
   const msg=`Hello Platinum Yacht Charters! I'd like prices and availability.%0A`+
-   [`Date: ${v('d')}`,`Name: ${v('n')}`,`Phone: ${v('p')}`,`Email: ${v('e')}`,`Hours: ${v('h')}`,`Experiences: ${x}`,boat?`Yacht: ${boat}`:''].filter(Boolean).map(encodeURIComponent).join('%0A');
+   [`Date: ${v('d')}`,`Name: ${v('n')}`,`Phone: ${v('p')}`,`Email: ${v('e')}`,`Hours: ${v('h')}`,`Experiences: ${x}`,`Website language: English`,boat?`Yacht: ${boat}`:''].filter(Boolean).map(encodeURIComponent).join('%0A');
   open('https://wa.me/19186072264?text='+msg,'_blank');
   document.getElementById('ok').textContent='Thank you! Opening WhatsApp with your request…';
 });

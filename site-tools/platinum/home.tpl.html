@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="{{HTMLLANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{HEAD}}
+</head>
+<body>
+
+<!-- reusable yacht silhouette -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="hull" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset="1" stop-color="#aab4c6"/></linearGradient>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#1c2b46"/><stop offset="1" stop-color="#3b5784"/></linearGradient>
+    <symbol id="yacht" viewBox="0 0 600 200">
+      <path d="M20 118 L560 104 Q585 102 590 112 L560 150 Q548 164 520 164 L110 164 Q60 164 36 140 Z" fill="url(#hull)"/>
+      <path d="M40 122 L580 108" stroke="#d8b878" stroke-width="3" fill="none"/>
+      <path d="M62 138 L548 128" stroke="#7d8aa3" stroke-width="1.5" opacity=".6" fill="none"/>
+      <path d="M118 104 L170 60 Q180 52 196 52 L400 52 Q420 52 432 64 L476 104 Z" fill="#e6eaf1"/>
+      <path d="M180 100 L208 68 L402 68 L430 100 Z" fill="url(#glass)"/>
+      <path d="M232 68 L232 100 M300 68 L300 100 M368 68 L368 100" stroke="#e6eaf1" stroke-width="3"/>
+      <path d="M170 52 L190 30 Q200 22 216 22 L360 22 Q374 22 380 32 L400 52 Z" fill="#cfd6e2"/>
+      <path d="M205 50 L222 34 L350 34 L366 50 Z" fill="url(#glass)"/>
+      <rect x="276" y="4" width="3" height="20" fill="#e6eaf1"/><circle cx="277.5" cy="8" r="6" fill="none" stroke="#e6eaf1" stroke-width="2"/>
+      <path d="M440 104 L520 104 L520 92 L470 92 Z" fill="#cfd6e2"/>
+    </symbol>
+    <symbol id="wave" viewBox="0 0 1200 200"><path d="M0 90 Q150 40 300 90 T600 90 T900 90 T1200 90 V200 H0Z"/></symbol>
+  </defs>
+</svg>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Platinum Yacht Charters">
+      <svg viewBox="0 0 40 40" fill="none" stroke="#d8b878" stroke-width="1.6" stroke-linecap="round"><path d="M15 6h8a5 5 0 0 1 0 10h-8M15 6v22"/><circle cx="20" cy="31" r="2"/><path d="M20 33v4M8 27c0 6 5 10 12 10s12-4 12-10M5 28l3-3 3 3M29 28l3-3 3 3"/></svg>
+      <span><b>PLATINUM</b><small>YACHT CHARTERS</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="{{aria_menu}}"><i></i><i></i><i></i></button>
+    <div class="links" id="links">
+      <a href="#fleet">{{nav_fleet}}</a>
+      <a href="#about">{{nav_about}}</a>
+      <a href="#experiences">{{nav_exp}}</a>
+      <a href="#faq">{{nav_faq}}</a>
+      {{SWITCHER}}
+      <a href="#contact" class="btn">{{nav_book}}</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="herophoto"><img id="heroimg" src="{{R}}img/hero-yacht.webp" alt="{{hero_alt}}" width="2000" height="1332" fetchpriority="high" decoding="async"></div>
+  <div class="herofade" aria-hidden="true"></div>
+  <div class="sea" aria-hidden="true">
+    <svg class="w1" viewBox="0 0 2400 200" preserveAspectRatio="none" fill="#12305a" opacity=".55"><use href="#wave" x="0" width="1200" height="200"/><use href="#wave" x="1200" width="1200" height="200"/></svg>
+    <svg class="w2" viewBox="0 0 2400 200" preserveAspectRatio="none" fill="#0c2144"><use href="#wave" x="0" width="1200" height="200"/><use href="#wave" x="1200" width="1200" height="200"/></svg>
+    <svg class="w3" viewBox="0 0 2400 200" preserveAspectRatio="none" fill="#05080f"><use href="#wave" x="0" width="1200" height="200"/><use href="#wave" x="1200" width="1200" height="200"/></svg>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow fade">{{hero_eyebrow}}</p>
+    <h1>
+      <span class="sr">{{hero_sr}}</span>
+      <span class="line"><span>{{h1_1}}</span></span>
+      <span class="line"><span>{{h1_2}}</span></span>
+      <span class="line"><span>{{h1_3}}</span></span>
+    </h1>
+    <p class="fade">{{hero_p}}</p>
+    <div class="cta fade">
+      <a href="#contact" class="btn solid">{{hero_cta1}}</a>
+      <a href="#fleet" class="btn">{{hero_cta2}}</a>
+    </div>
+  </div>
+  <div class="scroll">{{scroll}}</div>
+</header>
+
+<div class="marq" aria-hidden="true"><div>{{MARQ}}</div></div>
+
+<section class="fleet" id="fleet">
+  <div class="wrap">
+    <div class="head">
+      <div class="rv">
+        <div class="eyebrow">{{fleet_eyebrow}}</div>
+        <h2>{{fleet_h2}}</h2>
+        <p class="lead">{{fleet_lead}}</p>
+      </div>
+      <div class="filters rv" id="filters">
+        <button class="on" data-f="all">{{f_all}}</button>
+        <button data-f="s">{{f_s}}</button>
+        <button data-f="m">{{f_m}}</button>
+        <button data-f="l">{{f_l}}</button>
+      </div>
+    </div>
+    <div class="grid" id="grid">
+{{GRID}}
+</div>
+    <p class="note">{{fleet_note}}</p>
+  </div>
+</section>
+
+<section class="feature" id="about">
+  <div class="wrap">
+    <div class="pic rv">
+      <div class="frame"></div>
+      <div class="ph"><img src="{{R}}img/about.webp" alt="{{about_alt}}" width="828" height="1024" loading="lazy" decoding="async"><div class="cap"><b>Vladimir Naskovski</b><span>{{about_role}}</span></div></div>
+      <div class="badge"><b>6</b><span>{{badge}}</span></div>
+    </div>
+    <div class="rv" style="--d:.15s">
+      <div class="eyebrow">{{about_eyebrow}}</div>
+      <h2>{{about_h2}}</h2>
+      <p>{{about_p1}}</p>
+      <p>{{about_p2}}</p>
+      <p>{{about_p3}}</p>
+      <div class="stats">
+        <div><b data-n="8">0</b><span>{{st_yachts}}</span></div>
+        <div><b data-n="6">0</b><span>{{st_years}}</span></div>
+        <div><b data-n="12">0</b><span>{{st_miami}}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="experiences">
+  <div class="wrap">
+    <div class="intro">
+      <div class="rv">
+        <div class="eyebrow">{{exp_eyebrow}}</div>
+        <h2>{{exp_h2}}</h2>
+      </div>
+      <p class="lead rv" style="--d:.1s">{{exp_lead}}</p>
+    </div>
+    <div class="band rv"><img id="bandimg" src="{{R}}img/1.webp" alt="{{band_alt}}" loading="lazy"></div>
+    <div class="exgrid">
+      <article class="ex rv"><span class="n">01</span>
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 30h36M10 30c0 7 6 11 14 11s14-4 14-11M24 30V14M24 14c4-5 10-5 12 0M24 14c-4-5-10-5-12 0"/></svg>
+        <h3>{{ex1_t}}</h3>
+        <p>{{ex1_d}}</p></article>
+      <article class="ex rv" style="--d:.1s"><span class="n">02</span>
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M24 6c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19z"/><path d="M18 27a6 6 0 0 0 6 6"/></svg>
+        <h3>{{ex2_t}}</h3>
+        <p>{{ex2_d}}</p></article>
+      <article class="ex rv" style="--d:.2s"><span class="n">03</span>
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h28L24 24zM24 24v16M16 40h16M18 14h12"/></svg>
+        <h3>{{ex3_t}}</h3>
+        <p>{{ex3_d}}</p></article>
+      <article class="ex rv" style="--d:.3s"><span class="n">04</span>
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="4"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6"/></svg>
+        <h3>{{ex4_t}}</h3>
+        <p>{{ex4_d}}</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap rv">
+    <div class="mark">“</div>
+    <blockquote>{{quote}}</blockquote>
+    <cite>Bryan Anyanwu</cite>
+    <div class="stars5">★★★★★</div>
+  </div>
+</section>
+
+<section id="offers" style="padding-top:clamp(60px,8vw,110px)">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:44px"><div class="eyebrow">{{offers_eyebrow}}</div><h2>{{offers_h2}}</h2></div>
+    <div class="offers">
+      <div class="offer rv"><div class="oph"><img src="{{R}}img/offer-balloons.webp" alt="{{o1_alt}}" width="750" height="563" loading="lazy" decoding="async"></div><small>{{o1_small}}</small><h3>{{o1_h3}}</h3><p style="color:var(--mute);margin:-8px 0 26px">{{o1_p}}</p><a href="#contact">{{o_link}}</a></div>
+      <div class="offer rv" style="--d:.12s"><div class="oph"><img src="{{R}}img/offer-jetski.webp" alt="{{o2_alt}}" width="1280" height="960" loading="lazy" decoding="async"></div><small>{{o2_small}}</small><h3>{{o2_h3}}</h3><p style="color:var(--mute);margin:-8px 0 26px">{{o2_p}}</p><a href="#contact">{{o_link}}</a></div>
+    </div>
+  </div>
+</section>
+
+{{FAQ}}
+
+{{BLOGSEC}}
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cinfo rv">
+      <div class="eyebrow">{{contact_eyebrow}}</div>
+      <h2>{{contact_h2}}</h2>
+      <p class="lead">{{contact_lead}}</p>
+      <ul>
+        <li><a href="mailto:info@platinumyachtrentals.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m3 7 9 6 9-6"/></svg></i>info@platinumyachtrentals.com</a></li>
+        <li><a href="tel:+19186072264"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i>+1 (918) 607-2264</a></li>
+      </ul>
+    </div>
+    <form id="form" class="rv" style="--d:.12s">
+      <div class="f full"><label class="t" for="d">{{l_dates}}</label><input id="d" type="date" required></div>
+      <div class="f"><label class="t" for="n">{{l_name}}</label><input id="n" type="text" placeholder="{{ph_name}}" required></div>
+      <div class="f"><label class="t" for="p">{{l_phone}}</label><input id="p" type="tel" placeholder="{{ph_phone}}" required></div>
+      <div class="f"><label class="t" for="e">{{l_email}}</label><input id="e" type="email" placeholder="{{ph_email}}" required></div>
+      <div class="f"><label class="t" for="h">{{l_hours}}</label>
+        <select id="h" required><option value="">{{sel_hours}}</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option></select></div>
+      <div class="f full"><label class="t">{{l_exp}}</label>
+        <div class="checks">
+          <label><input type="checkbox" name="x" value="Private Chef"><span>{{c_chef}}</span></label>
+          <label><input type="checkbox" name="x" value="Mixologist"><span>{{c_mix}}</span></label>
+          <label><input type="checkbox" name="x" value="DJ"><span>{{c_dj}}</span></label>
+          <label><input type="checkbox" name="x" value="Massage Therapy Package"><span>{{c_massage}}</span></label>
+          <label><input type="checkbox" name="x" value="Balloon Decor"><span>{{c_balloon}}</span></label>
+        </div></div>
+      <div class="f full"><button class="btn solid" type="submit" style="justify-content:center">{{send}}</button></div>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <a href="#top" class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#d8b878" stroke-width="1.6" stroke-linecap="round"><path d="M15 6h8a5 5 0 0 1 0 10h-8M15 6v22"/><circle cx="20" cy="31" r="2"/><path d="M20 33v4M8 27c0 6 5 10 12 10s12-4 12-10M5 28l3-3 3 3M29 28l3-3 3 3"/></svg><span><b>PLATINUM</b><small>YACHT CHARTERS</small></span></a>
+  {{footer}}
+</footer>
+
+<a class="wa" href="https://wa.me/19186072264" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.700-1.100-4.400-3.800-4.600-4-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.400 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.800.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg>
+</a>
+
+<script>
+const grid=document.getElementById('grid');
+// photo carousels
+document.querySelectorAll('.art.photo').forEach(a=>{
+  const im=[...a.querySelectorAll('.slides img')],dt=[...a.querySelectorAll('.dots i')];let k=0,t;
+  const go=n=>{k=(n+im.length)%im.length;im.forEach((x,i)=>x.classList.toggle('on',i===k));dt.forEach((x,i)=>x.classList.toggle('on',i===k))};
+  const auto=()=>{clearInterval(t);t=setInterval(()=>go(k+1),4500)};
+  a.querySelector('.p').onclick=()=>{go(k-1);auto()};a.querySelector('.n').onclick=()=>{go(k+1);auto()};auto();
+});
+// filters
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.g!==b.dataset.f));
+});
+// nav
+const nav=document.getElementById('nav'),bg=document.getElementById('burger'),lk=document.getElementById('links');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+bg.onclick=()=>{bg.classList.toggle('on');lk.classList.toggle('open')};
+lk.querySelectorAll('a').forEach(a=>a.onclick=()=>{bg.classList.remove('on');lk.classList.remove('open')});
+// parallax
+const hi=document.getElementById('heroimg');
+addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight)hi.style.transform=`translateY(${y*.18}px) scale(1.04)`},{passive:true});
+const band=document.getElementById('bandimg');
+addEventListener('scroll',()=>{const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){band.style.transform=`translateY(${(r.top-innerHeight/2)*-.06}px)`}},{passive:true});
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+ const el=e.target,n=+el.dataset.n;let k=0;const t=setInterval(()=>{k++;el.textContent=k;if(k>=n)clearInterval(t)},900/n);co.unobserve(el)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
+// spotlight on experience cards
+document.querySelectorAll('.ex').forEach(el=>el.addEventListener('pointermove',e=>{
+ const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+// boat preselect
+let boat='';
+grid.addEventListener('click',e=>{const a=e.target.closest('[data-boat]');if(a)boat=a.dataset.boat});
+// form -> WhatsApp
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value;
+  const x=[...document.querySelectorAll('input[name=x]:checked')].map(i=>i.value).join(', ')||'none';
+  const msg=`Hello Platinum Yacht Charters! I'd like prices and availability.%0A`+
+   [`Date: ${v('d')}`,`Name: ${v('n')}`,`Phone: ${v('p')}`,`Email: ${v('e')}`,`Hours: ${v('h')}`,`Experiences: ${x}`,`Website language: {{LANGNAME}}`,boat?`Yacht: ${boat}`:''].filter(Boolean).map(encodeURIComponent).join('%0A');
+  open('https://wa.me/19186072264?text='+msg,'_blank');
+  document.getElementById('ok').textContent='{{ok_msg}}';
+});
+</script>
+</body>
+</html>

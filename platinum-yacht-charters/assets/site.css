@@ -303,3 +303,24 @@ footer .logo{justify-content:center;margin-bottom:20px}
 .feature .pic .cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:70px 26px 24px;background:linear-gradient(180deg,rgba(5,8,15,0),rgba(5,8,15,.82));display:flex;flex-direction:column;gap:2px}
 .feature .pic .cap b{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.1;color:var(--plat)}
 .feature .pic .cap span{font-size:.65rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+
+/* ---- language switcher ---- */
+details.lang{position:relative}
+details.lang summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:6px 0;color:var(--plat)}
+details.lang summary::-webkit-details-marker{display:none}
+details.lang summary svg{width:16px;height:16px;color:var(--gold)}
+details.lang ul{list-style:none;margin:0;padding:8px 0;position:absolute;right:0;top:calc(100% + 10px);min-width:160px;background:rgba(5,8,15,.97);border:1px solid rgba(216,184,120,.35);z-index:60}
+details.lang li a{display:block;padding:9px 18px;font-size:.8rem;letter-spacing:.06em;text-transform:none;white-space:nowrap}
+details.lang li a:hover,details.lang li a[aria-current]{color:var(--gold2)}
+details.lang li a::after{display:none!important}
+@media(max-width:900px){details.lang ul{position:static;border:0;background:none;text-align:center;margin-top:6px}}
+/* ---- Chinese typography ---- */
+html[lang="zh-CN"] body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif}
+html[lang="zh-CN"] h1,html[lang="zh-CN"] h2,html[lang="zh-CN"] h3,html[lang="zh-CN"] .quote,html[lang="zh-CN"] blockquote{font-family:"Songti SC","Noto Serif SC","STSong","SimSun",serif;font-weight:500}
+html[lang="zh-CN"] em{font-style:normal}
+html[lang="zh-CN"] .eyebrow,html[lang="zh-CN"] .links a,html[lang="zh-CN"] .btn,html[lang="zh-CN"] .filters button,html[lang="zh-CN"] .tag,html[lang="zh-CN"] .marq span,html[lang="zh-CN"] details.lang summary{letter-spacing:.08em}
+html[lang="zh-CN"] p,html[lang="zh-CN"] li{line-height:1.95}
+/* ---- hero headline for longer translations ---- */
+html[lang="es"] .hero h1,html[lang="pt-BR"] .hero h1,html[lang="fr"] .hero h1{font-size:clamp(2.5rem,6.2vw,5.6rem);max-width:18ch}
+html[lang="zh-CN"] .hero h1{font-size:clamp(2.6rem,6.4vw,5.6rem);max-width:12em}
+details.lang li a{color:var(--plat)}
