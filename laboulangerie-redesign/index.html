@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Boulangerie Boul'Mich | Artisanal Bakery Café | Florida — Redesign</title>
+  <meta name="description" content="La Boulangerie Boul'Mich: an artisanal bakery café in Florida mixing European, mainly French, traditions with Latin American roots.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1f3a56;
+      --navy-deep: #15283d;
+      --red: #b5172a;
+      --gold: #e6b23a;
+      --cream: #fbf6ee;
+      --paper: #ffffff;
+      --ink: #1d2733;
+      --muted: #5b6676;
+      --radius: 18px;
+      --wrap: 1200px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+    .script { font-family: "Yellowtail", "Brush Script MT", cursive; font-weight: 400; letter-spacing: 0.01em; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.1;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+    .lead { font-size: 18px; color: var(--muted); max-width: 52ch; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 14px 28px; border-radius: 999px;
+      font-weight: 600; font-size: 16px; letter-spacing: 0.02em;
+      transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+      border: 2px solid transparent; cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #961322; }
+    .btn-ghost { border-color: rgba(255,255,255,.85); color: #fff; }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: var(--navy-deep); }
+
+    /* Announcement bar */
+    .announce {
+      background: var(--gold); color: var(--navy-deep);
+      text-align: center; font-size: 14px; font-weight: 600;
+      padding: 10px 16px; letter-spacing: 0.02em;
+    }
+
+    /* Header */
+    header.site {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--navy);
+      box-shadow: 0 2px 14px rgba(0,0,0,.18);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; min-height: 84px;
+    }
+    .brand img { width: 230px; height: auto; }
+    .menu {
+      display: flex; align-items: center; gap: 26px;
+      list-style: none; font-size: 15px; font-weight: 500; color: #e9eef4;
+    }
+    .menu a { position: relative; padding: 6px 0; }
+    .menu a::after {
+      content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+      background: var(--gold); transition: width .25s ease;
+    }
+    .menu a:hover { color: #fff; }
+    .menu a:hover::after { width: 100%; }
+    .nav .btn { padding: 11px 22px; font-size: 15px; }
+    .nav-toggle {
+      display: none; background: none; border: 0; color: #fff;
+      font-size: 28px; cursor: pointer; line-height: 1;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: min(92vh, 820px);
+      display: flex; align-items: flex-end;
+      color: #fff; overflow: hidden;
+    }
+    .hero-bg { position: absolute; inset: 0; }
+    .hero-bg img { transform: scale(1.02); }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(21,40,61,.10) 0%, rgba(21,40,61,.25) 45%, rgba(21,40,61,.85) 100%),
+        linear-gradient(90deg, rgba(21,40,61,.55) 0%, rgba(21,40,61,0) 60%);
+    }
+    .hero-copy { position: relative; z-index: 2; padding-bottom: 88px; max-width: 760px; }
+    .hero h1 {
+      font-family: "Yellowtail", "Brush Script MT", cursive; font-weight: 400;
+      font-size: clamp(56px, 9vw, 116px); line-height: .95;
+      text-shadow: 0 4px 30px rgba(0,0,0,.35);
+      margin-bottom: 18px;
+    }
+    .hero p.sub { font-size: clamp(17px, 1.6vw, 20px); max-width: 52ch; color: #f1f4f8; margin-bottom: 30px; }
+    .hero .eyebrow { color: var(--gold); }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-strip { height: 8px; background: var(--red); position: relative; z-index: 2; }
+
+    /* Bento food grid */
+    .bento-section { padding: 96px 0 40px; }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+      margin-bottom: 36px; flex-wrap: wrap;
+    }
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 250px;
+      gap: 18px;
+    }
+    .tile {
+      position: relative; overflow: hidden; border-radius: var(--radius);
+      background: var(--cream);
+    }
+    .tile img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .tile:hover img { transform: scale(1.06); }
+    .tile figcaption {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+      padding: 40px 20px 18px;
+      background: linear-gradient(180deg, transparent, rgba(21,40,61,.85));
+      color: #fff; font-weight: 600; font-size: 18px;
+    }
+    .tile figcaption small {
+      display: block; font-weight: 500; font-size: 14px; color: #f3dca0; letter-spacing: .02em;
+    }
+    .t-big { grid-column: span 2; grid-row: span 2; }
+    .t-tall { grid-row: span 2; }
+
+    /* Seasonal special */
+    .special {
+      background: var(--cream);
+      padding: 96px 0;
+      margin-top: 40px;
+    }
+    .special-grid {
+      display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center;
+    }
+    .poster {
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: 0 24px 60px rgba(21,40,61,.22);
+      aspect-ratio: 864 / 1536; max-height: 680px; justify-self: center; width: min(100%, 420px);
+    }
+    .special h2 .script { font-size: 1.25em; color: var(--red); }
+    .special ul {
+      list-style: none; margin: 24px 0 34px;
+      display: grid; gap: 12px; font-size: 17px;
+    }
+    .special li { display: flex; gap: 12px; align-items: flex-start; }
+    .special li::before {
+      content: ""; flex: 0 0 10px; height: 10px; margin-top: 9px;
+      border-radius: 50%; background: var(--gold);
+    }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--red); color: #fff; font-size: 13px; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px;
+    }
+
+    /* Breakfast feature */
+    .feature {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 0;
+      border-radius: var(--radius); overflow: hidden;
+      margin: 96px auto 0; max-width: var(--wrap);
+      box-shadow: 0 20px 50px rgba(21,40,61,.14);
+    }
+    .feature-img { min-height: 520px; }
+    .feature-body {
+      background: var(--navy); color: #fff; padding: 56px 52px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .feature-body h2 { color: #fff; }
+    .feature-body .eyebrow { color: var(--gold); }
+    .feature-body p { color: #d5deea; font-size: 17px; margin-bottom: 26px; }
+    .dish-list { list-style: none; display: grid; gap: 14px; margin-bottom: 32px; }
+    .dish-list li {
+      display: flex; justify-content: space-between; gap: 16px;
+      border-bottom: 1px dashed rgba(255,255,255,.25); padding-bottom: 12px;
+      font-weight: 500;
+    }
+    .dish-list li span { color: var(--gold); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; align-self: center; }
+
+    /* Story */
+    .story {
+      max-width: var(--wrap); margin: 96px auto 0; padding: 0 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .story-copy h2 { font-family: "Yellowtail", "Brush Script MT", cursive; font-weight: 400; font-size: clamp(44px, 5.5vw, 68px); line-height: 1.05; }
+    .story-copy p { font-size: 18px; color: var(--muted); margin-bottom: 18px; }
+    .story-photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 2; box-shadow: 0 20px 50px rgba(21,40,61,.16); }
+
+    /* CTA band */
+    .cta {
+      background: var(--red); color: #fff; padding: 72px 0; text-align: center;
+    }
+    .cta h2 { color: #fff; }
+    .cta p { color: #ffe3e6; font-size: 18px; margin-bottom: 30px; }
+    .cta .actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .cta .btn-navy { background: var(--navy-deep); }
+    .cta .btn-ghost { border-color: #fff; }
+
+    /* Footer */
+    footer.site-footer { background: var(--navy-deep); color: #c8d3e0; padding: 64px 0 36px; }
+    .foot-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 48px; align-items: start; }
+    .foot-grid img { width: 220px; height: auto; margin-bottom: 18px; }
+    .foot-grid h4 { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .foot-grid ul { list-style: none; display: grid; gap: 8px; font-size: 16px; }
+    .foot-grid a:hover { color: #fff; }
+    .copy {
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12);
+      font-size: 14px; color: #8fa0b5; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .menu { display: none; }
+      .nav-toggle { display: block; }
+      .nav.open .menu {
+        display: flex; flex-direction: column; align-items: flex-start;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: var(--navy); padding: 16px 24px 24px; gap: 14px;
+        box-shadow: 0 16px 30px rgba(0,0,0,.2);
+      }
+      .bento { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 220px; }
+      .t-big { grid-column: span 2; grid-row: span 2; }
+      .t-tall { grid-row: span 2; }
+      .special-grid { grid-template-columns: 1fr; gap: 40px; }
+      .feature { grid-template-columns: 1fr; }
+      .feature-img { min-height: 380px; }
+      .story { grid-template-columns: 1fr; gap: 36px; }
+      .foot-grid { grid-template-columns: 1fr 1fr; }
+      .foot-grid > :first-child { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      .wrap { padding: 0 18px; }
+      .nav { min-height: 72px; }
+      .brand img { width: 170px; }
+      .nav .btn { display: none; }
+      .hero { min-height: 640px; }
+      .hero-copy { padding-bottom: 56px; }
+      .bento { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+      .t-big, .t-tall { grid-column: auto; grid-row: auto; }
+      .t-big { grid-row: span 2; }
+      .feature-body { padding: 40px 28px; }
+      .foot-grid { grid-template-columns: 1fr; }
+      .foot-grid > :first-child { grid-column: auto; }
+      .bento-section, .special { padding-top: 64px; padding-bottom: 64px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announce">Win $500! Enter by writing a dish review to help others.</div>
+
+  <header class="site">
+    <div class="wrap nav" id="nav">
+      <a href="#top" class="brand" aria-label="La Boulangerie Boul'Mich home">
+        <img src="assets/logo-white.png" alt="La Boulangerie Boul'Mich">
+      </a>
+      <ul class="menu">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#reservations">Reservations</a></li>
+        <li><a href="#locations">Locations</a></li>
+        <li><a href="#franchising">Franchising</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#press">Press</a></li>
+      </ul>
+      <a href="#order" class="btn btn-red">Order online</a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"
+              onclick="const n=document.getElementById('nav');const o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">&#9776;</button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO: the food is the first thing you see -->
+    <section class="hero">
+      <div class="hero-bg">
+        <img src="assets/hero.webp" alt="Golden croissants, pear tarts and pastries on wooden boards">
+      </div>
+      <div class="wrap hero-copy">
+        <span class="eyebrow">Artisanal bakery café · Florida</span>
+        <h1>Let us feed your body and soul</h1>
+        <p class="sub">We mix our European, mainly French, upbringing with our Latin American background to create a gastronomy experience that includes everyone.</p>
+        <div class="actions">
+          <a href="#menu" class="btn btn-red">See the menu</a>
+          <a href="#order" class="btn btn-ghost">Order online</a>
+        </div>
+      </div>
+    </section>
+    <div class="hero-strip"></div>
+
+    <!-- FOOD BENTO -->
+    <section class="bento-section" id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">From the bakery</span>
+            <h2>Baked to be eaten<br>with your eyes first</h2>
+          </div>
+          <a href="#menu" class="btn btn-navy">Full menu</a>
+        </div>
+
+        <div class="bento">
+          <figure class="tile t-big">
+            <img src="assets/croissants.webp" alt="Freshly baked chocolate croissants on a tray" loading="lazy">
+            <figcaption>Chocolate croissants<small>Flaky and golden</small></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="assets/palmiers.webp" alt="Caramelised palmier cookies on a wooden board" loading="lazy">
+            <figcaption>Palmiers</figcaption>
+          </figure>
+          <figure class="tile t-tall">
+            <img src="assets/apple-danish.webp" alt="Apple danish dusted with powdered sugar beside an espresso" loading="lazy">
+            <figcaption>Apple danish<small>With an espresso</small></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="assets/avocado-toast.webp" alt="Avocado toast topped with ham and a fried egg" loading="lazy">
+            <figcaption>Avocado toast</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEASONAL SPECIAL -->
+    <section class="special" id="order">
+      <div class="wrap special-grid">
+        <div class="poster">
+          <img src="assets/brioche-poster.webp" alt="Brioche me Crazy seasonal special: stacked brioche with banana, strawberries and caramel">
+        </div>
+        <div>
+          <span class="pill">New seasonal special</span>
+          <h2>Brioche me <span class="script">Crazy!</span></h2>
+          <p class="lead">Our limited-time brioche stack, for the cooler months.</p>
+          <ul>
+            <li>Pumpkin spice</li>
+            <li>Espresso mascarpone</li>
+            <li>Caramelised banana</li>
+          </ul>
+          <p class="lead" style="margin-bottom:30px;">Available November &amp; December only.</p>
+          <div class="actions" style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a href="#order" class="btn btn-red">Order now</a>
+            <a href="#menu" class="btn btn-navy">See all dishes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BREAKFAST FEATURE -->
+    <div class="wrap">
+      <section class="feature" id="reservations">
+        <div class="feature-img">
+          <img src="assets/breakfast-eggs.webp" alt="Scrambled eggs, diced tomato, crisp toast and sliced avocado on a white plate" loading="lazy">
+        </div>
+        <div class="feature-body">
+          <span class="eyebrow">Breakfast &amp; brunch</span>
+          <h2>Start the day<br><span class="script" style="color:var(--gold);font-size:1.2em;">slowly</span></h2>
+          <p>Soft scrambled eggs, ripe tomato and toasted bread, or a warm plate of avocado and ham.</p>
+          <ul class="dish-list">
+            <li>Scrambled eggs &amp; toast <span>Breakfast</span></li>
+            <li>Avocado toast with egg &amp; ham <span>Breakfast</span></li>
+            <li>Espresso &amp; apple danish <span>Pastry</span></li>
+          </ul>
+          <div class="actions" style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a href="#reservations" class="btn btn-red">Book a table</a>
+            <a href="#order" class="btn btn-ghost">Order online</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- STORY -->
+    <section class="story" id="about">
+      <div class="story-copy">
+        <span class="eyebrow">Our story</span>
+        <h2>Let us feed your body and soul</h2>
+        <p>We have been in the restaurant business for a very long time. Nowadays, we can proudly present to you our best concept: La Boulangerie Boul'Mich®.</p>
+        <p>Where we mix our European, mainly French, upbringing with our Latin American background to create a unique gastronomy experience to include all.</p>
+      </div>
+      <div class="story-photo">
+        <img src="assets/cookies.webp" alt="A hand holding a stack of chocolate chip cookies in front of the brick wall with the La Boulangerie sign" loading="lazy">
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="locations">
+      <div class="wrap">
+        <span class="eyebrow" style="color:#ffd9de;">Hungry?</span>
+        <h2>Order ahead or book your table</h2>
+        <p>Freshly baked, ready when you are.</p>
+        <div class="actions">
+          <a href="#order" class="btn btn-navy">Order online</a>
+          <a href="#reservations" class="btn btn-ghost">Reservations</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="press">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <img src="assets/logo-white.png" alt="La Boulangerie Boul'Mich">
+          <p>Artisanal bakery café in Florida. European, mainly French, traditions with Latin American roots.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#order">Order</a></li>
+            <li><a href="#reservations">Reservations</a></li>
+            <li><a href="#locations">Locations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#franchising">Franchising</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#press">Press</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copy">
+        <span>© La Boulangerie Boul'Mich®. All rights reserved.</span>
+        <span>Redesign concept</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
