@@ -28,7 +28,7 @@ Use este checklist para configurar e manter o perfil no Google Maps e na busca l
 
 ## 5. Horário de funcionamento
 - [ ] Segunda a sexta: 9:30 AM às 6:30 PM.
-- [ ] Sábado: 9:30 AM à 1:00 PM.
+- [ ] Sábado: 9:30 AM às 1:00 PM.
 - [ ] Domingo: marcar como fechado, com a observação "by appointment" na descrição ou nas mensagens. Se o Google não permitir essa observação, deixar fechado.
 - [ ] Cadastrar feriados e horários especiais com antecedência. Horários errados geram reclamações e avaliações ruins.
 
