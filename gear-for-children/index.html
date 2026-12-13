@@ -9,6 +9,9 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Elizabeth (Ellen) van Schendel">
 <link rel="canonical" href="https://www.gearforchildren.com/">
+<link rel="alternate" hreflang="en" href="https://www.gearforchildren.com/">
+<link rel="alternate" hreflang="es" href="https://www.gearforchildren.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://www.gearforchildren.com/">
 <meta name="theme-color" content="#24365A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GEAR Montessori in Motion">
@@ -16,6 +19,10 @@
 <meta property="og:description" content="Kind, child-centered Montessori tutoring and neurofeedback. Free 30-minute consultation.">
 <meta property="og:url" content="https://www.gearforchildren.com/">
 <meta property="og:image" content="https://www.gearforchildren.com/img/gear-logo-white.png">
+<meta property="og:image:width" content="463">
+<meta property="og:image:height" content="442">
+<meta property="og:image:alt" content="GEAR Montessori in Motion logo">
+<meta property="og:image:type" content="image/png">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/gear-logo-white.png">
@@ -24,13 +31,28 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+        "@type": "ImageObject",
+        "@id": "https://www.gearforchildren.com/#logo",
+        "url": "https://www.gearforchildren.com/img/gear-logo-white.png",
+        "contentUrl": "https://www.gearforchildren.com/img/gear-logo-white.png",
+        "width": 463, "height": 442,
+        "encodingFormat": "image/png",
+        "name": "GEAR Montessori in Motion logo (white)",
+        "caption": "GEAR Montessori in Motion logo",
+        "description": "White GEAR logo: a smiling face inside a gear with a heartbeat line and the word GEAR. Transparent background.",
+        "creator": {"@id": "https://www.gearforchildren.com/#business"},
+        "copyrightHolder": {"@id": "https://www.gearforchildren.com/#business"},
+        "copyrightNotice": "© GEAR Montessori in Motion",
+        "representativeOfPage": true
+      },
+    {
       "@type": ["ProfessionalService", "LocalBusiness"],
       "@id": "https://www.gearforchildren.com/#business",
       "name": "GEAR Montessori in Motion",
       "alternateName": "GEAR for Children",
       "url": "https://www.gearforchildren.com/",
-      "logo": "https://www.gearforchildren.com/img/gear-logo-white.png",
-      "image": "https://www.gearforchildren.com/img/gear-logo-white.png",
+      "logo": {"@id": "https://www.gearforchildren.com/#logo"},
+      "image": {"@id": "https://www.gearforchildren.com/#logo"},
       "telephone": "+1-786-334-9619",
       "email": "gearmtinmotion@gmail.com",
       "priceRange": "$$",
@@ -131,7 +153,9 @@ header.scrolled{border-color:var(--sun)}
 .fmark img{width:44px;height:auto}
 .logo small{display:block;font-family:var(--body);font-size:.62rem;font-weight:800;letter-spacing:.14em;color:var(--ink-soft);margin-top:-4px}
 nav ul{display:flex;gap:6px;list-style:none;padding:0;align-items:center}
-nav a.l{text-decoration:none;font-weight:700;padding:8px 14px;border-radius:99px;transition:background .2s}
+nav a.l{text-decoration:none;font-weight:700;padding:8px 12px;border-radius:99px;transition:background .2s;white-space:nowrap}
+.btn{white-space:nowrap}
+.logo small{white-space:nowrap}
 nav a.l:hover,nav a.l.on{background:var(--sun-l)}
 .burger{display:none;background:var(--sun);border:0;border-radius:14px;width:46px;height:46px;font-size:1.3rem;cursor:pointer}
 
