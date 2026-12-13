@@ -218,6 +218,17 @@
 @media (min-width: 1021px) {
   html[lang="es"] .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
   html[lang="es"] .hero-grid > * { min-width: 0; }
-  html[lang="es"] .hero h1 { font-size: clamp(3rem, 6.4vw, 6rem); }
+  html[lang="es"] .hero { padding-top: clamp(96px, 14vh, 130px); padding-bottom: clamp(56px, 8vh, 90px); }
+  html[lang="es"] .hero h1 { font-size: min(clamp(3rem, 6.4vw, 6rem), 11vh); margin: 18px 0; }
+  html[lang="es"] .hero .lead { font-size: clamp(1rem, 1.3vw, 1.15rem); }
+  html[lang="es"] .hero .perks { margin-top: 26px; }
   html[lang="es"] .hero .hl { white-space: normal; }
+}
+
+/* Short desktop screens: keep the whole Spanish hero inside one screen. */
+@media (min-width: 1021px) and (max-height: 860px) {
+  html[lang="es"] .hero h1 { font-size: min(clamp(3rem, 6.4vw, 6rem), 9.5vh); margin: 12px 0; }
+  html[lang="es"] .hero .cta-row { margin-top: 22px; }
+  html[lang="es"] .hero .perks { margin-top: 18px; }
+  html[lang="es"] .hero .eyebrow { margin-bottom: 0; }
 }
