@@ -157,6 +157,9 @@ nav a.l{text-decoration:none;font-weight:700;padding:8px 12px;border-radius:99px
 .btn{white-space:nowrap}
 .logo small{white-space:nowrap}
 nav a.l:hover,nav a.l.on{background:var(--sun-l)}
+.lang{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:.9rem;padding:9px 14px;border-radius:99px;background:#fff;box-shadow:0 4px 0 rgba(36,54,90,.12);white-space:nowrap;transition:transform .2s}
+.lang:hover{transform:translateY(-2px)}
+.lang .gl{font-size:1.1rem}
 .burger{display:none;background:var(--sun);border:0;border-radius:14px;width:46px;height:46px;font-size:1.3rem;cursor:pointer}
 
 /* hero */
@@ -295,6 +298,7 @@ footer a{color:#fff}
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="GEAR Montessori in Motion home"><span class="mark"><img src="img/gear-logo-white.png" alt="GEAR logo" width="44" height="41"></span><span>GEAR<small>MONTESSORI IN MOTION</small></span></a>
     <nav aria-label="Main">
+      <a class="lang" href="es/" hreflang="es" lang="es" aria-label="Cambiar a español" title="Cambiar a español"><span class="gl" aria-hidden="true">🌐</span>ES</a>
       <button class="burger" aria-label="Open menu" aria-expanded="false">☰</button>
       <ul id="menu">
         <li><a class="l" href="#about">About</a></li>
