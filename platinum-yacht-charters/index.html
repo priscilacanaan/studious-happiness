@@ -24,6 +24,7 @@
 <meta name="twitter:image" content="https://platinumyachtrentals.com/img/7.webp">
 <meta name="geo.region" content="US-FL">
 <meta name="geo.placename" content="Miami">
+<link rel="preload" as="image" href="img/hero-yacht.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {
@@ -403,9 +404,8 @@
 </nav>
 
 <header class="hero" id="top">
-  <svg class="stars" id="stars" aria-hidden="true"></svg>
-  <div class="sun" id="sun"></div>
-  <svg class="heroyacht" id="hy" viewBox="0 0 600 200"><use href="#yacht"/></svg>
+  <div class="herophoto"><img id="heroimg" src="img/hero-yacht.webp" alt="Luxury motor yacht with a bow jacuzzi cruising at sunset" width="2000" height="1332" fetchpriority="high" decoding="async"></div>
+  <div class="herofade" aria-hidden="true"></div>
   <div class="sea" aria-hidden="true">
     <svg class="w1" viewBox="0 0 2400 200" preserveAspectRatio="none" fill="#12305a" opacity=".55"><use href="#wave" x="0" width="1200" height="200"/><use href="#wave" x="1200" width="1200" height="200"/></svg>
     <svg class="w2" viewBox="0 0 2400 200" preserveAspectRatio="none" fill="#0c2144"><use href="#wave" x="0" width="1200" height="200"/><use href="#wave" x="1200" width="1200" height="200"/></svg>
@@ -528,8 +528,8 @@
   <div class="wrap">
     <div class="rv" style="margin-bottom:44px"><div class="eyebrow">Exclusive Offers</div><h2>Complimentary <em>extras</em></h2></div>
     <div class="offers">
-      <div class="offer rv"><small>Celebrations</small><h3>$349 value balloon decor</h3><p style="color:var(--mute);margin:-8px 0 26px">For birthdays, bachelorette parties and anniversaries.</p><a href="#contact">Click here →</a></div>
-      <div class="offer rv" style="--d:.12s"><small>With any charter</small><h3>Free jet ski rental, $399 value</h3><p style="color:var(--mute);margin:-8px 0 26px">Included with the purchase of a yacht charter.</p><a href="#contact">Click here →</a></div>
+      <div class="offer rv"><div class="oph"><img src="img/offer-balloons.webp" alt="Pink and gold balloon decor set up on a yacht for a birthday or bachelorette party" width="750" height="563" loading="lazy" decoding="async"></div><small>Celebrations</small><h3>$349 value balloon decor</h3><p style="color:var(--mute);margin:-8px 0 26px">For birthdays, bachelorette parties and anniversaries.</p><a href="#contact">Click here →</a></div>
+      <div class="offer rv" style="--d:.12s"><div class="oph"><img src="img/offer-jetski.webp" alt="Couple on a jet ski wearing life jackets, celebrating on the water" width="1280" height="960" loading="lazy" decoding="async"></div><small>With any charter</small><h3>Free jet ski rental, $399 value</h3><p style="color:var(--mute);margin:-8px 0 26px">Included with the purchase of a yacht charter.</p><a href="#contact">Click here →</a></div>
     </div>
   </div>
 </section>
@@ -626,18 +626,14 @@ document.getElementById('filters').addEventListener('click',e=>{
   document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
   grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.g!==b.dataset.f));
 });
-// stars
-(function(){const s=document.getElementById('stars');let h='';
- for(let i=0;i<90;i++){h+=`<circle cx="${Math.random()*100}%" cy="${Math.random()*55}%" r="${Math.random()*1.3+.3}" fill="#fff" opacity="${Math.random()*.7+.2}"><animate attributeName="opacity" values=".2;.9;.2" dur="${2+Math.random()*4}s" repeatCount="indefinite"/></circle>`}
- s.innerHTML=h})();
 // nav
 const nav=document.getElementById('nav'),bg=document.getElementById('burger'),lk=document.getElementById('links');
 addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
 bg.onclick=()=>{bg.classList.toggle('on');lk.classList.toggle('open')};
 lk.querySelectorAll('a').forEach(a=>a.onclick=()=>{bg.classList.remove('on');lk.classList.remove('open')});
 // parallax
-const hy=document.getElementById('hy'),sun=document.getElementById('sun');
-addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight){sun.style.transform=`translateY(${y*.25}px)`;hy.style.marginBottom=(-y*.12)+'px'}},{passive:true});
+const hi=document.getElementById('heroimg');
+addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight)hi.style.transform=`translateY(${y*.18}px) scale(1.04)`},{passive:true});
 const band=document.getElementById('bandimg');
 addEventListener('scroll',()=>{const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){band.style.transform=`translateY(${(r.top-innerHeight/2)*-.06}px)`}},{passive:true});
 // reveal + counters
