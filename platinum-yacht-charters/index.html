@@ -131,6 +131,24 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .stats b{display:block;font-family:var(--serif);font-size:3rem;font-weight:500;color:var(--gold2);line-height:1}
 .stats span{font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
 
+/* photos */
+.art.photo{background:#0a1730}
+.art.photo::after{height:30%;background:linear-gradient(180deg,rgba(10,23,48,0),rgba(10,23,48,.55))}
+.art .slides{position:absolute;inset:0}
+.art .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s,transform 6s ease-out}
+.art .slides img.on{opacity:1;transform:scale(1)}
+.card:hover .art .slides img.on{transform:scale(1.04)}
+.art .nv{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(243,226,184,.6);background:rgba(5,8,15,.45);backdrop-filter:blur(6px);color:var(--gold2);cursor:pointer;font-size:1rem;opacity:0;transition:.3s}
+.card:hover .nv,.nv:focus-visible{opacity:1}
+.nv.p{left:12px}.nv.n{right:12px}
+.dots{position:absolute;z-index:3;left:0;right:0;bottom:14px;display:flex;gap:7px;justify-content:center}
+.dots i{width:18px;height:2px;background:rgba(255,255,255,.4);transition:.3s}
+.dots i.on{background:var(--gold2);width:30px}
+.band{position:relative;height:clamp(260px,42vw,520px);margin-bottom:60px;overflow:hidden;border:1px solid var(--line)}
+.band img{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,8,15,.1),rgba(5,8,15,.45))}
+.feature .pic .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
 /* experiences */
 .exp{background:radial-gradient(ellipse 60% 50% at 20% 0%,rgba(216,184,120,.1),transparent 60%),var(--ink)}
 .exp .intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:60px}
@@ -307,7 +325,7 @@ footer .logo{justify-content:center;margin-bottom:20px}
       </div>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="note">Illustrations are placeholders. Replace them with your yacht photography.</p>
+    <p class="note">Photos shown: 55ft Azimut Salty. Other yachts will show illustrations until their photos are added.</p>
   </div>
 </section>
 
@@ -315,7 +333,7 @@ footer .logo{justify-content:center;margin-bottom:20px}
   <div class="wrap">
     <div class="pic rv">
       <div class="frame"></div>
-      <div class="ph"><svg viewBox="0 0 600 200"><use href="#yacht"/></svg></div>
+      <div class="ph"><img src="img/3.webp" alt="View over Biscayne Bay from the flybridge" loading="lazy"></div>
       <div class="badge"><b>6</b><span>Years of<br>Expertise</span></div>
     </div>
     <div class="rv" style="--d:.15s">
@@ -342,6 +360,7 @@ footer .logo{justify-content:center;margin-bottom:20px}
       </div>
       <p class="lead rv" style="--d:.1s">Set sail on an exclusive curated yacht experience tailored to your every desire. Gourmet dining by a private chef, soothing massages as you drift through crystal-clear waters, handcrafted cocktails and a live DJ. Escape the ordinary and make unforgettable memories aboard your private yacht retreat.</p>
     </div>
+    <div class="band rv"><img id="bandimg" src="img/1.webp" alt="Sundeck with jacuzzi and lounge seating at the marina" loading="lazy"></div>
     <div class="exgrid">
       <article class="ex rv"><span class="n">01</span>
         <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M6 30h36M10 30c0 7 6 11 14 11s14-4 14-11M24 30V14M24 14c4-5 10-5 12 0M24 14c-4-5-10-5-12 0"/></svg>
@@ -416,7 +435,7 @@ footer .logo{justify-content:center;margin-bottom:20px}
 
 <footer>
   <a href="#top" class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#d8b878" stroke-width="1.6" stroke-linecap="round"><path d="M15 6h8a5 5 0 0 1 0 10h-8M15 6v22"/><circle cx="20" cy="31" r="2"/><path d="M20 33v4M8 27c0 6 5 10 12 10s12-4 12-10M5 28l3-3 3 3M29 28l3-3 3 3"/></svg><span><b>PLATINUM</b><small>YACHT CHARTERS</small></span></a>
-  Copyright 2024 – Platinum Miami Yacht Rentals and Services – All Rights Reserved
+  Copyright 2026 – Platinum Miami Yacht Rentals and Services – All Rights Reserved
 </footer>
 
 <a class="wa" href="https://wa.me/19186072264" target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -426,7 +445,7 @@ footer .logo{justify-content:center;margin-bottom:20px}
 <script>
 // fleet data (from the current site)
 const fleet=[
- {n:'55ft Azimut Salty',t:'Sea Elite',ft:55,g:'s',guests:12},
+ {n:'55ft Azimut Salty',t:'Sea Elite',ft:55,g:'s',guests:12,photos:['img/2.webp','img/3.webp','img/4.webp','img/1.webp']},
  {n:'72 Azimut S7 “Water You Doing”',t:'Elite',ft:72,g:'s',guests:13},
  {n:'75′ Sunseeker Predator “M4”',t:'Elite',ft:75,g:'s',guests:13},
  {n:'100ft Princess Monopoly',t:'Signature',ft:100,g:'m',guests:13},
@@ -440,12 +459,24 @@ fleet.forEach((b,i)=>{
   const w=Math.round(42+b.ft/150*44);
   const c=document.createElement('article');
   c.className='card rv';c.dataset.g=b.g;c.style.setProperty('--d',(i%3)*.1+'s');
-  c.innerHTML=`<div class="art"><span class="tag">${b.t}</span><div class="glow"></div>
-    <svg class="y" style="width:${w}%" viewBox="0 0 600 200"><use href="#yacht"/></svg></div>
+  const art=b.photos
+   ?`<div class="art photo"><span class="tag">${b.t}</span><div class="slides">${b.photos.map((u,k)=>`<img src="${u}" alt="${b.n} photo ${k+1}" loading="lazy"${k?'':' class="on"'}>`).join('')}</div>
+      <button class="nv p" aria-label="Previous photo">‹</button><button class="nv n" aria-label="Next photo">›</button>
+      <div class="dots">${b.photos.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</div></div>`
+   :`<div class="art"><span class="tag">${b.t}</span><div class="glow"></div>
+    <svg class="y" style="width:${w}%" viewBox="0 0 600 200"><use href="#yacht"/></svg></div>`;
+  c.innerHTML=art+`
     <div class="info"><h3>${b.n}</h3>
     <div class="meta"><span>${b.ft} ft</span><span>Crewed</span><span>Miami</span></div>
     <a href="#contact" data-boat="${b.n}">Request price &amp; dates</a></div>`;
   grid.appendChild(c);
+});
+// photo carousels
+document.querySelectorAll('.art.photo').forEach(a=>{
+  const im=[...a.querySelectorAll('.slides img')],dt=[...a.querySelectorAll('.dots i')];let k=0,t;
+  const go=n=>{k=(n+im.length)%im.length;im.forEach((x,i)=>x.classList.toggle('on',i===k));dt.forEach((x,i)=>x.classList.toggle('on',i===k))};
+  const auto=()=>{clearInterval(t);t=setInterval(()=>go(k+1),4500)};
+  a.querySelector('.p').onclick=()=>{go(k-1);auto()};a.querySelector('.n').onclick=()=>{go(k+1);auto()};auto();
 });
 // filters
 document.getElementById('filters').addEventListener('click',e=>{
@@ -465,6 +496,8 @@ lk.querySelectorAll('a').forEach(a=>a.onclick=()=>{bg.classList.remove('on');lk.
 // parallax
 const hy=document.getElementById('hy'),sun=document.getElementById('sun');
 addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight){sun.style.transform=`translateY(${y*.25}px)`;hy.style.marginBottom=(-y*.12)+'px'}},{passive:true});
+const band=document.getElementById('bandimg');
+addEventListener('scroll',()=>{const r=band.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){band.style.transform=`translateY(${(r.top-innerHeight/2)*-.06}px)`}},{passive:true});
 // reveal + counters
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
