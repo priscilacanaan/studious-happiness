@@ -1,0 +1,18 @@
+# Tutoring Solutions Group
+User-agent: *
+Allow: /
+
+# AI crawlers and answer engines are welcome (Generative Engine Optimization)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://tutoringsolutionsgroup.com/sitemap.xml

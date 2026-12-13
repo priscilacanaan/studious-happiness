@@ -156,11 +156,12 @@
   $$('[data-date]').forEach(row => {
     const d = new Date(row.dataset.date + 'T23:59:59');
     const status = row.querySelector('.st');
+    const table = row.closest('table');
     if (d < now) {
       row.classList.add('past');
-      if (status) status.textContent = 'Passed';
+      if (status) status.textContent = table.dataset.past || 'Passed';
     } else if (status) {
-      status.textContent = 'Upcoming';
+      status.textContent = table.dataset.up || 'Upcoming';
     }
   });
 

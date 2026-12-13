@@ -190,3 +190,25 @@
   .dates { box-shadow: 6px 6px 0 var(--ink); }
   .box, .post { padding: 24px; }
 }
+
+/* language switch, SEO FAQ */
+.nav .lang {
+  color: #fff; text-decoration: none; font-weight: 800; font-size: .8rem; letter-spacing: .08em;
+  border: 2px solid #fff; border-radius: 999px; padding: 6px 12px; opacity: 1 !important;
+}
+.nav .lang:hover { background: #fff; color: var(--ink); }
+.faq { background: #fff; border-top: 3px solid var(--ink); padding: 100px 0; }
+.faq-list { display: grid; gap: 16px; margin-top: 40px; max-width: 52em; }
+.faq-item {
+  background: var(--paper); border: 3px solid var(--ink); border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink); padding: 0;
+}
+.faq-item summary {
+  cursor: pointer; list-style: none; padding: 20px 24px; font-family: var(--display);
+  font-weight: 800; font-size: 1.2rem; display: flex; justify-content: space-between; gap: 16px; align-items: center;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 1.6rem; font-weight: 900; color: var(--hot); }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { padding: 0 24px 22px; font-weight: 500; opacity: .85; }
+@media (max-width: 1020px) { .nav .lang { display: inline-block; } }
