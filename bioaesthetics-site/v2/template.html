@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{HEAD_SEO}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Urbanist:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* Layout idea: full-bleed cobalt hero with a rotating DNA helix behind a round portrait, an ink ticker, big tappable treatment rows, sticky stacking process cards, one dark physician chapter. */
+:root{
+  --cobalt:#0a4fe0;
+  --cobalt-deep:#0636a8;
+  --ink:#06142b;
+  --ice:#eaf2ff;
+  --paper:#f8fbff;
+  --sky:#9cc9ff;
+  --muted:#4d6381;
+  --line:#cfdcf0;
+  --display:"Syne","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --body:"Urbanist","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:.98;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:6px}
+.kicker{display:inline-block;font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.45rem .95rem;border-radius:999px;border:1px solid currentColor}
+
+/* motion helpers */
+.js [data-r]{transform:translateY(28px);transition:transform .9s var(--ease)}
+.js [data-r].in{transform:none}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--sky);transform-origin:0 50%;transform:scaleX(0);z-index:100}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.7rem;font-family:var(--body);font-weight:600;font-size:1.02rem;text-decoration:none;padding:1.05rem 1.9rem;border-radius:999px;border:2px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease);will-change:transform}
+.btn .arr{display:inline-block;transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.btn.white{background:#fff;color:var(--ink)}
+.btn.white:hover{background:var(--sky)}
+.btn.line{border-color:rgba(255,255,255,.6);color:#fff}
+.btn.line:hover{background:#fff;color:var(--ink)}
+.btn.solid{background:var(--cobalt);color:#fff}
+.btn.solid:hover{background:var(--ink)}
+
+/* floating nav */
+.nav{position:fixed;z-index:50;top:14px;left:50%;width:min(1160px,calc(100% - 28px));transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 10px 8px 22px;border-radius:999px;background:#fff;box-shadow:0 12px 40px rgba(6,20,43,.18);transition:transform .45s var(--ease)}
+.nav.hide{transform:translate(-50%,-130%)}
+.logo{flex:none;display:block}
+.logo img{height:36px;width:auto;max-width:none;mix-blend-mode:multiply}
+.nav nav{display:flex;align-items:center;gap:22px}
+.nav nav a:not(.btn){font-size:.95rem;font-weight:500;text-decoration:none;color:var(--muted)}
+.nav nav a:not(.btn):hover{color:var(--ink)}
+.nav .btn{padding:.65rem 1.3rem;font-size:.93rem}
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px}
+.lang a,.lang button{font:inherit;font-size:.74rem;font-weight:700;letter-spacing:.06em;color:var(--muted);background:transparent;border:0;border-radius:999px;padding:.32rem .65rem;cursor:pointer}
+.lang a{text-decoration:none;display:block}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current="true"]{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{position:relative;background:var(--cobalt);color:#fff;padding:150px 0 110px;border-radius:0 0 56px 56px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px circle at var(--mx,70%) var(--my,30%),rgba(156,201,255,.38),transparent 60%),radial-gradient(900px circle at 0% 100%,var(--cobalt-deep),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}
+.hero .kicker{color:var(--sky)}
+.hero h1{font-size:clamp(3rem,7.6vw,7rem);margin:26px 0 28px}
+.hero h1 em{color:var(--sky);font-size:1.04em;display:inline-block}
+.hero .sub{font-size:1.25rem;max-width:26em;color:#d8e6ff}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.stage{position:relative;width:100%;max-width:470px;justify-self:center;aspect-ratio:1;perspective:900px}
+.stage canvas{position:absolute;left:-22%;top:-22%;width:144%;height:144%;pointer-events:none;transform:rotate(18deg)}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s var(--ease)}
+.circle{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:6px solid rgba(255,255,255,.9);background:#666;box-shadow:0 30px 80px rgba(3,14,60,.5)}
+.circle img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;transform:scale(1.18) translateY(4%)}
+.chip{position:absolute;background:#fff;color:var(--ink);font-weight:600;font-size:.9rem;padding:.6rem 1.05rem;border-radius:999px;box-shadow:0 14px 34px rgba(3,14,60,.35);animation:bob 5s ease-in-out infinite alternate;white-space:nowrap}
+.chip.a{top:8%;right:-4%}
+.chip.b{bottom:22%;right:-8%;animation-delay:-2.2s}
+@keyframes bob{from{transform:translateY(-7px)}to{transform:translateY(8px)}}
+.badge{position:absolute;left:-6%;bottom:-4%;width:138px;height:138px;border-radius:50%;background:var(--sky);display:grid;place-items:center;text-decoration:none;color:var(--ink);box-shadow:0 14px 34px rgba(3,14,60,.35);transition:transform .3s var(--ease)}
+.badge:hover{transform:scale(1.07)}
+.badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 14s linear infinite}
+.badge text{font-family:var(--display);font-weight:700;font-size:12.5px;text-transform:uppercase;fill:var(--ink)}
+.badge .go{font-size:2rem;line-height:1;font-weight:600;transition:transform .3s var(--ease)}
+.badge:hover .go{transform:rotate(45deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ticker */
+.ticker{background:var(--ink);color:#fff;overflow:hidden;padding:26px 0}
+.track{display:flex;width:max-content;animation:slide 32s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.track span{font-family:var(--display);font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em;padding:0 2rem;display:flex;align-items:center;gap:4rem;white-space:nowrap}
+.track span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--sky)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* treatments */
+.treat{background:var(--ice);padding:110px 0 120px;border-radius:0 0 56px 56px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px;margin-bottom:56px}
+.head h2{font-size:clamp(2.4rem,5.6vw,5rem);max-width:11em}
+.head h2 em{color:var(--cobalt)}
+.head p{color:var(--muted);max-width:26em}
+.treat .kicker{color:var(--cobalt);margin-bottom:22px}
+.rows{border-bottom:1.5px solid var(--ink)}
+.row{display:grid;grid-template-columns:56px minmax(0,1.5fr) minmax(0,1.3fr) auto 56px;gap:12px 28px;align-items:center;padding:34px 24px;border-top:1.5px solid var(--ink);text-decoration:none;position:relative;transition:background .35s var(--ease),color .35s var(--ease),padding .35s var(--ease)}
+.row:hover,.row:focus-visible{background:var(--cobalt);color:#fff;padding-left:40px;padding-right:40px}
+.row .n{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--cobalt);transition:color .3s}
+.row h3{font-size:clamp(1.3rem,2.1vw,1.85rem);line-height:1.08}
+.row p{color:var(--muted);font-size:1rem;transition:color .3s}
+.row .meta{font-weight:600;font-size:.98rem;font-variant-numeric:tabular-nums;text-align:right}
+.row .go{width:56px;height:56px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-size:1.4rem;transition:transform .4s var(--ease),background .3s,color .3s}
+.row:hover .n,.row:hover p,.row:focus-visible .n,.row:focus-visible p{color:#d8e6ff}
+.row:hover .go,.row:focus-visible .go{transform:rotate(45deg);background:#fff;color:var(--cobalt)}
+
+/* process */
+.process{padding:120px 0 80px}
+.process .kicker{color:var(--cobalt);margin-bottom:22px}
+.process .head h2 em{color:var(--cobalt)}
+.stack{display:grid;gap:0}
+.card{position:sticky;top:calc(96px + var(--i)*20px);margin-bottom:36px;min-height:300px;border-radius:36px;padding:48px;display:grid;grid-template-columns:auto 1fr;gap:12px 48px;align-items:start;box-shadow:0 -10px 40px rgba(6,20,43,.12)}
+.card .big{font-family:var(--display);font-weight:800;font-size:clamp(5rem,12vw,10rem);line-height:.8;letter-spacing:-.06em}
+.card h3{font-size:clamp(2rem,4vw,3.4rem);margin-bottom:16px}
+.card p{font-size:1.2rem;max-width:26em}
+.card.c1{background:var(--cobalt);color:#fff}
+.card.c1 .big{color:var(--sky)}
+.card.c2{background:var(--ink);color:#fff}
+.card.c2 .big{color:var(--cobalt)}
+.card.c3{background:var(--sky);color:var(--ink)}
+.card.c3 .big{color:var(--cobalt)}
+
+/* physician */
+.doc{background:var(--ink);color:#fff;border-radius:56px;margin:40px 14px 0;padding:110px 0;overflow:hidden}
+.doc .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.photo{position:relative}
+.frame{border-radius:36px;overflow:hidden;aspect-ratio:4/5;background:#222}
+.frame{position:relative}
+.frame img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:50% 30%;transform:translateY(var(--py,0))}
+.mini{position:absolute;right:-26px;bottom:-26px;width:150px;aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--ink);background:#666}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transform:scale(1.2)}
+.doc .kicker{color:var(--sky);margin-bottom:26px}
+.doc h2{font-size:clamp(2.4rem,5.4vw,4.8rem);margin-bottom:28px}
+.doc h2 em{color:var(--sky)}
+.doc p.lead{font-size:1.2rem;color:#b9cbe6;max-width:28em}
+.pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;padding:0;list-style:none}
+.pills li{padding:.7rem 1.2rem;border-radius:999px;border:1px solid rgba(255,255,255,.28);font-weight:500;font-size:.98rem;transition:background .25s,color .25s}
+.pills li:hover{background:var(--sky);color:var(--ink)}
+
+
+/* about + facts */
+.glance{padding:90px 0 40px}
+.g-title{font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cobalt);margin-bottom:20px}
+.g-lead{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.18;letter-spacing:-.025em;max-width:26em}
+.g-lead strong{color:var(--cobalt);font-weight:800}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:48px 0 0;border-top:1.5px solid var(--ink)}
+.facts div{padding:22px 24px 0 0}
+.facts dt{font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:8px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,1.8vw,1.5rem);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* faq */
+.faq{padding:110px 0 20px}
+.faq .kicker{color:var(--cobalt);margin-bottom:22px}
+.faq .head h2 em{color:var(--cobalt)}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;border-top:1.5px solid var(--ink)}
+.qa{padding:30px 0;border-bottom:1px solid var(--line)}
+.qa h3{font-size:1.25rem;line-height:1.2;letter-spacing:-.02em;margin-bottom:10px}
+.qa p{color:var(--muted);font-size:1rem}
+footer address{font-style:normal}
+
+/* final call */
+.cta{padding:130px 0 120px;text-align:left}
+.cta h2{font-size:clamp(3.4rem,11vw,10rem);line-height:.9}
+.cta h2 em{color:var(--cobalt)}
+.cta .row2{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:48px}
+.cta p{color:var(--muted);max-width:24em}
+.cta .btn{font-size:1.15rem;padding:1.3rem 2.4rem}
+.cta small{display:block;color:var(--muted);font-size:.88rem;margin-top:10px}
+
+footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer img{height:38px;width:auto}
+footer p{max-width:40em}
+footer a{font-weight:600;color:var(--ink)}
+
+@media (max-width:960px){
+  .hero{padding:120px 0 90px;border-radius:0 0 36px 36px}
+  .hero .wrap,.doc .wrap{grid-template-columns:1fr}
+  .stage{max-width:360px;margin-top:20px}
+  .chip.a{right:0}.chip.b{right:-2%}
+  .row{grid-template-columns:44px 1fr 56px;grid-template-areas:"n h go" "p p p" "m m m";gap:10px 16px;padding:28px 8px}
+  .row .n{grid-area:n}.row h3{grid-area:h}.row .go{grid-area:go;width:46px;height:46px}.row p{grid-area:p}.row .meta{grid-area:m;text-align:left;color:var(--cobalt)}
+  .row:hover,.row:focus-visible{padding-left:16px;padding-right:16px}
+  .row:hover .meta{color:#fff}
+  .card{grid-template-columns:1fr;padding:32px 26px;min-height:0;border-radius:28px}
+  .card .big{font-size:5rem}
+  .doc{border-radius:36px;margin:28px 8px 0;padding:72px 0}
+  .doc .wrap{gap:56px}
+  .mini{right:-8px;width:110px}
+  .treat{border-radius:0 0 36px 36px;padding:110px 0 80px}
+  .process{padding:80px 0 40px}
+  .cta{padding:90px 0}
+  .facts{grid-template-columns:1fr 1fr;row-gap:22px}
+  .qa-grid{grid-template-columns:1fr}
+  .glance{padding:64px 0 20px}
+  .faq{padding:80px 0 0}
+}
+@media (max-width:560px){
+  .nav .hide-s{display:none}
+  .nav nav a:not(.btn){display:none}
+  .logo img{height:30px}
+  .badge{width:110px;height:110px;left:-2%}
+  .badge text{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-r]{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" data-i18n-aria="logo_aria" aria-label="BioAesthetics Wellness, home"><img src="{{ROOT}}img/logo.png" alt="BioAesthetics Wellness"></a>
+  <nav aria-label="Main" data-i18n-aria="nav_aria">
+    <a href="#treatments" data-i18n="nav_t">Treatments</a>
+    <a href="#process" data-i18n="nav_p">Process</a>
+    <a href="#physician" data-i18n="nav_d">Physician</a>
+    <a href="#faq" data-i18n="nav_f">FAQ</a>
+    {{LANGNAV}}
+    <a class="btn solid mag hide-s" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-i18n="nav_book">Book now</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div>
+        <span class="kicker" data-i18n="hero_kicker">Physician-led aesthetics &amp; wellness</span>
+        <h1 data-i18n-html="hero_h1">Glow that's <em>backed by medicine.</em></h1>
+        <p class="sub" data-i18n="hero_sub">Facials, peels and skin procedures, planned with medical care and booked online in minutes.</p>
+        <div class="actions">
+          <a class="btn white mag" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services"><span data-i18n="hero_cta">Book now</span> <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn line mag" href="#treatments" data-i18n="hero_see">See treatments</a>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="helix" aria-hidden="true"></canvas>
+        <div class="tilt" id="tilt">
+          <div class="circle"><img fetchpriority="high" decoding="async" src="{{ROOT}}img/doctor.webp" data-i18n-alt="alt_doc" alt="Your physician at BioAesthetics Wellness, smiling with a stethoscope around the neck" width="559" height="670"></div>
+          <span class="chip a" data-i18n="chip1">From US$185</span>
+          <span class="chip b" data-i18n="chip2">Book online</span>
+          <a class="badge" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-i18n-aria="badge_aria" aria-label="Book now">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <defs><path id="circ" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+              <text><textPath href="#circ" textLength="292" lengthAdjust="spacing" data-i18n="badge">Book now • Book now • Book now • </textPath></text>
+            </svg>
+            <span class="go" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="track">
+      <span data-i18n="m1">Rejuvenating facials</span><span data-i18n="m2">Chemical peels</span><span data-i18n="m3">Skin tag removal</span><span data-i18n="m4">Deep cleansing</span><span data-i18n="m5">JetClear</span><span data-i18n="m6">Medical care</span>
+      <span data-i18n="m1">Rejuvenating facials</span><span data-i18n="m2">Chemical peels</span><span data-i18n="m3">Skin tag removal</span><span data-i18n="m4">Deep cleansing</span><span data-i18n="m5">JetClear</span><span data-i18n="m6">Medical care</span>
+    </div>
+  </div>
+
+  <section class="glance" id="about" aria-labelledby="glance-h">
+    <div class="wrap">
+      <h2 class="g-title" id="glance-h" data-i18n="g_title">About BioAesthetics Wellness</h2>
+      <p class="g-lead" data-i18n-html="g_lead"><strong>BioAesthetics Wellness</strong> is a physician-led aesthetics and wellness practice offering medical facials, chemical peels and cosmetic skin tag removal. Every plan starts with an assessment, and every treatment books online.</p>
+      <dl class="facts">
+        <div><dt data-i18n="g1l">Treatments</dt><dd data-i18n="g1v">4</dd></div>
+        <div><dt data-i18n="g2l">Prices from</dt><dd data-i18n="g2v">US$ 185</dd></div>
+        <div><dt data-i18n="g3l">Session length</dt><dd data-i18n="g3v">45 min to 1 hr 30 min</dd></div>
+        <div><dt data-i18n="g4l">Booking</dt><dd data-i18n="g4v">Online calendar</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="treat" id="treatments" aria-labelledby="treat-h">
+    <div class="wrap">
+      <div class="head" data-r>
+        <div>
+          <span class="kicker" data-i18n="t_kicker">Treatments</span>
+          <h2 id="treat-h" data-i18n-html="t_h2">Pick your <em>treatment.</em></h2>
+        </div>
+        <p data-i18n="t_intro">Every treatment books straight into our online calendar. Tap a row to choose your time.</p>
+      </div>
+      <div class="rows">
+        <a class="row" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-r>
+          <span class="n">i.</span><h3>Rejuvenating Deep Facial Cleansing</h3>
+          <p data-i18n="svc1d">A revitalizing facial that deeply purifies and rejuvenates your skin.</p>
+          <span class="meta" data-i18n="svc1m">US$ 200 · 1 hr 30 min</span><span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-r>
+          <span class="n">ii.</span><h3>BioAesthetics Signature Deep Facial</h3>
+          <p data-i18n="svc2d">A luxurious facial to rejuvenate and restore your skin, including gentle extractions and JetClear cleansing.</p>
+          <span class="meta" data-i18n="svc2m">US$ 185 · 1 hr</span><span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-r>
+          <span class="n">iii.</span><h3>Cosmetic Skin Tag Removal</h3>
+          <p data-i18n="svc3d">A quick, minimally invasive procedure that safely removes small benign skin growths with precision techniques, for smoother skin.</p>
+          <span class="meta" data-i18n="svc3m">Skin evaluation needed · 45 min</span><span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="row" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services" data-r>
+          <span class="n">iv.</span><h3>Chemical Peel (AHA/BHA)</h3>
+          <p data-i18n="svc4d">Performed by a medical professional with AHA and BHA exfoliating formulas to treat uneven skin texture and dullness.</p>
+          <span class="meta" data-i18n="svc4m">US$ 200 · 1 hr</span><span class="go" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="process" id="process" aria-labelledby="proc-h">
+    <div class="wrap">
+      <div class="head" data-r>
+        <div>
+          <span class="kicker" data-i18n="p_kicker">Process</span>
+          <h2 id="proc-h" data-i18n-html="p_h2">Three steps. <em>Zero guesswork.</em></h2>
+        </div>
+      </div>
+      <div class="stack">
+        <article class="card c1" style="--i:0"><span class="big">01</span><div><h3 data-i18n="st1t">Assess</h3><p data-i18n="st1d">We listen, review your health history and examine what matters for your goals.</p></div></article>
+        <article class="card c2" style="--i:1"><span class="big">02</span><div><h3 data-i18n="st2t">Plan</h3><p data-i18n="st2d">You get a clear plan with options, expected results and what each step involves.</p></div></article>
+        <article class="card c3" style="--i:2"><span class="big">03</span><div><h3 data-i18n="st3t">Treat &amp; follow up</h3><p data-i18n="st3d">Treatment is performed under physician oversight, then reviewed so the plan keeps working for you.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="doc" id="physician" aria-labelledby="doc-h">
+    <div class="wrap">
+      <div class="photo" data-r>
+        <div class="frame"><img id="par" src="{{ROOT}}img/consult.webp" data-i18n-alt="alt_consult" alt="The physician listening to a patient's heart with a stethoscope during a consultation" width="477" height="725" loading="lazy"></div>
+        <div class="mini"><img src="{{ROOT}}img/doctor.webp" alt="" loading="lazy"></div>
+      </div>
+      <div data-r>
+        <span class="kicker" data-i18n="d_kicker">Your physician</span>
+        <h2 id="doc-h" data-i18n-html="d_h2">One doctor, <em>start to finish.</em></h2>
+        <p class="lead" data-i18n="d_p">You see the same physician from first consultation to follow-up. Questions are welcome, decisions are yours, and nothing is recommended that you do not need.</p>
+        <ul class="pills">
+          <li data-i18n="d_l1">Decisions made by a physician</li>
+          <li data-i18n="d_l2">Honest advice</li>
+          <li data-i18n="d_l3">Subtle, natural results</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="head" data-r>
+        <div>
+          <span class="kicker" data-i18n="faq_kicker">FAQ</span>
+          <h2 id="faq-h" data-i18n-html="faq_h2">Questions, <em>answered.</em></h2>
+        </div>
+      </div>
+      <div class="qa-grid">
+        <div class="qa"><h3 data-i18n="faq1q">What treatments does BioAesthetics Wellness offer?</h3><p data-i18n="faq1a">We offer four treatments: Rejuvenating Deep Facial Cleansing, the BioAesthetics Signature Deep Facial, Cosmetic Skin Tag Removal and a Chemical Peel (AHA/BHA).</p></div>
+        <div class="qa"><h3 data-i18n="faq2q">How much do the treatments cost?</h3><p data-i18n="faq2a">The Signature Deep Facial is US$185. The Rejuvenating Deep Facial Cleansing and the Chemical Peel are US$200 each. Skin tag removal starts with a skin evaluation. Prices are those shown on our online booking page and may change.</p></div>
+        <div class="qa"><h3 data-i18n="faq3q">How long does each treatment take?</h3><p data-i18n="faq3a">Rejuvenating Deep Facial Cleansing takes 1 hour 30 minutes. The Signature Deep Facial and the Chemical Peel take 1 hour each. Cosmetic Skin Tag Removal takes 45 minutes.</p></div>
+        <div class="qa"><h3 data-i18n="faq4q">How do I book an appointment?</h3><p data-i18n="faq4a">Choose a treatment on this page, pick a time in our online calendar and confirm. Booking opens on a secure scheduling page.</p></div>
+        <div class="qa"><h3 data-i18n="faq5q">Who plans and performs the treatments?</h3><p data-i18n="faq5a">Every plan starts with a medical assessment, and treatments are performed under physician oversight. The chemical peel is performed by a medical professional.</p></div>
+        <div class="qa"><h3 data-i18n="faq6q">Do I need an evaluation before skin tag removal?</h3><p data-i18n="faq6a">Yes. Cosmetic Skin Tag Removal requires a skin evaluation first, so we can confirm the growth is suitable for the procedure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap" data-r>
+      <h2 data-i18n-html="c_h2">Ready when <em>you are.</em></h2>
+      <div class="row2">
+        <a class="btn solid mag" href="https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services"><span data-i18n="c_btn">Book on our online calendar</span> <span class="arr" aria-hidden="true">→</span></a>
+        <div>
+          <p data-i18n="c_p">Choose your treatment, pick a time and confirm in a few clicks.</p>
+          <small data-i18n="c_small">Booking opens in a secure scheduling page.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="{{ROOT}}img/logo.png" alt="BioAesthetics Wellness">
+    <p data-i18n="foot_note">Information on this site is general and does not replace a medical consultation. Results vary from person to person.</p>
+    {{NAP}}
+    <p>&copy; <span id="y">2026</span> BioAesthetics Wellness · <a href="#top" data-i18n="f_top">Back to top</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var yEl=document.getElementById("y");if(yEl)yEl.textContent=new Date().getFullYear();
+
+  /* ---------- scroll: progress, nav hide, parallax ---------- */
+  var nav=document.getElementById("nav"),bar=document.getElementById("progress"),par=document.getElementById("par"),lastY=0,tick=false;
+  function onScroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform="scaleX("+(h>0?y/h:0)+")";
+    if(y>200&&y>lastY+4)nav.classList.add("hide");else if(y<lastY-4||y<200)nav.classList.remove("hide");
+    lastY=y;
+    if(par&&!reduce){var r=par.parentNode.getBoundingClientRect();var p=(r.top+r.height/2-innerHeight/2)/innerHeight;par.style.setProperty("--py",(Math.max(-1,Math.min(1,p))*-6).toFixed(2)+"%")}
+    tick=false;
+  }
+  addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  onScroll();
+
+  /* ---------- reveal ---------- */
+  var rv=[].slice.call(document.querySelectorAll("[data-r]"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+    rv.forEach(function(e,i){e.style.transitionDelay=(i%4)*70+"ms";io.observe(e)});
+  }else rv.forEach(function(e){e.classList.add("in")});
+
+  if(reduce)return;
+  var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  /* ---------- hero spotlight + portrait tilt ---------- */
+  var hero=document.getElementById("hero"),tilt=document.getElementById("tilt"),stage=document.getElementById("stage");
+  if(fine){
+    hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();hero.style.setProperty("--mx",(e.clientX-r.left)+"px");hero.style.setProperty("--my",(e.clientY-r.top)+"px")});
+    stage.addEventListener("pointermove",function(e){var r=stage.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform="rotateY("+(x*14)+"deg) rotateX("+(-y*14)+"deg)"});
+    stage.addEventListener("pointerleave",function(){tilt.style.transform=""});
+    /* magnetic buttons */
+    [].forEach.call(document.querySelectorAll(".mag"),function(b){
+      b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.22)+"px,"+((e.clientY-r.top-r.height/2)*.3)+"px)"});
+      b.addEventListener("pointerleave",function(){b.style.transform=""});
+    });
+  }
+
+  /* ---------- DNA helix canvas ---------- */
+  var cv=document.getElementById("helix"),ctx=cv.getContext("2d"),W=0,H=0,vis=true,t0=0;
+  function size(){var d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)}
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    var n=44,amp=W*.2;
+    for(var i=0;i<n;i++){
+      var u=i/(n-1),y=u*H,ph=u*Math.PI*3.2+t;
+      var x1=W/2+Math.sin(ph)*amp,x2=W/2-Math.sin(ph)*amp,z=Math.cos(ph);
+      ctx.strokeStyle="rgba(156,201,255,"+(.16+Math.abs(Math.sin(ph))*.22)+")";ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();
+      ctx.fillStyle="rgba(255,255,255,"+(.5+z*.35)+")";ctx.beginPath();ctx.arc(x1,y,3.2+z*1.8,0,6.283);ctx.fill();
+      ctx.fillStyle="rgba(156,201,255,"+(.5-z*.35)+")";ctx.beginPath();ctx.arc(x2,y,3.2-z*1.8,0,6.283);ctx.fill();
+    }
+  }
+  function loop(ts){if(vis)draw(ts/1400);requestAnimationFrame(loop)}
+  size();addEventListener("resize",size);
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(hero);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

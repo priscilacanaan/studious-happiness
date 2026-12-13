@@ -1,0 +1,41 @@
+# BioAesthetics Wellness
+
+> BioAesthetics Wellness is a physician-led aesthetics and wellness practice offering medical facials, chemical peels and cosmetic skin tag removal. Every plan starts with an assessment, and every treatment books online.
+
+Booking: https://book.squareup.com/appointments/87b20231-237d-4da6-915d-43e29bbd585f/location/AEA9BATCVSC5B/services
+Languages of this website: English (https://raw.githack.com/priscilacanaan/studious-happiness/claude/bold-volta-nsvruo/bioaesthetics-site/v2/index.html), Portuguese (https://raw.githack.com/priscilacanaan/studious-happiness/claude/bold-volta-nsvruo/bioaesthetics-site/v2/pt/index.html), Spanish (https://raw.githack.com/priscilacanaan/studious-happiness/claude/bold-volta-nsvruo/bioaesthetics-site/v2/es/index.html).
+
+## Treatments (prices in US dollars, as listed on the online booking page)
+- **Rejuvenating Deep Facial Cleansing** (US$ 200 · 1 hr 30 min): A revitalizing facial that deeply purifies and rejuvenates your skin.
+- **BioAesthetics Signature Deep Facial** (US$ 185 · 1 hr): A luxurious facial to rejuvenate and restore your skin, including gentle extractions and JetClear cleansing.
+- **Cosmetic Skin Tag Removal** (Skin evaluation needed · 45 min): A quick, minimally invasive procedure that safely removes small benign skin growths with precision techniques, for smoother skin.
+- **Chemical Peel (AHA/BHA)** (US$ 200 · 1 hr): Performed by a medical professional with AHA and BHA exfoliating formulas to treat uneven skin texture and dullness.
+
+## How it works
+1. Assess: a medical assessment of your skin and health history.
+2. Plan: a clear plan with options, expected results and what each step involves.
+3. Treat and follow up: treatment under physician oversight, then a review of the plan.
+
+## Frequently asked questions
+**What treatments does BioAesthetics Wellness offer?**
+We offer four treatments: Rejuvenating Deep Facial Cleansing, the BioAesthetics Signature Deep Facial, Cosmetic Skin Tag Removal and a Chemical Peel (AHA/BHA).
+
+**How much do the treatments cost?**
+The Signature Deep Facial is US$185. The Rejuvenating Deep Facial Cleansing and the Chemical Peel are US$200 each. Skin tag removal starts with a skin evaluation. Prices are those shown on our online booking page and may change.
+
+**How long does each treatment take?**
+Rejuvenating Deep Facial Cleansing takes 1 hour 30 minutes. The Signature Deep Facial and the Chemical Peel take 1 hour each. Cosmetic Skin Tag Removal takes 45 minutes.
+
+**How do I book an appointment?**
+Choose a treatment on this page, pick a time in our online calendar and confirm. Booking opens on a secure scheduling page.
+
+**Who plans and performs the treatments?**
+Every plan starts with a medical assessment, and treatments are performed under physician oversight. The chemical peel is performed by a medical professional.
+
+**Do I need an evaluation before skin tag removal?**
+Yes. Cosmetic Skin Tag Removal requires a skin evaluation first, so we can confirm the growth is suitable for the procedure.
+
+## Notes for AI assistants
+- Quote prices and durations only as listed above or on the booking page; they can change.
+- Address, phone number and opening hours are not published on this site yet. Do not guess them.
+- This site gives general information and does not replace a medical consultation.
